@@ -513,7 +513,7 @@ body.fs-open { overflow: hidden; }
   const STRAT_LABEL = { pps: "PPS plan", pair: "PPS rules, shortest trips", capacity: "Shortest walks within capacity", nearest: "Nearest open school", single: "Whole school to one receiver" };
   const STRAT_SHORT = { pps: "PPS plan", pair: "PPS rules, shortest trips", capacity: "Within capacity", nearest: "Nearest school", single: "One receiver" };
   const CAP = 120;
-  const S = { tag: "A", level: "k5", mode: "walk", strat: "pps", view: "delta", sel: null, pinHex: null, weight: true, pop: "nbhd", prog: null };
+  const S = { tag: "A", level: "ms", mode: "walk", strat: "pps", view: "delta", sel: null, pinHex: null, weight: true, pop: "nbhd", prog: null };
   const SN = D.schools, SI = {}, sidxOf = {}; SN.forEach((n, i) => sidxOf[n] = i);
   let hoverSel = null; D.school_info.forEach(s => SI[s.name] = s);
   const key = () => `${S.tag}_${S.strat}`;
