@@ -23,6 +23,17 @@
   h1{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
   .sub{font-size:12.5px;color:var(--muted);margin:0}
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--unsure-bg);
+    padding:4px;border-radius:12px;margin-top:10px}
+  .tab-btn{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:600;
+    padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;
+    justify-content:center;gap:7px;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+  .tab-btn:hover{color:var(--ink)}
+  .tab-btn.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .tab-btn[data-tab="costco"].on{color:#005da6}
+  .tab-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;
+    background:rgba(0,0,0,.06);color:var(--muted);line-height:1.2}
+  .tab-badge.want{background:var(--want-bg);color:var(--want)}
   .search-wrap{position:relative;display:flex;align-items:center;margin-top:10px;width:100%}
   .search-input{width:100%;font-size:16px;line-height:1.3;padding:9px 34px 9px 34px;
     border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
@@ -45,6 +56,7 @@
     .toolbar{gap:6px}
     .filters button{padding:6px 8px;font-size:12px}
     .btn{padding:7px 10px;font-size:12px}
+    .tab-btn{font-size:13px;padding:8px 10px}
   }
   .filters{display:flex;gap:6px;background:var(--unsure-bg);padding:3px;border-radius:10px}
   .filters button{border:0;background:transparent;color:var(--muted);font-size:12.5px;
@@ -61,9 +73,14 @@
   .dot{width:8px;height:8px;border-radius:50%;background:var(--unsure)}
   .dot.ok{background:var(--have)} .dot.busy{background:#e0a106} .dot.off{background:#c33}
   section{margin:18px 0}
-  .sec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}
+  .sec-h{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
   .sec-h h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0}
   .sec-h .cnt{font-size:11.5px;color:var(--muted)}
+  .sec-add{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:12px;
+    font-weight:600;padding:2px 7px;border-radius:6px;cursor:pointer}
+  .sec-add:hover{background:var(--unsure-bg);color:var(--ink)}
+  .empty-sec{padding:12px 14px;color:var(--muted);font-size:13px;display:flex;
+    align-items:center;justify-content:space-between}
   ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
     border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
   li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid var(--line)}
@@ -123,6 +140,16 @@
       <span><i class="chip w">+</i> Want (need to buy)</span>
       <span><i class="chip u">?</i> Unsure</span>
     </div>
+    <div class="tabs" role="tablist" aria-label="Shopping lists">
+      <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="main" id="tabMain">
+        <span>🛒 Shopping List</span>
+        <span class="tab-badge" id="badgeMain"></span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="costco" id="tabCostco">
+        <span>🏬 Costco</span>
+        <span class="tab-badge" id="badgeCostco"></span>
+      </button>
+    </div>
     <div class="search-wrap">
       <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"></circle>
@@ -166,6 +193,11 @@
     <input id="fLabel" type="text" autocomplete="off" placeholder="e.g. Olive oil">
     <label for="fNote">Note (optional)</label>
     <input id="fNote" type="text" autocomplete="off" placeholder="e.g. extra virgin, 1 L">
+    <label for="fList">List</label>
+    <select id="fList">
+      <option value="main">🛒 Shopping List</option>
+      <option value="costco">🏬 Costco</option>
+    </select>
     <label for="fSec">Section</label>
     <select id="fSec"></select>
     <input id="fNewSec" type="text" placeholder="New section name" hidden style="margin-top:8px">
@@ -184,6 +216,15 @@
    Leave blank to run local-only on this device.
    ============================================================ */
 const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwd567zY2xZTBNf3MkZmsBcuow06FUf3A-6pQ1Dwu3U8uqO6o5PudIw-B_cu2dCPhzn/exec";
+
+const DEFAULT_SECTIONS = [
+  "Produce",
+  "Pantry & Dry Goods",
+  "Dairy & Refrigerated",
+  "Meat & Poultry",
+  "Frozen",
+  "Household"
+];
 
 /* ---- seed list, used only the first time (before anything is saved) ----
    each item: [id, label, optional note], grouped by store-flow section ---- */
@@ -232,9 +273,7 @@ const SEED = [
     ["pb","Peanut butter (natural)"],
     ["oats","Quick-cooking oats (bulk)","Refill the oat jar"],
     ["seaweed","Seaweed snacks ×12","Kids"],
-    ["almonds","Sliced almonds — 2 lb"],
-    ["tomato_paste","Tomato paste"],
-    ["walnuts","Walnuts"]
+    ["almonds","Sliced almonds — 2 lb"]
   ]],
   ["Dairy & Refrigerated", [
     ["cottage","Cottage cheese","Nancy's, or Daisy"],
@@ -259,17 +298,52 @@ const SEED = [
   ]]
 ];
 
-/* ---- model = { items:[{id,sec,label,note}], status:{id:0|1} }
+const COSTCO_SEED = [
+  ["Pantry & Dry Goods", [
+    ["costco_coffee", "Kirkland Signature House Blend Whole Bean coffee", "Only whole bean, no ground please"],
+    ["umuomuucb4dh9", "La croix (or other flavored bubbly water) cans", "24 costco"],
+    ["tomato_paste", "Tomato paste", "Costco small cans"],
+    ["walnuts", "Walnuts", "Whole- costco"]
+  ]],
+  ["Household", [
+    ["umuyj7rcsi6gm", "Kirkland cat wet food Paté", ""],
+    ["umuozkb13vlci", "Scoop away cat litter", "42lb 4-pack"]
+  ]]
+];
+
+/* IDs from the existing list that should move over to Costco on initial migration */
+const INITIAL_COSTCO_IDS = new Set([
+  "tomato_paste",
+  "walnuts",
+  "umuomuucb4dh9",
+  "umuyj7rcsi6gm",
+  "umuozkb13vlci"
+]);
+
+/* ---- model = {
+     items:[{id,sec,label,note}], status:{id:0|1},
+     costco:{ items:[{id,sec,label,note}], status:{id:0|1} }
+   }
    status: 0 = have / don't want, 1 = want. Missing = unsure (2). ---- */
-let model = { items: [], status: {} };
+let model = { items: [], status: {}, costco: { items: [], status: {} } };
+let activeTab = (location.hash === "#costco" || localStorage.getItem("shop_tab") === "costco") ? "costco" : "main";
 let filter = "all";
 let dirty = false;          // local changes not yet confirmed saved
 let saveTimer = null;
 let editingId = null;
+let editingOriginList = null;
 
 const $ = s => document.querySelector(s);
 const dot = $("#dot"), syncLabel = $("#syncLabel");
 const searchInput = $("#searchInput"), searchClear = $("#searchClear");
+
+function curList(tab = activeTab){
+  if(tab === "costco"){
+    if(!model.costco) model.costco = { items: [], status: {} };
+    return model.costco;
+  }
+  return model;
+}
 
 function sortKey(s){
   return (s || "")
@@ -305,20 +379,73 @@ function matchItem(it, query){
 
 function getBackend(){ return BACKEND_URL || localStorage.getItem("shop_backend") || ""; }
 function uid(){ return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-function val(id){ return (id in model.status) ? model.status[id] : 2; }
+function val(id, listObj = curList()){ return (id in listObj.status) ? listObj.status[id] : 2; }
+
+function seedCostco(){
+  const items = [];
+  COSTCO_SEED.forEach(([sec, list]) => list.forEach(([id,label,note]) =>
+    items.push({ id, sec, label, note: note || "" })));
+  return { items, status: {} };
+}
 
 function seedModel(){
   const items = [];
   SEED.forEach(([sec, list]) => list.forEach(([id,label,note]) =>
     items.push({ id, sec, label, note: note || "" })));
-  return { items, status: {} };
+  return { items, status: {}, costco: seedCostco() };
 }
 
-/* Accept either the new {items,status} shape or the old flat {id:0|1} status map. */
+/* Migrate existing single-list data so obvious Costco items come over to the Costco list right away */
+function migrateInitialCostco(rawItems, rawStatus){
+  const mainItems = [];
+  const mainStatus = Object.assign({}, rawStatus || {});
+  const costcoItems = [];
+  const costcoStatus = {};
+
+  (rawItems || []).forEach(it => {
+    const text = ((it.label || "") + " " + (it.note || "")).toLowerCase();
+    const isCostcoItem = INITIAL_COSTCO_IDS.has(it.id) || /\b(costco|kirkland)\b/i.test(text);
+    if(isCostcoItem){
+      costcoItems.push(Object.assign({}, it));
+      if(it.id in mainStatus){
+        costcoStatus[it.id] = mainStatus[it.id];
+        delete mainStatus[it.id];
+      }
+    } else {
+      mainItems.push(Object.assign({}, it));
+    }
+  });
+
+  // Ensure seeded Costco items (like Kirkland Signature House Blend Whole Bean coffee) are present
+  seedCostco().items.forEach(seedIt => {
+    const exists = costcoItems.some(x =>
+      x.id === seedIt.id || normStr(x.label) === normStr(seedIt.label)
+    );
+    if(!exists) costcoItems.push(seedIt);
+  });
+
+  return {
+    items: mainItems,
+    status: mainStatus,
+    costco: { items: costcoItems, status: costcoStatus }
+  };
+}
+
+/* Accept the two-list shape, single-list {items,status}, or old flat {id:0|1} status map. */
 function normalize(raw){
   if(!raw || typeof raw !== "object") return null;
-  if(Array.isArray(raw.items)) {                       // new format
-    return { items: raw.items, status: raw.status || {} };
+  if(Array.isArray(raw.items)) {
+    if(raw.costco && Array.isArray(raw.costco.items)){
+      return {
+        items: raw.items,
+        status: raw.status || {},
+        costco: {
+          items: raw.costco.items,
+          status: raw.costco.status || {}
+        }
+      };
+    }
+    return migrateInitialCostco(raw.items, raw.status || {});
   }
   if(Object.keys(raw).length){                         // old format: just statuses
     const base = seedModel();
@@ -328,64 +455,106 @@ function normalize(raw){
   return null;
 }
 
-function sections(){
-  const seen = [];
-  model.items.forEach(it => { if(!seen.includes(it.sec)) seen.push(it.sec); });
+function sections(listObj = curList()){
+  const seen = DEFAULT_SECTIONS.slice();
+  (listObj.items || []).forEach(it => {
+    if(it.sec && !seen.includes(it.sec)) seen.push(it.sec);
+  });
   return seen;
+}
+
+function updateTabUI(){
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const isOn = btn.dataset.tab === activeTab;
+    btn.classList.toggle("on", isOn);
+    btn.setAttribute("aria-selected", isOn ? "true" : "false");
+  });
+
+  const mainList = curList("main");
+  const costcoList = curList("costco");
+  const mainWant = (mainList.items || []).filter(it => val(it.id, mainList) === 1).length;
+  const costcoWant = (costcoList.items || []).filter(it => val(it.id, costcoList) === 1).length;
+
+  const badgeMain = $("#badgeMain");
+  const badgeCostco = $("#badgeCostco");
+  if(badgeMain){
+    badgeMain.textContent = mainWant ? `${mainWant} to buy` : `${(mainList.items || []).length}`;
+    badgeMain.classList.toggle("want", mainWant > 0);
+  }
+  if(badgeCostco){
+    badgeCostco.textContent = costcoWant ? `${costcoWant} to buy` : `${(costcoList.items || []).length}`;
+    badgeCostco.classList.toggle("want", costcoWant > 0);
+  }
+  if(searchInput){
+    searchInput.placeholder = activeTab === "costco" ? "Search Costco items…" : "Search Shopping List…";
+  }
 }
 
 /* ---------- rendering ---------- */
 function render(){
-  const list = $("#list");
-  list.innerHTML = "";
+  updateTabUI();
+  const listEl = $("#list");
+  listEl.innerHTML = "";
+  const active = curList();
   let shown = 0;
   const q = searchInput ? searchInput.value : "";
-  sections().forEach(sec=>{
-    const all = model.items.filter(it => it.sec === sec);
+  const showEmptySections = (filter === "all" && !q.trim());
+
+  sections(active).forEach(sec=>{
+    const all = active.items.filter(it => it.sec === sec);
     all.sort(compareItems);
     const visible = all.filter(it => {
-      const matchesFilter = filter==="all" ? true : String(val(it.id))===filter;
+      const matchesFilter = filter==="all" ? true : String(val(it.id, active))===filter;
       const matchesSearch = matchItem(it, q);
       return matchesFilter && matchesSearch;
     });
-    if(!visible.length) return;
+    if(!visible.length && !showEmptySections) return;
     shown += visible.length;
     const s = document.createElement("section");
-    const wantCount = all.filter(it=>val(it.id)===1).length;
-    s.innerHTML = `<div class="sec-h"><h2></h2><span class="cnt"></span></div>`;
+    const wantCount = all.filter(it=>val(it.id, active)===1).length;
+    s.innerHTML = `<div class="sec-h"><h2></h2><span class="cnt"></span><button type="button" class="sec-add" title="Add item to this section">＋ Add</button></div>`;
     s.querySelector("h2").textContent = sec;
+    s.querySelector(".sec-add").dataset.addSec = sec;
     if(q.trim()){
       s.querySelector(".cnt").textContent = visible.length + (visible.length === 1 ? " match" : " matches");
     } else {
-      s.querySelector(".cnt").textContent = wantCount ? wantCount+" to buy" : all.length+" items";
+      s.querySelector(".cnt").textContent = wantCount ? wantCount+" to buy" : all.length + (all.length === 1 ? " item" : " items");
     }
     const ul = document.createElement("ul");
-    visible.forEach(it=>{
+    if(!visible.length){
       const li = document.createElement("li");
-      li.dataset.state = val(it.id);
-      const name = document.createElement("span");
-      name.className = "name";
-      name.textContent = it.label;
-      if(it.note){ const n=document.createElement("span"); n.className="note"; n.textContent=it.note; name.appendChild(n); }
-      const seg = document.createElement("span");
-      seg.className = "seg"; seg.setAttribute("role","radiogroup");
-      [0,1,2].forEach(v=>{
-        const b=document.createElement("button");
-        b.dataset.id=it.id; b.dataset.v=v;
-        if(val(it.id)===v) b.classList.add("sel");
-        seg.appendChild(b);
-      });
-      const ed = document.createElement("button");
-      ed.className = "edit"; ed.dataset.edit = it.id; ed.title = "Edit"; ed.textContent = "✎";
-      li.append(name, seg, ed);
+      li.className = "empty-sec";
+      const msg = document.createElement("span");
+      msg.textContent = "No items in this section yet";
+      li.appendChild(msg);
       ul.appendChild(li);
-    });
+    } else {
+      visible.forEach(it=>{
+        const li = document.createElement("li");
+        li.dataset.state = val(it.id, active);
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = it.label;
+        if(it.note){ const n=document.createElement("span"); n.className="note"; n.textContent=it.note; name.appendChild(n); }
+        const seg = document.createElement("span");
+        seg.className = "seg"; seg.setAttribute("role","radiogroup");
+        [0,1,2].forEach(v=>{
+          const b=document.createElement("button");
+          b.dataset.id=it.id; b.dataset.v=v;
+          if(val(it.id, active)===v) b.classList.add("sel");
+          seg.appendChild(b);
+        });
+        const ed = document.createElement("button");
+        ed.className = "edit"; ed.dataset.edit = it.id; ed.title = "Edit"; ed.textContent = "✎";
+        li.append(name, seg, ed);
+        ul.appendChild(li);
+      });
+    }
     s.appendChild(ul);
-    list.appendChild(s);
+    listEl.appendChild(s);
   });
-  if(!model.items.length){
-    list.innerHTML = `<p class="empty">No items yet — tap ＋ Add to start your list.</p>`;
-  } else if(!shown){
+
+  if(!shown && !showEmptySections){
     if(q.trim()){
       const p = document.createElement("p");
       p.className = "empty";
@@ -402,9 +571,9 @@ function render(){
         searchInput.focus();
       };
       p.appendChild(clearBtn);
-      list.appendChild(p);
+      listEl.appendChild(p);
     } else {
-      list.innerHTML = `<p class="empty">Nothing matches this filter. Try “All”.</p>`;
+      listEl.innerHTML = `<p class="empty">Nothing matches this filter. Try “All”.</p>`;
     }
   }
 }
@@ -443,13 +612,27 @@ if(searchClear){
 }
 
 /* ---------- interaction ---------- */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const nextTab = btn.dataset.tab;
+    if(nextTab === activeTab) return;
+    activeTab = nextTab;
+    localStorage.setItem("shop_tab", activeTab);
+    history.replaceState(null, "", activeTab === "costco" ? "#costco" : location.pathname + location.search);
+    render();
+  });
+});
+
 $("#list").addEventListener("click", e=>{
+  const addSecBtn = e.target.closest("[data-add-sec]");
+  if(addSecBtn){ openEditor(null, addSecBtn.dataset.addSec); return; }
+  const active = curList();
   const ed = e.target.closest("[data-edit]");
-  if(ed){ openEditor(model.items.find(it=>it.id===ed.dataset.edit)); return; }
+  if(ed){ openEditor(active.items.find(it=>it.id===ed.dataset.edit)); return; }
   const b = e.target.closest(".seg button");
   if(!b) return;
   const id = b.dataset.id, v = +b.dataset.v;
-  if(v===2) delete model.status[id]; else model.status[id]=v;
+  if(v===2) delete active.status[id]; else active.status[id]=v;
   render();
   queueSave();
 });
@@ -462,8 +645,9 @@ document.querySelectorAll(".filters button").forEach(b=>{
 });
 
 $("#resetBtn").addEventListener("click", ()=>{
-  if(!confirm("Reset every item's status back to “Unsure”? (Items themselves are kept.)")) return;
-  model.status = {}; render(); queueSave(true);
+  const listName = activeTab === "costco" ? "Costco" : "Shopping List";
+  if(!confirm(`Reset every item's status on ${listName} back to “Unsure”? (Items themselves are kept.)`)) return;
+  curList().status = {}; render(); queueSave(true);
 });
 
 $("#addBtn").addEventListener("click", ()=> openEditor(null));
@@ -476,10 +660,10 @@ $("#setupLink").addEventListener("click", ()=>{
 
 /* ---------- editor dialog ---------- */
 const overlay=$("#overlay"), fLabel=$("#fLabel"), fNote=$("#fNote"),
-      fSec=$("#fSec"), fNewSec=$("#fNewSec"), fDelete=$("#fDelete");
+      fList=$("#fList"), fSec=$("#fSec"), fNewSec=$("#fNewSec"), fDelete=$("#fDelete");
 
-function buildSectionOptions(selected){
-  const secs = sections();
+function buildSectionOptions(selected, targetTab = activeTab){
+  const secs = sections(curList(targetTab));
   if(secs.length===0) secs.push("Other");
   fSec.innerHTML = "";
   secs.forEach(s=>{ const o=document.createElement("option"); o.value=s; o.textContent=s; fSec.appendChild(o); });
@@ -493,18 +677,24 @@ function toggleNewSec(){
   if(isNew){ fNewSec.value=""; fNewSec.focus(); }
 }
 fSec.addEventListener("change", toggleNewSec);
+fList.addEventListener("change", ()=>{
+  const prevSec = fSec.value;
+  buildSectionOptions(prevSec, fList.value);
+});
 
-function openEditor(item){
+function openEditor(item, defaultSec){
   editingId = item ? item.id : null;
-  $("#dlgTitle").textContent = item ? "Edit item" : "Add item";
+  editingOriginList = activeTab;
+  $("#dlgTitle").textContent = item ? "Edit item" : (activeTab === "costco" ? "Add Costco item" : "Add item");
   fLabel.value = item ? item.label : "";
   fNote.value  = item ? (item.note||"") : "";
-  buildSectionOptions(item ? item.sec : sections()[0]);
+  fList.value  = activeTab;
+  buildSectionOptions(item ? item.sec : (defaultSec || sections()[0]), activeTab);
   fDelete.hidden = !item;
   overlay.hidden = false;
   setTimeout(()=>fLabel.focus(), 30);
 }
-function closeEditor(){ overlay.hidden = true; editingId = null; }
+function closeEditor(){ overlay.hidden = true; editingId = null; editingOriginList = null; }
 
 $("#fCancel").addEventListener("click", closeEditor);
 overlay.addEventListener("click", e=>{ if(e.target===overlay) closeEditor(); });
@@ -516,28 +706,48 @@ $("#fSave").addEventListener("click", ()=>{
   let sec = fSec.value==="__new__" ? fNewSec.value.trim() : fSec.value;
   if(!sec){ fNewSec.focus(); return; }
   const note = fNote.value.trim();
+  const targetTab = fList.value || activeTab;
+  const targetList = curList(targetTab);
+
   if(editingId){
-    const it = model.items.find(x=>x.id===editingId);
-    if(it){ it.label=label; it.note=note; it.sec=sec; }
+    const originList = curList(editingOriginList || activeTab);
+    const it = originList.items.find(x=>x.id===editingId);
+    if(it){
+      it.label = label;
+      it.note = note;
+      it.sec = sec;
+      if(targetTab !== (editingOriginList || activeTab)){
+        originList.items = originList.items.filter(x=>x.id!==editingId);
+        targetList.items.push(it);
+        if(editingId in originList.status){
+          targetList.status[editingId] = originList.status[editingId];
+          delete originList.status[editingId];
+        }
+      }
+    }
   } else {
-    model.items.push({ id: uid(), sec, label, note });
+    targetList.items.push({ id: uid(), sec, label, note });
   }
   closeEditor(); render(); queueSave(true);
 });
 
 $("#fDelete").addEventListener("click", ()=>{
   if(!editingId) return;
-  const it = model.items.find(x=>x.id===editingId);
+  const originList = curList(editingOriginList || activeTab);
+  const it = originList.items.find(x=>x.id===editingId);
   if(!confirm(`Delete “${it?it.label:"this item"}” for everyone?`)) return;
-  model.items = model.items.filter(x=>x.id!==editingId);
-  delete model.status[editingId];
+  originList.items = originList.items.filter(x=>x.id!==editingId);
+  delete originList.status[editingId];
   closeEditor(); render(); queueSave(true);
 });
 
 /* ---------- sync ---------- */
 function setSync(cls,label){ dot.className="dot "+(cls||""); syncLabel.textContent=label; }
 function loadLocal(){
-  try{ const m=JSON.parse(localStorage.getItem("shop_model")||"null"); if(m&&Array.isArray(m.items)) model=m; }catch(_){}
+  try{
+    const m = normalize(JSON.parse(localStorage.getItem("shop_model")||"null"));
+    if(m) model = m;
+  }catch(_){}
 }
 function saveLocal(){ localStorage.setItem("shop_model", JSON.stringify(model)); }
 
