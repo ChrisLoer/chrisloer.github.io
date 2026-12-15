@@ -860,13 +860,13 @@
 
 <main class="page">
 
-  <!-- Cloud Sync Setup Banner (hides automatically once Apps Script URL is connected) -->
-  <div class="sync-banner no-print" id="syncBanner">
-    <div>
-      <strong>Shared Family Sync not connected yet:</strong> Checklist &amp; worksheet entries currently save only on this browser. Connect a private Google Apps Script backend (same pattern as <code>/shopping</code>) so Laura, Peter, Shomace &amp; Chris see live updates—or copy a snapshot link.
+  <!-- Cloud Sync Status / Passcode Banner -->
+  <div class="sync-banner no-print" id="syncBanner" hidden>
+    <div id="syncBannerMsg">
+      <strong>Family Passcode Required to Sync:</strong> Enter the shared family passcode once to load &amp; save everyone's checklist progress and worksheet dates.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn" id="openSyncModalBtn">Set Up Cloud Sync</button>
+      <button type="button" class="btn btn-primary" id="openSyncModalBtn">Enter Passcode</button>
       <button type="button" class="btn" id="copySnapshotBtn">Copy Link w/ Current Data</button>
     </div>
   </div>
@@ -1380,16 +1380,19 @@
     </p>
 
     <div class="sim-row">
-      <label for="syncUrlInput">Apps Script Web App URL (ends in <code>/exec</code>)</label>
-      <input type="text" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <label for="syncPassInput">Family Passcode (required to unlock shared cloud sync)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="syncPassInput" placeholder="Enter shared family passcode" autocomplete="off" />
+        <button type="button" class="btn" id="togglePassBtn" style="white-space:nowrap;">Show</button>
+      </div>
     </div>
     <div class="sim-row">
-      <label for="syncPassInput">Optional Family Passcode (must match <code>FAMILY_KEY</code> in script if set)</label>
-      <input type="text" id="syncPassInput" placeholder="Leave blank if no passcode set" />
+      <label for="syncUrlInput">Apps Script Web App URL (pre-configured)</label>
+      <input type="text" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-      <button type="button" class="btn btn-primary" id="saveSyncConfigBtn">Save &amp; Connect</button>
-      <button type="button" class="btn" id="copySyncInviteBtn">Copy Family Invite Link (Pre-Configured)</button>
+      <button type="button" class="btn btn-primary" id="saveSyncConfigBtn">Unlock &amp; Sync</button>
+      <button type="button" class="btn" id="copySyncInviteBtn">Copy Family Invite Link</button>
       <button type="button" class="btn" id="exportJsonBtn">Export JSON Backup</button>
     </div>
 
@@ -1459,7 +1462,7 @@ function respond(obj, cb) {
    here to enable automatic sync for all family members, or set
    it via the "Set Up Cloud Sync" modal / ?sync=... URL param.
    ============================================================ */
-const BACKEND_URL = "";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbyryrgJ4L_myKd54XdPOWH79grPkMsUdblwNG2grBk67JAJ1r2uwYv5i6HOHe7Al809ug/exec";
 const GENERATIONS = [
   {
     id: 0,
@@ -1799,7 +1802,7 @@ let dirty = false;
 let saveTimer = null;
 
 function getBackendUrl() {
-  return BACKEND_URL || localStorage.getItem(STORAGE_BACKEND) || "";
+  return localStorage.getItem(STORAGE_BACKEND) || BACKEND_URL || "";
 }
 function getFamilyKey() {
   return localStorage.getItem(STORAGE_KEY) || "";
@@ -1820,12 +1823,18 @@ function jsonp(url, qs) {
     document.head.appendChild(s);
   });
 }
+let syncAuthorized = false;
 function queueCloudSave(immediate) {
   localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checkedState));
   localStorage.setItem(STORAGE_FACTS, JSON.stringify(factsState));
   dirty = true;
   if (!getBackendUrl()) {
     setSyncUI("", "Local only");
+    return;
+  }
+  if (!syncAuthorized && !getFamilyKey()) {
+    setSyncUI("off", "Passcode required");
+    document.getElementById("syncBanner").hidden = false;
     return;
   }
   setSyncUI("busy", "Saving…");
@@ -1850,19 +1859,25 @@ async function pushCloudState() {
 async function pullCloudState() {
   const url = getBackendUrl();
   const banner = document.getElementById("syncBanner");
+  const bannerMsg = document.getElementById("syncBannerMsg");
   if (!url) {
+    bannerMsg.innerHTML = "<strong>Shared Family Sync not connected yet:</strong> Checklist &amp; worksheet entries currently save only on this browser.";
     banner.hidden = false;
     setSyncUI("", "Local only");
     return;
   }
-  banner.hidden = true;
   try {
     const keyParam = getFamilyKey() ? "&key=" + encodeURIComponent(getFamilyKey()) : "";
     const resp = await jsonp(url, "action=load" + keyParam);
     if (resp && resp.error === "unauthorized") {
+      syncAuthorized = false;
+      bannerMsg.innerHTML = "<strong>Family Passcode Required to Sync:</strong> Enter the shared family passcode once to load &amp; save everyone's checklist progress and worksheet dates.";
+      banner.hidden = false;
       setSyncUI("off", "Passcode required");
       return;
     }
+    syncAuthorized = true;
+    banner.hidden = true;
     if (!dirty && resp && resp.state) {
       if (resp.state.checks) {
         checkedState = Object.assign({}, checkedState, resp.state.checks);
@@ -1886,9 +1901,16 @@ async function pullCloudState() {
 }
 function applyUrlBootstrap() {
   const params = new URLSearchParams(location.search);
+  let touchedUrl = false;
   if (params.get("sync")) {
     localStorage.setItem(STORAGE_BACKEND, params.get("sync"));
-    if (params.get("key")) localStorage.setItem(STORAGE_KEY, params.get("key"));
+    touchedUrl = true;
+  }
+  if (params.get("key")) {
+    localStorage.setItem(STORAGE_KEY, params.get("key"));
+    touchedUrl = true;
+  }
+  if (touchedUrl) {
     history.replaceState(null, "", location.pathname + location.hash);
   }
   if (location.hash.startsWith("#data=")) {
@@ -2310,21 +2332,32 @@ document.getElementById("openSyncModalBtn").addEventListener("click", openSyncMo
 document.getElementById("closeSyncModalBtn").addEventListener("click", () => { syncModal.hidden = true; });
 syncModal.addEventListener("click", e => { if (e.target === syncModal) syncModal.hidden = true; });
 
-document.getElementById("saveSyncConfigBtn").addEventListener("click", () => {
+document.getElementById("togglePassBtn").addEventListener("click", e => {
+  const inp = document.getElementById("syncPassInput");
+  inp.type = inp.type === "password" ? "text" : "password";
+  e.target.textContent = inp.type === "password" ? "Show" : "Hide";
+});
+
+document.getElementById("saveSyncConfigBtn").addEventListener("click", async () => {
   const u = document.getElementById("syncUrlInput").value.trim();
   const k = document.getElementById("syncPassInput").value.trim();
-  if (u) localStorage.setItem(STORAGE_BACKEND, u); else localStorage.removeItem(STORAGE_BACKEND);
+  if (u && u !== BACKEND_URL) localStorage.setItem(STORAGE_BACKEND, u); else localStorage.removeItem(STORAGE_BACKEND);
   if (k) localStorage.setItem(STORAGE_KEY, k); else localStorage.removeItem(STORAGE_KEY);
   syncModal.hidden = true;
-  pullCloudState();
-  if (u) queueCloudSave(true);
+  await pullCloudState();
+  if (syncAuthorized && (Object.keys(checkedState).length || Object.keys(factsState).length)) {
+    queueCloudSave(true);
+  }
 });
 
 document.getElementById("copySyncInviteBtn").addEventListener("click", e => {
   const u = document.getElementById("syncUrlInput").value.trim() || getBackendUrl();
   if (!u) { alert("Paste your Apps Script /exec URL first."); return; }
   const k = document.getElementById("syncPassInput").value.trim() || getFamilyKey();
-  const invite = `${location.origin}${location.pathname}?sync=${encodeURIComponent(u)}${k ? "&key=" + encodeURIComponent(k) : ""}`;
+  const qs = [];
+  if (u !== BACKEND_URL) qs.push("sync=" + encodeURIComponent(u));
+  if (k) qs.push("key=" + encodeURIComponent(k));
+  const invite = `${location.origin}${location.pathname}${qs.length ? "?" + qs.join("&") : ""}`;
   navigator.clipboard.writeText(invite).then(() => {
     const b = e.target; const old = b.textContent;
     b.textContent = "Invite Link Copied!";
