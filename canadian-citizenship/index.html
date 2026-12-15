@@ -118,6 +118,83 @@
     transition: width 0.25s ease;
   }
 
+  /* Sync Status Pill & Modal */
+  .sync-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .sync-btn:hover { border-color: var(--navy); color: var(--ink); }
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
+  }
+  .sync-dot.ok { background: #10b981; }
+  .sync-dot.busy { background: #f59e0b; }
+  .sync-dot.off { background: #ef4444; }
+  .sync-banner {
+    background: var(--amber-soft);
+    border: 1px solid #fcd34d;
+    color: #78350f;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sync-banner[hidden] { display: none; }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal-dialog {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  }
+  .modal-dialog h3 { margin: 0 0 8px; font-size: 18px; }
+  .code-snippet {
+    background: #181c20;
+    color: #f3f4f6;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.8px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
   /* Main Container */
   .page {
     max-width: 1120px;
@@ -767,14 +844,31 @@
       <a href="#budget">Cost Calculator</a>
       <a href="#letter">Cover Letter</a>
     </nav>
-    <div class="progress-pill" id="topProgressPill">
-      <div class="progress-pill-bar"><div class="progress-pill-fill" id="topProgressFill"></div></div>
-      <span id="topProgressText">0 / 0 done</span>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="sync-btn" id="syncStatusBtn" title="Configure shared cloud sync for the family">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncLabel">Local only</span>
+      </button>
+      <div class="progress-pill" id="topProgressPill">
+        <div class="progress-pill-bar"><div class="progress-pill-fill" id="topProgressFill"></div></div>
+        <span id="topProgressText">0 / 0 done</span>
+      </div>
     </div>
   </div>
 </header>
 
 <main class="page">
+
+  <!-- Cloud Sync Setup Banner (hides automatically once Apps Script URL is connected) -->
+  <div class="sync-banner no-print" id="syncBanner">
+    <div>
+      <strong>Shared Family Sync not connected yet:</strong> Checklist &amp; worksheet entries currently save only on this browser. Connect a private Google Apps Script backend (same pattern as <code>/shopping</code>) so Laura, Peter, Shomace &amp; Chris see live updates—or copy a snapshot link.
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn" id="openSyncModalBtn">Set Up Cloud Sync</button>
+      <button type="button" class="btn" id="copySnapshotBtn">Copy Link w/ Current Data</button>
+    </div>
+  </div>
 
   <!-- Hero Banner -->
   <section class="hero" style="margin-top:0;">
@@ -783,87 +877,50 @@
       <span>•</span>
       <span>Bill C-3 (In Force Dec 15, 2025)</span>
       <span>•</span>
-      <span>9 Family Members Mapped</span>
+      <span>Remillard–Lyman–Loer Plan</span>
     </div>
     <h1>Remillard · Lyman · Loer — Family Canadian Citizenship Plan</h1>
     <p class="hero-sub">
-      Complete legal assessment &amp; action plan covering <strong>Laura Lyman</strong>, <strong>Christopher &amp; Shomace Loer</strong>, <strong>Aram &amp; Taraneh Loer</strong>, and <strong>Peter, Petra, Caron &amp; Kaarina Loer</strong> — spanning four distinct legal tracks.
+      Complete legal assessment &amp; shared action plan for the <strong>5-person Remillard Bill C-3 bundle</strong> (<strong>Laura Lyman</strong>, <strong>Christopher Loer</strong>, <strong>Peter Loer</strong>, <strong>Aram Loer</strong> &amp; <strong>Taraneh Loer</strong>) plus <strong>Shomace Fallah-Loer</strong>'s spousal Permanent Residence &amp; citizenship roadmap.
     </p>
     <div class="hero-kpis">
       <div class="kpi">
-        <div class="kpi-label">Bill C-3 Bundle (Track 3)</div>
-        <div class="kpi-val">5 Eligible Applicants</div>
-        <div class="kpi-note">Laura, Chris, Peter, Aram &amp; Taraneh (~35 mos)</div>
+        <div class="kpi-label">Bill C-3 Bundle (CIT 0001)</div>
+        <div class="kpi-val">5 Eligible Descendants</div>
+        <div class="kpi-note">Laura, Chris, Peter, Aram &amp; Taraneh</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Fast-Track via Petra (Track 2)</div>
-        <div class="kpi-val">Caron &amp; Kaarina · ~5 Mos</div>
-        <div class="kpi-note">1st-gen via Canadian-born mother (online!)</div>
+        <div class="kpi-label">Canadian Root (Gen 0)</div>
+        <div class="kpi-val">Napierville, QC · 1857</div>
+        <div class="kpi-note">Édouard Rémillard (bapt. June 7, 1857)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Petra Loer (Track 1)</div>
-        <div class="kpi-val">Already a Citizen</div>
-        <div class="kpi-note">U.S. naturalization did NOT strip citizenship</div>
+        <div class="kpi-label">Application Fee &amp; Wait</div>
+        <div class="kpi-val">$75 CAD · ~35 Mos</div>
+        <div class="kpi-note">Bundled paper packet (no residency test)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Shomace Fallah-Loer (Track 4)</div>
+        <div class="kpi-label">Shomace Fallah-Loer</div>
         <div class="kpi-val">Spousal PR → Citizen</div>
-        <div class="kpi-note">Sponsorable by Chris once CIT 0001 issued</div>
+        <div class="kpi-note">Move first (Dual Intent + SOWP) or apply Outland</div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 0: Family Roster & 4 Distinct Tracks -->
+  <!-- SECTION 0: Family Roster (Focused on Remillard Bundle + Shomace) -->
   <section id="roster" style="margin-top:20px;">
     <div class="section-head">
       <div>
-        <h2>Family Roster: 4 Distinct Citizenship Pathways</h2>
-        <p>Not everyone in the family should use the same route—Petra's Canadian birth gives Caron &amp; Kaarina a ~30-month shortcut, while Shomace follows the spousal PR track.</p>
+        <h2>Family Pathways: Remillard Bill C-3 Bundle &amp; Spousal PR</h2>
+        <p>Five direct descendants qualify automatically under Bill C-3; Shomace follows Canada's spousal Permanent Residence pathway once Christopher's certificate is issued.</p>
       </div>
     </div>
 
-    <div class="roster-grid">
-      <!-- Track 1: Petra -->
-      <div class="track-card t-teal">
-        <div class="track-eyebrow" style="color:var(--teal);">Track 1 · Already Holds Proof</div>
-        <h3 style="margin:0; font-size:16px;">Canadian by Birth (Dual Citizen)</h3>
-        <div class="track-names">
-          <span class="person-chip">Petra Loer</span>
-        </div>
-        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
-          <strong>Did Petra lose Canadian citizenship when naturalizing as a U.S. citizen? No.</strong> Canada has allowed dual citizenship since <strong>Feb 15, 1977</strong> (and automatically restored any 1947–1977 losses in 2009). Canada does <em>not</em> treat the U.S. Oath of Allegiance as formal renunciation (which requires filing Form CIT 0302 directly with IRCC). Her Canadian provincial birth certificate is already valid proof of citizenship for a Canadian passport.
-        </p>
-        <div class="track-stats">
-          <span>Form: None (Birth Cert = Proof)</span>
-          <span>•</span>
-          <span>Fee: $0</span>
-        </div>
-      </div>
-
-      <!-- Track 2: Caron & Kaarina -->
-      <div class="track-card t-navy">
-        <div class="track-eyebrow" style="color:var(--navy);">Track 2 · Fast-Track 1st-Gen (Online!)</div>
-        <h3 style="margin:0; font-size:16px;">1st-Gen Descent via Petra</h3>
-        <div class="track-names">
-          <span class="person-chip">Caron Loer</span>
-          <span class="person-chip">Kaarina Loer</span>
-        </div>
-        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
-          <strong>Big shortcut — do NOT wait on the 5-generation Remillard chain!</strong> Because their mother Petra was born in Canada, Caron &amp; Kaarina are textbook <strong>1st-generation citizens by descent</strong>. File <strong>CIT 0001 online</strong> using only Petra's Canadian birth certificate + Petra's marriage certificate + Caron/Kaarina's birth certificates.
-        </p>
-        <div class="track-stats">
-          <span>Wait: ~5 months</span>
-          <span>•</span>
-          <span>Fee: $75 CAD each</span>
-          <span>•</span>
-          <span>File Online</span>
-        </div>
-      </div>
-
-      <!-- Track 3: Remillard Bill C-3 Bundle -->
+    <div class="two-col">
+      <!-- Remillard Bill C-3 Bundle -->
       <div class="track-card t-maple">
-        <div class="track-eyebrow" style="color:var(--maple);">Track 3 · Bundled Bill C-3 Paper Packet</div>
-        <h3 style="margin:0; font-size:16px;">Remillard–Lyman–Loer Descent</h3>
+        <div class="track-eyebrow" style="color:var(--maple);">Primary Track · Bundled Bill C-3 Paper Packet</div>
+        <h3 style="margin:0; font-size:17px;">Remillard–Lyman–Loer Descent (5 Applicants)</h3>
         <div class="track-names">
           <span class="person-chip">Laura Lyman (Gen 3)</span>
           <span class="person-chip">Christopher Loer (Gen 4)</span>
@@ -871,34 +928,47 @@
           <span class="person-chip">Aram Loer (Gen 5)</span>
           <span class="person-chip">Taraneh Loer (Gen 5 · b. 2019)</span>
         </div>
-        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
-          All 5 were born abroad <strong>before Dec 15, 2025</strong>, so Bill C-3 removes the First-Generation Limit with <strong>no physical-presence test</strong>. (Marriage to Petra doesn't give Peter citizenship, so Peter joins via Laura!) Bundle all 5 into <strong>one paper courier envelope</strong> sharing one set of Remillard/Lyman records. <em>Minors:</em> under 14 → parent signs; 14+ → minor signs &amp; parent co-signs.
+        <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">
+          All five were born abroad <strong>before December 15, 2025</strong> (Taraneh in 2019 is the youngest), so Bill C-3 retroactively eliminates the First-Generation Limit with <strong>no 1,095-day physical-presence requirement</strong>. Bundle all five CIT 0001 applications into <strong>one paper courier envelope</strong> sharing one set of color copies of the historical Remillard/Lyman vital records.
         </p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--ink-muted);">
+          <li><strong>Minors signature rule:</strong> Under age 14 (Taraneh) → parent signs CIT 0001; age 14+ → minor signs <em>and</em> parent co-signs (“Parent”).</li>
+          <li><strong>Future Gen 6 note:</strong> When Aram or Taraneh eventually have children born outside Canada, they will need 1,095 cumulative days (3 yrs) physically in Canada prior to birth (e.g., university in Canada) to pass citizenship on.</li>
+        </ul>
         <div class="track-stats">
-          <span>Wait: ~35 months</span>
+          <span>Form: CIT 0001 (Paper Bundle)</span>
           <span>•</span>
           <span>Fee: $75 CAD each</span>
           <span>•</span>
-          <span>Bundled Paper</span>
+          <span>Est. Wait: ~35 months</span>
         </div>
       </div>
 
-      <!-- Track 4: Shomace -->
+      <!-- Shomace Spousal Pathway -->
       <div class="track-card t-amber">
-        <div class="track-eyebrow" style="color:var(--amber);">Track 4 · Spousal Sponsorship → PR → Citizen</div>
-        <h3 style="margin:0; font-size:16px;">Spouse of Canadian Citizen</h3>
+        <div class="track-eyebrow" style="color:var(--amber);">Spousal Track · Permanent Residence → Citizenship</div>
+        <h3 style="margin:0; font-size:17px;">Shomace Fallah-Loer (U.S. &amp; Iranian Citizen)</h3>
         <div class="track-names">
-          <span class="person-chip">Shomace Fallah-Loer (U.S. &amp; Iran)</span>
+          <span class="person-chip">Shomace Fallah-Loer</span>
         </div>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">
+          Canada does <strong>not</strong> grant citizenship by marriage, so Shomace cannot apply on CIT 0001. Once Christopher receives his Citizenship Certificate, he can sponsor Shomace for <strong>Canadian Permanent Residence (PR)</strong> (~$1,260 CAD + $85 biometrics). After landing as a PR + <strong>1,095 days (3 yrs) physically in Canada</strong> within 5 years, she becomes eligible for Canadian citizenship.
+        </p>
         <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
-          Canada does <strong>not</strong> grant citizenship by marriage (cannot use CIT 0001). Once Christopher receives his Citizenship Certificate, he can sponsor Shomace for <strong>Permanent Residence (PR)</strong>—even while living in the U.S., with proof of intent to relocate to Canada (~12–18 mos). After landing as PR + <strong>1,095 days physically in Canada</strong> (in 5 yrs), she qualifies for citizenship. <em>Triple citizenship:</em> allowed by Canada &amp; U.S.; Iran doesn't formally recognize dual/triple nationality inside Iran (use Iranian passport if visiting Iran).
+          <strong>Move first or apply before moving?</strong> Both work! See the dedicated comparison matrix in Section 2 below—including <strong>Dual Intent</strong>, the <strong>Spousal Open Work Permit (SOWP)</strong>, medical exemptions, and Iranian dual-citizen security screening timelines.
         </p>
         <div class="track-stats">
-          <span>PR: ~12–18 mos</span>
+          <span>PR Fees: $1,260 + $85 CAD</span>
           <span>•</span>
-          <span>Fees: $1,260 + $85 CAD</span>
+          <span>Standard PR: ~12–18 mos*</span>
+          <span>•</span>
+          <span>Triple Citizenship: OK (CA &amp; US)</span>
         </div>
       </div>
+    </div>
+
+    <div class="callout callout-navy" style="margin-top:14px; margin-bottom:0; font-size:13.3px;">
+      <strong>Brief Side Note on Peter's Wife &amp; Kids:</strong> Because <strong>Petra Loer</strong> was born in Canada, she <em>kept</em> her Canadian citizenship when naturalizing as a U.S. citizen (Canada has permitted dual citizenship since Feb 15, 1977 and restored earlier losses in 2009; the U.S. oath is not a Canadian renunciation). Consequently, <strong>Carson Loer</strong> and <strong>Kaarina Loer</strong> have their own much faster (~5-month) 1st-generation online CIT 0001 route directly through Petra and don't need to be included in this Remillard bundle.
     </div>
   </section>
 
@@ -1007,8 +1077,6 @@
         <div class="sim-row">
           <label for="simRole">Which family member are you checking?</label>
           <select id="simRole">
-            <option value="petra">Petra Loer (Born in Canada — Dual U.S./Canadian)</option>
-            <option value="caron_kaarina">Caron Loer &amp; Kaarina Loer (Gen 1 via Petra!)</option>
             <option value="gen3">Laura Lyman Loer (Gen 3 — Remillard line)</option>
             <option value="gen4" selected>Christopher Jacob Loer / Peter Loer (Gen 4 — Remillard line)</option>
             <option value="gen5">Aram Loer &amp; Taraneh Loer (Gen 5 — born 2019 &amp; earlier)</option>
@@ -1051,7 +1119,37 @@
           <li><strong>Dual Citizenship &amp; Taxes:</strong> Both the U.S. and Canada permit dual citizenship. Canada taxes based on <strong>residency, not citizenship</strong>—holding a Canadian passport creates zero Canadian tax filing obligations while living in the U.S.</li>
         </ul>
         <div class="callout callout-amber" style="margin-bottom:0;">
-          <strong>Honest Legal Caveat (Pre-1947 2nd-Gen Nuance):</strong> Because Yvonne was born abroad before Jan 1, 1947 (her mother Grace died in Aug 1940), 4th-generation pre-1947 applications are closely scrutinized by IRCC. While IRCC's post-C-3 operational posture covers pre-1947 multi-generational chains, consider a <strong>1-hour review with a Canadian citizenship lawyer</strong> before mailing—especially given the ~35-month wait.
+          <strong>Honest Legal Caveat (Pre-1947 2nd-Gen Nuance):</strong> Because Yvonne was born abroad before Jan 1, 1947 (her mother Grace died in Aug 1940), 4th/5th-generation pre-1947 applications are closely scrutinized by IRCC. While IRCC's post-C-3 operational posture covers pre-1947 multi-generational chains, consider a <strong>1-hour review with a Canadian citizenship lawyer</strong> before mailing—especially given the ~35-month wait.
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Spousal Strategy Card: Move First vs Apply Before Moving -->
+    <div class="card" style="margin-top:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0; font-size:17px;">Shomace's Spousal PR Timing: Move to Canada First vs. Apply Before Moving?</h3>
+          <p style="margin:3px 0 0; font-size:13.5px; color:var(--ink-muted);">Once Christopher has his Citizenship Certificate, spousal PR for a long-term marriage with children is <strong>very high-approval (~95%+)</strong>—spouses are even <strong>exempt from medical “excessive demand” refusals</strong> (IRPA s. 38(2)(c)). Only criminal inadmissibility (e.g., DUI) or public health/safety risks can block it.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div style="background:var(--teal-soft); border:1px solid #99f6e4; border-radius:10px; padding:14px 16px;">
+          <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--teal); letter-spacing:0.05em;">Option A · Move First → Apply Inside Canada</div>
+          <h4 style="margin:4px 0 8px; font-size:15px;">Dual Intent Entry + Outland-in-Canada + Open Work Permit</h4>
+          <ul style="margin:0; padding-left:18px; font-size:13.3px; color:#134e4a; display:flex; flex-direction:column; gap:5px;">
+            <li><strong>Legal to do:</strong> Under <strong>IRPA s. 22(2) (Dual Intent)</strong>, as a visa-exempt U.S. citizen Shomace can enter Canada as a visitor accompanying her Canadian citizen spouse and children, then submit <strong>Family Class (Outland) sponsorship while living together in Canada</strong> (keeps travel flexibility &amp; appeal rights).</li>
+            <li><strong>Open Work Permit (SOWP):</strong> As soon as IRCC sends the <strong>AOR (~1–3 mos)</strong>, Shomace can apply for a Spousal Open Work Permit (LMIA code A74) allowing her to work for any Canadian employer while PR finishes!</li>
+            <li><strong>Watch-outs:</strong> (1) At the border, she enters as a <em>visitor</em> (ship household goods under Chris's returning-citizen BSF186 paperwork); (2) plan for a <strong>~4–7 month gap</strong> without Canadian work authorization and carry private health insurance until provincial coverage starts; (3) extend visitor status via Visitor Record if needed before SOWP arrives.</li>
+          </ul>
+        </div>
+        <div style="background:var(--navy-soft); border:1px solid #bfdbfe; border-radius:10px; padding:14px 16px;">
+          <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--navy); letter-spacing:0.05em;">Option B · Apply From U.S. Before Moving</div>
+          <h4 style="margin:4px 0 8px; font-size:15px;">Outland Sponsorship While Still Living in the U.S.</h4>
+          <ul style="margin:0; padding-left:18px; font-size:13.3px; color:#1e3a5f; display:flex; flex-direction:column; gap:5px;">
+            <li><strong>No work or healthcare gap on arrival:</strong> Shomace lands in Canada on Day 1 as a full Permanent Resident with immediate work authorization and eligibility for provincial healthcare.</li>
+            <li><strong>Intent to reside required:</strong> As a Canadian citizen abroad, Christopher can sponsor from the U.S., but must submit concrete evidence of plans to move to Canada once PR is approved (job plans, housing research, resignation/relocation plan).</li>
+            <li><strong>Timing trade-off (Iranian dual-citizen note):</strong> Standard Outland PR takes ~12–18 months, <em>but</em> IRCC/CBSA/CSIS frequently route Iranian-citizen applicants into enhanced security screening, which can extend final PR approval to <strong>24–36+ months</strong> (the vast majority still pass!). If you don't want to wait 2–3 years in the U.S. for security screening to clear, <strong>Option A (moving first + SOWP)</strong> lets Shomace live &amp; work in Canada while waiting.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1095,9 +1193,12 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <div>
           <strong style="font-size:15px;">Family Dates &amp; Details Worksheet</strong>
-          <span style="font-size:12.5px; color:var(--ink-soft); margin-left:6px;">Fill in missing dates once confirmed — automatically updates the IRCC Cover Letter below (stored locally only)</span>
+          <span style="font-size:12.5px; color:var(--ink-soft); margin-left:6px;">Fill in missing dates once confirmed — automatically updates the IRCC Cover Letter below and syncs across devices once cloud sync is connected</span>
         </div>
-        <button class="btn no-print" id="clearFactsBtn" type="button">Reset Defaults</button>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="copySnapshotBtn2" type="button">Copy Shareable Snapshot Link</button>
+          <button class="btn" id="clearFactsBtn" type="button">Reset Defaults</button>
+        </div>
       </div>
       <div class="facts-grid">
         <div class="fact-field">
@@ -1166,10 +1267,10 @@
       <div class="calc-controls">
         <div>
           <label for="calcApplicants" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">
-            Track 3 (Remillard Bundle) Applicants: <strong id="calcApplicantsVal" style="color:var(--maple);">5</strong>
+            Remillard Bundle Applicants: <strong id="calcApplicantsVal" style="color:var(--maple);">5</strong>
           </label>
           <input type="range" id="calcApplicants" min="1" max="8" value="5" style="width:100%; accent-color:var(--maple);" />
-          <div style="font-size:12px; color:var(--ink-soft);">5 = Laura, Chris, Peter, Aram &amp; Taraneh (Caron &amp; Kaarina apply separately online via Petra!)</div>
+          <div style="font-size:12px; color:var(--ink-soft);">5 = Laura, Chris, Peter, Aram &amp; Taraneh (all share one set of historical records)</div>
         </div>
         <div>
           <label for="calcQcRes" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">BAnQ 1857 Quebec Record Rate</label>
@@ -1224,7 +1325,98 @@
 
 </main>
 
+<!-- Cloud Sync Setup Modal -->
+<div class="modal-backdrop" id="syncModal" hidden>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="syncModalTitle">Shared Family Cloud Sync (Google Apps Script)</h3>
+      <button type="button" class="btn" id="closeSyncModalBtn">Close</button>
+    </div>
+    <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-muted);">
+      Uses the exact same zero-cost, never-expiring pattern as your <code>/shopping</code> list: a tiny private Google Apps Script in your Google Drive storing checklist checkmarks and worksheet dates in <code>ScriptProperties</code> (never expires during a 3-year IRCC wait, and supports an optional family passcode so random visitors can't read family birth dates).
+    </p>
+
+    <div class="sim-row">
+      <label for="syncUrlInput">Apps Script Web App URL (ends in <code>/exec</code>)</label>
+      <input type="text" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+    </div>
+    <div class="sim-row">
+      <label for="syncPassInput">Optional Family Passcode (must match <code>FAMILY_KEY</code> in script if set)</label>
+      <input type="text" id="syncPassInput" placeholder="Leave blank if no passcode set" />
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+      <button type="button" class="btn btn-primary" id="saveSyncConfigBtn">Save &amp; Connect</button>
+      <button type="button" class="btn" id="copySyncInviteBtn">Copy Family Invite Link (Pre-Configured)</button>
+      <button type="button" class="btn" id="exportJsonBtn">Export JSON Backup</button>
+    </div>
+
+    <details>
+      <summary style="cursor:pointer; font-weight:700; font-size:13.5px; color:var(--navy); margin-bottom:8px;">1-Minute Setup: Copy Google Apps Script Code (Code.gs)</summary>
+      <ol style="font-size:12.8px; color:var(--ink-muted); padding-left:18px; margin:6px 0 10px;">
+        <li>Go to <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer">script.google.com</a> → <strong>New Project</strong>.</li>
+        <li>Replace <code>Code.gs</code> with the code below (optionally set <code>FAMILY_KEY</code> to a shared family word).</li>
+        <li>Click <strong>Deploy → New deployment → Web app</strong> (Execute as: <strong>Me</strong>; Who has access: <strong>Anyone</strong>) → copy the <code>/exec</code> URL and paste it above (or hardcode it in <code>BACKEND_URL</code> in <code>index.html</code>).</li>
+      </ol>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+        <button type="button" class="btn" id="copyGasBtn">Copy Code.gs</button>
+      </div>
+      <div class="code-snippet" id="gasSnippet">const PROP_KEY = "loer_citizenship_state_v1";
+const FAMILY_KEY = ""; // Optional shared family passcode (e.g. "remillard1857")
+
+function doGet(e) {
+  const cb = (e.parameter && e.parameter.callback) || "";
+  const key = (e.parameter && e.parameter.key) || "";
+  if (FAMILY_KEY && key !== FAMILY_KEY) {
+    return respond({ ok: false, error: "unauthorized" }, cb);
+  }
+  const raw = PropertiesService.getScriptProperties().getProperty(PROP_KEY);
+  const state = raw ? JSON.parse(raw) : null;
+  return respond({ ok: true, state: state }, cb);
+}
+
+function doPost(e) {
+  const payload = JSON.parse(e.postData.contents || "{}");
+  if (FAMILY_KEY && payload.key !== FAMILY_KEY) {
+    return respond({ ok: false, error: "unauthorized" }, "");
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const curRaw = props.getProperty(PROP_KEY);
+    const cur = curRaw ? JSON.parse(curRaw) : { checks: {}, facts: {} };
+    const merged = {
+      checks: Object.assign({}, cur.checks || {}, payload.checks || {}),
+      facts: Object.assign({}, cur.facts || {}, payload.facts || {}),
+      updatedAt: new Date().toISOString()
+    };
+    props.setProperty(PROP_KEY, JSON.stringify(merged));
+    return respond({ ok: true, updatedAt: merged.updatedAt }, "");
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function respond(obj, cb) {
+  const json = JSON.stringify(obj);
+  if (cb) {
+    return ContentService.createTextOutput(cb + "(" + json + ");")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
+    </details>
+  </div>
+</div>
+
 <script>
+/* ============================================================
+   CLOUD SYNC: paste your Google Apps Script Web App URL (/exec)
+   here to enable automatic sync for all family members, or set
+   it via the "Set Up Cloud Sync" modal / ?sync=... URL param.
+   ============================================================ */
+const BACKEND_URL = "";
 const GENERATIONS = [
   {
     id: 0,
@@ -1386,7 +1578,7 @@ const GENERATIONS = [
     facts: [
       ["Parents", "Christopher Jacob Loer & Shomace Fallah-Loer"],
       ["Cutoff Status", "Taraneh (born 2019) is the youngest — BOTH were born well before Dec 15, 2025, so NO 1,095-day physical presence test applies!"],
-      ["Cousins Caron & Kaarina", "Peter & Petra's children Caron & Kaarina Loer are 1st-gen Canadian via Petra (born in Canada) and should file ONLINE (~5 months) instead of joining this 35-month Remillard bundle!"],
+      ["Cousins Carson & Kaarina", "Peter & Petra's children Carson & Kaarina Loer have their own faster (~5-month) 1st-generation online route directly through Petra (born in Canada) and don't need this Remillard bundle"],
       ["Future Gen 6 Note", "When Aram or Taraneh eventually have children abroad (post-Dec 15, 2025), they will need 1,095 cumulative days (3 yrs) physically in Canada prior to birth (e.g., university in Canada) to pass citizenship on"]
     ],
     legal: "Bill C-3 imposes NO generational cap for births outside Canada prior to December 15, 2025. Both Aram and Taraneh are automatically Canadian citizens from birth via Christopher → Laura → Yvonne → Leo → Édouard, and can be bundled right into the same family paper envelope.",
@@ -1417,9 +1609,9 @@ const CHECKLIST_PHASES = [
       },
       {
         id: "t2",
-        title: "Kick off Track 2 Fast-Track for Caron & Kaarina Loer (online via Petra!)",
-        detail: "Petra Loer's provincial Canadian birth certificate + Petra's marriage certificate + Caron & Kaarina's birth certificates are all they need to submit Form CIT 0001 ONLINE (~5-month processing, $75 CAD each) — no need to wait on Quebec/MN/ND archives!",
-        tags: [{ text: "Fast Track (~5 mos)", cls: "" }, { text: "$75 CAD × 2", cls: "tag-cost" }]
+        title: "Confirm Laura & Peter's birth/marriage details for the 5-person Remillard bundle",
+        detail: "Gather birth counties/dates for Laura Lyman Loer (Gen 3), Christopher & Peter Loer (Gen 4), and Aram & Taraneh Loer (Gen 5) so all 5 can share one bundled paper courier packet.",
+        tags: [{ text: "Saves Money", cls: "" }]
       }
     ]
   },
@@ -1553,11 +1745,129 @@ const CHECKLIST_PHASES = [
 
 const STORAGE_CHECKS = "loer_ca_checks_v1";
 const STORAGE_FACTS = "loer_ca_facts_v1";
+const STORAGE_BACKEND = "loer_ca_backend_v1";
+const STORAGE_KEY = "loer_ca_pass_v1";
 
 let activeGen = 0;
 let activeFilter = "all";
 let checkedState = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
 let factsState = JSON.parse(localStorage.getItem(STORAGE_FACTS) || "{}");
+let dirty = false;
+let saveTimer = null;
+
+function getBackendUrl() {
+  return BACKEND_URL || localStorage.getItem(STORAGE_BACKEND) || "";
+}
+function getFamilyKey() {
+  return localStorage.getItem(STORAGE_KEY) || "";
+}
+function setSyncUI(cls, label) {
+  document.getElementById("syncDot").className = "sync-dot " + (cls || "");
+  document.getElementById("syncLabel").textContent = label;
+}
+function jsonp(url, qs) {
+  return new Promise((resolve, reject) => {
+    const cb = "__cacb" + Math.random().toString(36).slice(2);
+    const s = document.createElement("script");
+    const t = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 12000);
+    function cleanup() { clearTimeout(t); try { delete window[cb]; } catch (_) { window[cb] = undefined; } s.remove(); }
+    window[cb] = d => { cleanup(); resolve(d); };
+    s.onerror = () => { cleanup(); reject(new Error("script error")); };
+    s.src = url + (url.includes("?") ? "&" : "?") + qs + "&callback=" + cb + "&t=" + Date.now();
+    document.head.appendChild(s);
+  });
+}
+function queueCloudSave(immediate) {
+  localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checkedState));
+  localStorage.setItem(STORAGE_FACTS, JSON.stringify(factsState));
+  dirty = true;
+  if (!getBackendUrl()) {
+    setSyncUI("", "Local only");
+    return;
+  }
+  setSyncUI("busy", "Saving…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(pushCloudState, immediate ? 0 : 650);
+}
+async function pushCloudState() {
+  const url = getBackendUrl();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ key: getFamilyKey(), checks: checkedState, facts: factsState })
+    });
+    dirty = false;
+    setSyncUI("ok", "Synced");
+  } catch (_) {
+    setSyncUI("off", "Offline — saved locally");
+  }
+}
+async function pullCloudState() {
+  const url = getBackendUrl();
+  const banner = document.getElementById("syncBanner");
+  if (!url) {
+    banner.hidden = false;
+    setSyncUI("", "Local only");
+    return;
+  }
+  banner.hidden = true;
+  try {
+    const keyParam = getFamilyKey() ? "&key=" + encodeURIComponent(getFamilyKey()) : "";
+    const resp = await jsonp(url, "action=load" + keyParam);
+    if (resp && resp.error === "unauthorized") {
+      setSyncUI("off", "Passcode required");
+      return;
+    }
+    if (!dirty && resp && resp.state) {
+      if (resp.state.checks) {
+        checkedState = Object.assign({}, checkedState, resp.state.checks);
+        localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checkedState));
+      }
+      if (resp.state.facts) {
+        factsState = Object.assign({}, factsState, resp.state.facts);
+        localStorage.setItem(STORAGE_FACTS, JSON.stringify(factsState));
+        FACT_IDS.forEach(id => {
+          const inp = document.getElementById(id);
+          if (inp && document.activeElement !== inp) inp.value = factsState[id] || "";
+        });
+      }
+      renderChecklist();
+      renderCoverLetter();
+    }
+    setSyncUI(dirty ? "busy" : "ok", dirty ? "Saving…" : "Synced");
+  } catch (_) {
+    setSyncUI("off", "Offline — local copy");
+  }
+}
+function applyUrlBootstrap() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("sync")) {
+    localStorage.setItem(STORAGE_BACKEND, params.get("sync"));
+    if (params.get("key")) localStorage.setItem(STORAGE_KEY, params.get("key"));
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+  if (location.hash.startsWith("#data=")) {
+    try {
+      const decoded = JSON.parse(decodeURIComponent(atob(location.hash.slice(6))));
+      if (decoded.checks) checkedState = Object.assign({}, checkedState, decoded.checks);
+      if (decoded.facts) factsState = Object.assign({}, factsState, decoded.facts);
+      localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checkedState));
+      localStorage.setItem(STORAGE_FACTS, JSON.stringify(factsState));
+      history.replaceState(null, "", location.pathname);
+    } catch (_) {}
+  }
+}
+function copySnapshotLink(btnEl) {
+  const payload = btoa(encodeURIComponent(JSON.stringify({ checks: checkedState, facts: factsState })));
+  const url = `${location.origin}${location.pathname}#data=${payload}`;
+  navigator.clipboard.writeText(url).then(() => {
+    const old = btnEl.textContent;
+    btnEl.textContent = "Snapshot Link Copied!";
+    setTimeout(() => { btnEl.textContent = old; }, 2000);
+  }).catch(() => prompt("Copy this shareable snapshot link:", url));
+}
 
 // ---- 1. Lineage Explorer & Map ----
 function renderChain() {
@@ -1643,27 +1953,15 @@ function updateSimulator() {
   const renounce = document.getElementById("simRenounce").value;
   const out = document.getElementById("simOutput");
 
-  const specialRole = (role === "petra" || role === "caron_kaarina" || role === "shomace");
+  const specialRole = (role === "shomace");
   dobRow.style.display = specialRole ? "none" : "flex";
-  renounceRow.style.display = (role === "shomace") ? "none" : "flex";
+  renounceRow.style.display = specialRole ? "none" : "flex";
   presenceRow.style.display = (!specialRole && (dob === "after" || role === "gen6")) ? "flex" : "none";
 
-  if (role === "petra") {
-    out.className = "sim-result sim-pass";
-    out.innerHTML = `<strong>✓ Already a Canadian Citizen (Petra Loer):</strong><br/>
-    Born in Canada. Acquiring U.S. citizenship did <strong>not</strong> forfeit Canadian citizenship (dual citizenship has been permitted since Feb 15, 1977, and 1947–1977 losses were restored in 2009; the U.S. naturalization oath is not recognized as formal renunciation by Canada). Her Canadian provincial birth certificate is already valid proof of citizenship—no CIT 0001 needed!`;
-    return;
-  }
-  if (role === "caron_kaarina") {
-    out.className = "sim-result sim-pass";
-    out.innerHTML = `<strong>✓ Fast-Track 1st-Generation Citizens via Petra (~5 Months, Online!):</strong><br/>
-    Because their mother <strong>Petra Loer was born in Canada</strong>, Caron &amp; Kaarina do <em>not</em> need Bill C-3 or the 5-generation Remillard paper trail. Submit <strong>Form CIT 0001 online</strong> ($75 CAD each) with Petra's Canadian birth certificate, Petra's marriage certificate, and Caron/Kaarina's birth certificates.`;
-    return;
-  }
   if (role === "shomace") {
     out.className = "sim-result sim-cond";
     out.innerHTML = `<strong>Pathway via Spousal Permanent Residence (Shomace Fallah-Loer):</strong><br/>
-    Canada does <strong>not</strong> confer citizenship by marriage. Once Christopher receives his Citizenship Certificate, he can sponsor Shomace for <strong>Canadian Permanent Residence (PR)</strong> (Outland sponsorship ~$1,260 CAD + $85 biometrics, ~12–18 mos, showing intent to live in Canada). After landing as PR and accumulating <strong>1,095 days (3 yrs) physically in Canada</strong> within 5 years, she becomes eligible to apply for Canadian citizenship. Canada &amp; the U.S. both permit triple citizenship; Iran does not formally recognize dual/triple citizenship inside Iran.`;
+    Canada does <strong>not</strong> confer citizenship by marriage. Once Christopher receives his Citizenship Certificate, you can either <strong>(A) move to Canada first</strong> on Dual Intent (visa-exempt U.S. passport), apply Outland-in-Canada, and get a <strong>Spousal Open Work Permit</strong> after AOR (~1–3 mos), or <strong>(B) apply Outland from the U.S. first</strong>. Spouses are exempt from medical excessive-demand refusals; Iranian dual citizenship can add security-screening time (~24–36 mos), making Option A (living/working in Canada on SOWP while waiting) especially practical. After landing as PR + <strong>1,095 days physically in Canada</strong> (in 5 yrs), she qualifies for citizenship.`;
     return;
   }
 
@@ -1752,7 +2050,7 @@ function renderChecklist() {
       `;
       row.querySelector("input").addEventListener("change", e => {
         checkedState[task.id] = e.target.checked;
-        localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checkedState));
+        queueCloudSave(false);
         renderChecklist();
       });
       block.appendChild(row);
@@ -1781,7 +2079,7 @@ document.querySelectorAll("#filterGroup button").forEach(btn => {
 document.getElementById("resetChecksBtn").addEventListener("click", () => {
   if (confirm("Clear all checklist checkmarks?")) {
     checkedState = {};
-    localStorage.setItem(STORAGE_CHECKS, "{}");
+    queueCloudSave(true);
     renderChecklist();
   }
 });
@@ -1822,13 +2120,8 @@ function updateCalculator() {
     </tr>
   `).join("") + `
     <tr class="calc-total-row">
-      <td colspan="2">Track 3 Remillard Bundle Total (${n} applicant${n > 1 ? "s" : ""}) — <strong>~$${perPerson.toLocaleString()} / person</strong></td>
+      <td colspan="2">Remillard Bundle Total (${n} applicant${n > 1 ? "s" : ""}) — <strong>~$${perPerson.toLocaleString()} / person</strong></td>
       <td class="num">$${total.toLocaleString()} USD</td>
-    </tr>
-    <tr>
-      <td><em>Separate Track 2 Fast-Track (Online):</em> Caron &amp; Kaarina Loer via Petra (2 × $75 CAD + photos)</td>
-      <td><span class="tag">Online · ~5 mos</span></td>
-      <td class="num">~$150 USD</td>
     </tr>
   `;
 }
@@ -1847,7 +2140,7 @@ function loadFacts() {
     if (factsState[id]) input.value = factsState[id];
     input.addEventListener("input", () => {
       factsState[id] = input.value.trim();
-      localStorage.setItem(STORAGE_FACTS, JSON.stringify(factsState));
+      queueCloudSave(false);
       renderCoverLetter();
     });
   });
@@ -1855,8 +2148,8 @@ function loadFacts() {
 
 document.getElementById("clearFactsBtn").addEventListener("click", () => {
   factsState = {};
-  localStorage.setItem(STORAGE_FACTS, "{}");
   FACT_IDS.forEach(id => { document.getElementById(id).value = ""; });
+  queueCloudSave(true);
   renderCoverLetter();
 });
 
@@ -1962,13 +2255,71 @@ document.getElementById("copyLetterBtn").addEventListener("click", async () => {
   }
 });
 
+// Sync Modal & Share Controls
+const syncModal = document.getElementById("syncModal");
+function openSyncModal() {
+  document.getElementById("syncUrlInput").value = getBackendUrl();
+  document.getElementById("syncPassInput").value = getFamilyKey();
+  syncModal.hidden = false;
+}
+document.getElementById("syncStatusBtn").addEventListener("click", openSyncModal);
+document.getElementById("openSyncModalBtn").addEventListener("click", openSyncModal);
+document.getElementById("closeSyncModalBtn").addEventListener("click", () => { syncModal.hidden = true; });
+syncModal.addEventListener("click", e => { if (e.target === syncModal) syncModal.hidden = true; });
+
+document.getElementById("saveSyncConfigBtn").addEventListener("click", () => {
+  const u = document.getElementById("syncUrlInput").value.trim();
+  const k = document.getElementById("syncPassInput").value.trim();
+  if (u) localStorage.setItem(STORAGE_BACKEND, u); else localStorage.removeItem(STORAGE_BACKEND);
+  if (k) localStorage.setItem(STORAGE_KEY, k); else localStorage.removeItem(STORAGE_KEY);
+  syncModal.hidden = true;
+  pullCloudState();
+  if (u) queueCloudSave(true);
+});
+
+document.getElementById("copySyncInviteBtn").addEventListener("click", e => {
+  const u = document.getElementById("syncUrlInput").value.trim() || getBackendUrl();
+  if (!u) { alert("Paste your Apps Script /exec URL first."); return; }
+  const k = document.getElementById("syncPassInput").value.trim() || getFamilyKey();
+  const invite = `${location.origin}${location.pathname}?sync=${encodeURIComponent(u)}${k ? "&key=" + encodeURIComponent(k) : ""}`;
+  navigator.clipboard.writeText(invite).then(() => {
+    const b = e.target; const old = b.textContent;
+    b.textContent = "Invite Link Copied!";
+    setTimeout(() => { b.textContent = old; }, 2000);
+  }).catch(() => prompt("Copy this family invite link:", invite));
+});
+
+document.getElementById("copyGasBtn").addEventListener("click", e => {
+  const code = document.getElementById("gasSnippet").textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const b = e.target; b.textContent = "Copied Code.gs!";
+    setTimeout(() => { b.textContent = "Copy Code.gs"; }, 1800);
+  });
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ checks: checkedState, facts: factsState, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "loer-canadian-citizenship-backup.json";
+  a.click();
+});
+
+document.getElementById("copySnapshotBtn").addEventListener("click", e => copySnapshotLink(e.target));
+document.getElementById("copySnapshotBtn2").addEventListener("click", e => copySnapshotLink(e.target));
+
 // Init
+applyUrlBootstrap();
 selectGen(0);
 updateSimulator();
 loadFacts();
 renderChecklist();
 updateCalculator();
 renderCoverLetter();
+pullCloudState();
+setInterval(pullCloudState, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pullCloudState(); });
+window.addEventListener("focus", pullCloudState);
 </script>
 </body>
 </html>
