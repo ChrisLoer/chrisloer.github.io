@@ -251,6 +251,60 @@
   .callout-navy { background: var(--navy-soft); border-color: var(--navy); color: #1e3a5f; }
   .callout strong { font-weight: 700; }
 
+  /* Family Roster Cards */
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .track-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .track-card.t-teal { border-top-color: var(--teal); }
+  .track-card.t-maple { border-top-color: var(--maple); }
+  .track-card.t-navy { border-top-color: var(--navy); }
+  .track-card.t-amber { border-top-color: var(--amber); }
+  .track-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .track-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0;
+  }
+  .person-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .track-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #f0eee8;
+  }
+
   /* Interactive Lineage Explorer */
   .lineage-grid {
     display: grid;
@@ -706,6 +760,7 @@
       <span>Remillard → Lyman → Loer · Citizenship Dossier</span>
     </div>
     <nav class="nav-links">
+      <a href="#roster">Family Roster</a>
       <a href="#lineage">Lineage &amp; Map</a>
       <a href="#law">Bill C-3 Law</a>
       <a href="#checklist">Checklist</a>
@@ -727,31 +782,122 @@
       <span>Canadian Citizenship by Descent</span>
       <span>•</span>
       <span>Bill C-3 (In Force Dec 15, 2025)</span>
+      <span>•</span>
+      <span>9 Family Members Mapped</span>
     </div>
-    <h1>Christopher Jacob Loer — Canadian Citizenship Assessment &amp; Action Plan</h1>
+    <h1>Remillard · Lyman · Loer — Family Canadian Citizenship Plan</h1>
     <p class="hero-sub">
-      Tracing the unbroken maternal line from <strong>Édouard (“Edward”) Rémillard</strong> (born June 5, 1857 in Saint-Cyprien-de-Napierville, Quebec) through <strong>Leo Wilfred Remillard</strong>, <strong>Yvonne Elaine Remillard Lyman</strong>, and <strong>Laura Lyman Loer</strong> to <strong>Christopher Jacob Loer</strong>.
+      Complete legal assessment &amp; action plan covering <strong>Laura Lyman</strong>, <strong>Christopher &amp; Shomace Loer</strong>, <strong>Aram &amp; Taraneh Loer</strong>, and <strong>Peter, Petra, Caron &amp; Kaarina Loer</strong> — spanning four distinct legal tracks.
     </p>
     <div class="hero-kpis">
       <div class="kpi">
-        <div class="kpi-label">Legal Eligibility</div>
-        <div class="kpi-val">Likely Eligible</div>
-        <div class="kpi-note">Born abroad before Dec 15, 2025; FGL repealed</div>
+        <div class="kpi-label">Bill C-3 Bundle (Track 3)</div>
+        <div class="kpi-val">5 Eligible Applicants</div>
+        <div class="kpi-note">Laura, Chris, Peter, Aram &amp; Taraneh (~35 mos)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Canadian Root (Gen 0)</div>
-        <div class="kpi-val">Napierville, QC · 1857</div>
-        <div class="kpi-note">Édouard Rémillard (bapt. June 7, 1857)</div>
+        <div class="kpi-label">Fast-Track via Petra (Track 2)</div>
+        <div class="kpi-val">Caron &amp; Kaarina · ~5 Mos</div>
+        <div class="kpi-note">1st-gen via Canadian-born mother (online!)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Application Path</div>
-        <div class="kpi-val">Form CIT 0001 · $75 CAD</div>
-        <div class="kpi-note">Proof of Citizenship (no residency test)</div>
+        <div class="kpi-label">Petra Loer (Track 1)</div>
+        <div class="kpi-val">Already a Citizen</div>
+        <div class="kpi-note">U.S. naturalization did NOT strip citizenship</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">IRCC Wait Estimate</div>
-        <div class="kpi-val">~35 Months</div>
-        <div class="kpi-note">Multi-gen Bill C-3 queue (as of Dec 2026)</div>
+        <div class="kpi-label">Shomace Fallah-Loer (Track 4)</div>
+        <div class="kpi-val">Spousal PR → Citizen</div>
+        <div class="kpi-note">Sponsorable by Chris once CIT 0001 issued</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 0: Family Roster & 4 Distinct Tracks -->
+  <section id="roster" style="margin-top:20px;">
+    <div class="section-head">
+      <div>
+        <h2>Family Roster: 4 Distinct Citizenship Pathways</h2>
+        <p>Not everyone in the family should use the same route—Petra's Canadian birth gives Caron &amp; Kaarina a ~30-month shortcut, while Shomace follows the spousal PR track.</p>
+      </div>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Track 1: Petra -->
+      <div class="track-card t-teal">
+        <div class="track-eyebrow" style="color:var(--teal);">Track 1 · Already Holds Proof</div>
+        <h3 style="margin:0; font-size:16px;">Canadian by Birth (Dual Citizen)</h3>
+        <div class="track-names">
+          <span class="person-chip">Petra Loer</span>
+        </div>
+        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
+          <strong>Did Petra lose Canadian citizenship when naturalizing as a U.S. citizen? No.</strong> Canada has allowed dual citizenship since <strong>Feb 15, 1977</strong> (and automatically restored any 1947–1977 losses in 2009). Canada does <em>not</em> treat the U.S. Oath of Allegiance as formal renunciation (which requires filing Form CIT 0302 directly with IRCC). Her Canadian provincial birth certificate is already valid proof of citizenship for a Canadian passport.
+        </p>
+        <div class="track-stats">
+          <span>Form: None (Birth Cert = Proof)</span>
+          <span>•</span>
+          <span>Fee: $0</span>
+        </div>
+      </div>
+
+      <!-- Track 2: Caron & Kaarina -->
+      <div class="track-card t-navy">
+        <div class="track-eyebrow" style="color:var(--navy);">Track 2 · Fast-Track 1st-Gen (Online!)</div>
+        <h3 style="margin:0; font-size:16px;">1st-Gen Descent via Petra</h3>
+        <div class="track-names">
+          <span class="person-chip">Caron Loer</span>
+          <span class="person-chip">Kaarina Loer</span>
+        </div>
+        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
+          <strong>Big shortcut — do NOT wait on the 5-generation Remillard chain!</strong> Because their mother Petra was born in Canada, Caron &amp; Kaarina are textbook <strong>1st-generation citizens by descent</strong>. File <strong>CIT 0001 online</strong> using only Petra's Canadian birth certificate + Petra's marriage certificate + Caron/Kaarina's birth certificates.
+        </p>
+        <div class="track-stats">
+          <span>Wait: ~5 months</span>
+          <span>•</span>
+          <span>Fee: $75 CAD each</span>
+          <span>•</span>
+          <span>File Online</span>
+        </div>
+      </div>
+
+      <!-- Track 3: Remillard Bill C-3 Bundle -->
+      <div class="track-card t-maple">
+        <div class="track-eyebrow" style="color:var(--maple);">Track 3 · Bundled Bill C-3 Paper Packet</div>
+        <h3 style="margin:0; font-size:16px;">Remillard–Lyman–Loer Descent</h3>
+        <div class="track-names">
+          <span class="person-chip">Laura Lyman (Gen 3)</span>
+          <span class="person-chip">Christopher Loer (Gen 4)</span>
+          <span class="person-chip">Peter Loer (Gen 4)</span>
+          <span class="person-chip">Aram Loer (Gen 5)</span>
+          <span class="person-chip">Taraneh Loer (Gen 5 · b. 2019)</span>
+        </div>
+        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
+          All 5 were born abroad <strong>before Dec 15, 2025</strong>, so Bill C-3 removes the First-Generation Limit with <strong>no physical-presence test</strong>. (Marriage to Petra doesn't give Peter citizenship, so Peter joins via Laura!) Bundle all 5 into <strong>one paper courier envelope</strong> sharing one set of Remillard/Lyman records. <em>Minors:</em> under 14 → parent signs; 14+ → minor signs &amp; parent co-signs.
+        </p>
+        <div class="track-stats">
+          <span>Wait: ~35 months</span>
+          <span>•</span>
+          <span>Fee: $75 CAD each</span>
+          <span>•</span>
+          <span>Bundled Paper</span>
+        </div>
+      </div>
+
+      <!-- Track 4: Shomace -->
+      <div class="track-card t-amber">
+        <div class="track-eyebrow" style="color:var(--amber);">Track 4 · Spousal Sponsorship → PR → Citizen</div>
+        <h3 style="margin:0; font-size:16px;">Spouse of Canadian Citizen</h3>
+        <div class="track-names">
+          <span class="person-chip">Shomace Fallah-Loer (U.S. &amp; Iran)</span>
+        </div>
+        <p style="margin:0; font-size:13.2px; color:var(--ink-muted);">
+          Canada does <strong>not</strong> grant citizenship by marriage (cannot use CIT 0001). Once Christopher receives his Citizenship Certificate, he can sponsor Shomace for <strong>Permanent Residence (PR)</strong>—even while living in the U.S., with proof of intent to relocate to Canada (~12–18 mos). After landing as PR + <strong>1,095 days physically in Canada</strong> (in 5 yrs), she qualifies for citizenship. <em>Triple citizenship:</em> allowed by Canada &amp; U.S.; Iran doesn't formally recognize dual/triple nationality inside Iran (use Iranian passport if visiting Iran).
+        </p>
+        <div class="track-stats">
+          <span>PR: ~12–18 mos</span>
+          <span>•</span>
+          <span>Fees: $1,260 + $85 CAD</span>
+        </div>
       </div>
     </div>
   </section>
@@ -765,7 +911,7 @@
   <section id="lineage">
     <div class="section-head">
       <div>
-        <h2>1. Interactive 5-Generation Lineage Explorer</h2>
+        <h2>1. Interactive 6-Generation Lineage Explorer (Gen 0 → Gen 5)</h2>
         <p>Click any generation card or map stop to inspect verified public records, statutory basis, and required IRCC documents.</p>
       </div>
     </div>
@@ -834,12 +980,12 @@
           <text x="0" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">Record: ND Vital Records*</text>
         </g>
 
-        <!-- Stop 3/4: California -->
+        <!-- Stop 3/4/5: California / Pacific NW -->
         <g class="map-stop" data-gen="3" transform="translate(148, 204)">
           <circle class="pin" r="8" fill="#0f766e" stroke="#fff" stroke-width="2.5"/>
-          <text x="0" y="-15" text-anchor="middle" font-size="12" font-weight="700" fill="#181c20">Gen 3 &amp; 4 · California</text>
-          <text x="0" y="24" text-anchor="middle" font-size="11" fill="#4b5563">Laura Lyman Loer → Christopher Loer</text>
-          <text x="0" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">Record: CA Authorized Copies</text>
+          <text x="0" y="-15" text-anchor="middle" font-size="12" font-weight="700" fill="#181c20">Gen 3–5 · California / U.S.</text>
+          <text x="0" y="24" text-anchor="middle" font-size="11" fill="#4b5563">Laura → Chris &amp; Peter → Aram &amp; Taraneh</text>
+          <text x="0" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">Record: Authorized Certified Copies</text>
         </g>
       </svg>
     </div>
@@ -861,9 +1007,13 @@
         <div class="sim-row">
           <label for="simRole">Which family member are you checking?</label>
           <select id="simRole">
-            <option value="gen3">Laura Lyman Loer (Gen 3 — child of Yvonne)</option>
-            <option value="gen4" selected>Christopher Jacob Loer / Sibling (Gen 4 — child of Laura)</option>
-            <option value="gen5">Child of Christopher / Sibling (Gen 5 — grandchild of Laura)</option>
+            <option value="petra">Petra Loer (Born in Canada — Dual U.S./Canadian)</option>
+            <option value="caron_kaarina">Caron Loer &amp; Kaarina Loer (Gen 1 via Petra!)</option>
+            <option value="gen3">Laura Lyman Loer (Gen 3 — Remillard line)</option>
+            <option value="gen4" selected>Christopher Jacob Loer / Peter Loer (Gen 4 — Remillard line)</option>
+            <option value="gen5">Aram Loer &amp; Taraneh Loer (Gen 5 — born 2019 &amp; earlier)</option>
+            <option value="shomace">Shomace Fallah-Loer (Spouse of Christopher — U.S. &amp; Iranian)</option>
+            <option value="gen6">Future Grandchild (Gen 6 — born on/after Dec 15, 2025)</option>
           </select>
         </div>
         <div class="sim-row">
@@ -975,8 +1125,8 @@
           <input type="text" id="fChrisDob" placeholder="e.g., [Month Day, 19XX], [City/State]" />
         </div>
         <div class="fact-field">
-          <label for="fCoApplicants">Bundled Co-Applicants (optional)</label>
-          <input type="text" id="fCoApplicants" placeholder="e.g., Laura Lyman Loer (mother)" />
+          <label for="fCoApplicants">Bundled Track 3 Co-Applicants (Remillard Packet)</label>
+          <input type="text" id="fCoApplicants" placeholder="Laura Lyman Loer (Gen 3), Peter Loer (Gen 4), Aram Loer & Taraneh Loer (Gen 5)" />
         </div>
         <div class="fact-field">
           <label for="fBanqRef">1857 St-Cyprien Baptism Folio / Act #</label>
@@ -1016,10 +1166,10 @@
       <div class="calc-controls">
         <div>
           <label for="calcApplicants" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">
-            Family Applicants in Bundle: <strong id="calcApplicantsVal" style="color:var(--maple);">2</strong>
+            Track 3 (Remillard Bundle) Applicants: <strong id="calcApplicantsVal" style="color:var(--maple);">5</strong>
           </label>
-          <input type="range" id="calcApplicants" min="1" max="6" value="2" style="width:100%; accent-color:var(--maple);" />
-          <div style="font-size:12px; color:var(--ink-soft);">e.g., 1 = Chris only · 2 = Chris + Laura</div>
+          <input type="range" id="calcApplicants" min="1" max="8" value="5" style="width:100%; accent-color:var(--maple);" />
+          <div style="font-size:12px; color:var(--ink-soft);">5 = Laura, Chris, Peter, Aram &amp; Taraneh (Caron &amp; Kaarina apply separately online via Petra!)</div>
         </div>
         <div>
           <label for="calcQcRes" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">BAnQ 1857 Quebec Record Rate</label>
@@ -1197,29 +1347,58 @@ const GENERATIONS = [
   {
     id: 4,
     badge: "GEN 4",
-    role: "4th Generation Born Abroad (Primary Applicant)",
-    name: "Christopher Jacob Loer",
+    role: "4th Generation Born Abroad (Applicants — Brothers)",
+    name: "Christopher Jacob Loer & Peter Loer",
     years: "Living (Born pre-Dec 15, 2025)",
     location: "United States",
     status: "living",
-    statusLabel: "Applicant · Eligible",
+    statusLabel: "Eligible · Track 3",
     nodeClass: "applicant",
     facts: [
       ["Mother", "Laura Lyman (Laura Lyman Loer)"],
-      ["Birth Cutoff", "Born abroad prior to December 15, 2025 → exempt from 1,095-day physical presence test"],
-      ["Application Type", "Form CIT 0001 — Application for a Citizenship Certificate (Proof of Citizenship)"],
-      ["Children Note", "Any child born before Dec 15, 2025 is also automatically eligible; any child born on/after Dec 15, 2025 requires 1,095 days physical presence in Canada prior to birth (CIT 0555)"]
+      ["Birth Cutoff", "Both born abroad prior to December 15, 2025 → exempt from 1,095-day physical presence test"],
+      ["Peter's Spouse (Petra)", "Petra Loer was born in Canada and RETAINS Canadian citizenship despite U.S. naturalization; marriage alone doesn't give Peter citizenship, so Peter claims via Laura/Remillard"],
+      ["Chris's Spouse (Shomace)", "Shomace Fallah-Loer (U.S. & Iranian citizen) cannot claim via CIT 0001; once Chris has his Citizenship Certificate, he can sponsor her for Canadian PR (~12–18 mos)"]
     ],
-    legal: "Under Bill C-3, the First-Generation Limit was repealed retroactively for everyone born abroad before December 15, 2025. Because Laura (Gen 3) is living and automatically recognized, Christopher inherits citizenship directly from a living Canadian parent and applies for Proof of Citizenship via Form CIT 0001 ($75 CAD).",
+    legal: "Under Bill C-3, the First-Generation Limit was repealed retroactively for everyone born abroad before December 15, 2025. Because Laura (Gen 3) is living and automatically recognized, both Christopher and Peter inherit citizenship directly from a living Canadian parent and apply via Form CIT 0001 ($75 CAD each).",
     docs: [
-      "Authorized Certified Long-Form Birth Certificate showing both parents' full names (linking Christopher Jacob Loer to Laura Lyman / Laura Lyman Loer).",
-      "Two valid pieces of government ID (at least one with photo, e.g., U.S. passport bio page + driver's license).",
-      "2 identical Canadian citizenship photos (50 × 70 mm — NOT U.S. passport size!) with name, date, and studio address on the back.",
-      "Signed Form CIT 0001, Form CIT 0014 checklist, $75 CAD IRCC payment receipt, and cover letter + exhibit index."
+      "Authorized Certified Long-Form Birth Certificate for each brother showing mother Laura Lyman (Loer).",
+      "Two valid pieces of government ID per person (at least one with photo, e.g., U.S. passport bio page + driver's license).",
+      "2 identical Canadian citizenship photos (50 × 70 mm) per applicant with name, date, and studio address on the back.",
+      "Signed Form CIT 0001 + Form CIT 0014 + $75 CAD IRCC receipt per applicant (bundled in one courier envelope with Laura, Aram & Taraneh)."
     ],
     warning: "Mail legible COLOR PHOTOCOPIES of vital certificates to IRCC — never mail irreplaceable certified originals unless IRCC explicitly requests them later.",
     sources: [
       { label: "IRCC Apply for Citizenship Certificate", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html" },
+      { label: "IRCC Online Fee Payment ($75 CAD)", url: "https://eservices.cic.gc.ca/epay/welcome.do?lang=en" }
+    ]
+  },
+  {
+    id: 5,
+    badge: "GEN 5",
+    role: "5th Generation Born Abroad (Chris's Kids — Pre-Cutoff!)",
+    name: "Aram Loer & Taraneh Loer (b. 2019)",
+    years: "Living (Born pre-Dec 15, 2025)",
+    location: "United States",
+    status: "living",
+    statusLabel: "Eligible · Track 3",
+    nodeClass: "applicant",
+    facts: [
+      ["Parents", "Christopher Jacob Loer & Shomace Fallah-Loer"],
+      ["Cutoff Status", "Taraneh (born 2019) is the youngest — BOTH were born well before Dec 15, 2025, so NO 1,095-day physical presence test applies!"],
+      ["Cousins Caron & Kaarina", "Peter & Petra's children Caron & Kaarina Loer are 1st-gen Canadian via Petra (born in Canada) and should file ONLINE (~5 months) instead of joining this 35-month Remillard bundle!"],
+      ["Future Gen 6 Note", "When Aram or Taraneh eventually have children abroad (post-Dec 15, 2025), they will need 1,095 cumulative days (3 yrs) physically in Canada prior to birth (e.g., university in Canada) to pass citizenship on"]
+    ],
+    legal: "Bill C-3 imposes NO generational cap for births outside Canada prior to December 15, 2025. Both Aram and Taraneh are automatically Canadian citizens from birth via Christopher → Laura → Yvonne → Leo → Édouard, and can be bundled right into the same family paper envelope.",
+    docs: [
+      "Authorized Certified Long-Form Birth Certificate for Aram Loer and Taraneh Loer showing father Christopher Jacob Loer.",
+      "Two IDs per minor (e.g., U.S. passport + health card/school ID/birth certificate per CIT 0014 minor ID guidelines).",
+      "2 Canadian citizenship photos (50 × 70 mm) per child + signed CIT 0001 + $75 CAD fee each.",
+      "Signature Rule: Under age 14 (e.g., Taraneh, age 7) → parent signs CIT 0001. Age 14 or older → child signs AND parent co-signs ('Parent')!"
+    ],
+    warning: "Double-check minor signature rules on CIT 0001: if Aram is 14 or older when signing, BOTH Aram and a parent must sign to avoid an IRCC return.",
+    sources: [
+      { label: "IRCC Proof of Citizenship (Minors)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html" },
       { label: "IRCC Online Fee Payment ($75 CAD)", url: "https://eservices.cic.gc.ca/epay/welcome.do?lang=en" }
     ]
   }
@@ -1238,9 +1417,9 @@ const CHECKLIST_PHASES = [
       },
       {
         id: "t2",
-        title: "Confirm Laura's birth/marriage details & decide who is bundling together",
-        detail: "Confirm whether Laura Lyman Loer, any siblings, or any children born before Dec 15, 2025 want to submit together in a single bundled paper packet to share the historical documents.",
-        tags: [{ text: "Saves Money", cls: "" }]
+        title: "Kick off Track 2 Fast-Track for Caron & Kaarina Loer (online via Petra!)",
+        detail: "Petra Loer's provincial Canadian birth certificate + Petra's marriage certificate + Caron & Kaarina's birth certificates are all they need to submit Form CIT 0001 ONLINE (~5-month processing, $75 CAD each) — no need to wait on Quebec/MN/ND archives!",
+        tags: [{ text: "Fast Track (~5 mos)", cls: "" }, { text: "$75 CAD × 2", cls: "tag-cost" }]
       }
     ]
   },
@@ -1310,8 +1489,8 @@ const CHECKLIST_PHASES = [
       },
       {
         id: "t12",
-        title: "Obtain Christopher Jacob Loer's Authorized Long-Form Birth Certificate & 2 IDs",
-        detail: "Long-form certified birth certificate naming mother Laura Lyman (Loer), plus high-res color copies of two valid government IDs (e.g., U.S. passport bio page + driver's license).",
+        title: "Gather Birth Certificates & 2 IDs for Christopher, Peter, Aram & Taraneh Loer",
+        detail: "Authorized long-form birth certificates for Christopher & Peter (naming mother Laura Lyman) and for Aram & Taraneh (naming father Christopher Jacob Loer), plus 2 IDs per applicant. Remember CIT 0001 minor signature rules: under 14 → parent signs; 14+ → minor signs AND parent co-signs.",
         tags: [{ text: "Critical Path", cls: "tag-critical" }]
       }
     ]
@@ -1364,8 +1543,8 @@ const CHECKLIST_PHASES = [
       },
       {
         id: "t19",
-        title: "Save AOR email (UCI & Application #) and download e-Certificate upon approval",
-        detail: "Track status via IRCC portal. Once your Citizenship Certificate is issued, apply for a Canadian passport from the U.S. via Canada.ca.",
+        title: "Save AOR emails (UCI & Application #), download e-Certificates & (if relocating) sponsor Shomace",
+        detail: "Once approved, download e-Certificates and apply for Canadian passports. If Chris & Shomace decide to move to Canada, Chris can then file Outland Spousal Sponsorship for Shomace's Permanent Residence ($1,260 CAD + $85 biometrics, ~12–18 mos); after 1,095 days physically in Canada as a PR, Shomace can apply for Canadian citizenship.",
         tags: [{ text: "Final Milestone", cls: "" }]
       }
     ]
@@ -1409,7 +1588,7 @@ function renderChain() {
 
   document.querySelectorAll(".map-stop").forEach(el => {
     const gId = Number(el.dataset.gen);
-    const isActive = (gId === activeGen) || (gId === 3 && activeGen === 4);
+    const isActive = (gId === activeGen) || (gId === 3 && activeGen >= 3);
     el.classList.toggle("active", isActive);
   });
 }
@@ -1456,38 +1635,64 @@ document.querySelectorAll(".map-stop").forEach(el => {
 // ---- 2. Legal Simulator ----
 function updateSimulator() {
   const role = document.getElementById("simRole").value;
+  const dobRow = document.getElementById("simDob").parentElement;
+  const renounceRow = document.getElementById("simRenounce").parentElement;
   const dob = document.getElementById("simDob").value;
   const presenceRow = document.getElementById("simPresenceRow");
   const presence = document.getElementById("simPresence").value;
   const renounce = document.getElementById("simRenounce").value;
   const out = document.getElementById("simOutput");
 
-  presenceRow.style.display = dob === "after" ? "flex" : "none";
+  const specialRole = (role === "petra" || role === "caron_kaarina" || role === "shomace");
+  dobRow.style.display = specialRole ? "none" : "flex";
+  renounceRow.style.display = (role === "shomace") ? "none" : "flex";
+  presenceRow.style.display = (!specialRole && (dob === "after" || role === "gen6")) ? "flex" : "none";
+
+  if (role === "petra") {
+    out.className = "sim-result sim-pass";
+    out.innerHTML = `<strong>✓ Already a Canadian Citizen (Petra Loer):</strong><br/>
+    Born in Canada. Acquiring U.S. citizenship did <strong>not</strong> forfeit Canadian citizenship (dual citizenship has been permitted since Feb 15, 1977, and 1947–1977 losses were restored in 2009; the U.S. naturalization oath is not recognized as formal renunciation by Canada). Her Canadian provincial birth certificate is already valid proof of citizenship—no CIT 0001 needed!`;
+    return;
+  }
+  if (role === "caron_kaarina") {
+    out.className = "sim-result sim-pass";
+    out.innerHTML = `<strong>✓ Fast-Track 1st-Generation Citizens via Petra (~5 Months, Online!):</strong><br/>
+    Because their mother <strong>Petra Loer was born in Canada</strong>, Caron &amp; Kaarina do <em>not</em> need Bill C-3 or the 5-generation Remillard paper trail. Submit <strong>Form CIT 0001 online</strong> ($75 CAD each) with Petra's Canadian birth certificate, Petra's marriage certificate, and Caron/Kaarina's birth certificates.`;
+    return;
+  }
+  if (role === "shomace") {
+    out.className = "sim-result sim-cond";
+    out.innerHTML = `<strong>Pathway via Spousal Permanent Residence (Shomace Fallah-Loer):</strong><br/>
+    Canada does <strong>not</strong> confer citizenship by marriage. Once Christopher receives his Citizenship Certificate, he can sponsor Shomace for <strong>Canadian Permanent Residence (PR)</strong> (Outland sponsorship ~$1,260 CAD + $85 biometrics, ~12–18 mos, showing intent to live in Canada). After landing as PR and accumulating <strong>1,095 days (3 yrs) physically in Canada</strong> within 5 years, she becomes eligible to apply for Canadian citizenship. Canada &amp; the U.S. both permit triple citizenship; Iran does not formally recognize dual/triple citizenship inside Iran.`;
+    return;
+  }
 
   const roleLabels = {
     gen3: "Laura Lyman Loer (Gen 3)",
-    gen4: "Christopher Jacob Loer / Sibling (Gen 4)",
-    gen5: "Gen 5 Child (Grandchild of Laura)"
+    gen4: "Christopher Jacob Loer / Peter Loer (Gen 4)",
+    gen5: "Aram Loer & Taraneh Loer (Gen 5 — born 2019 & earlier)",
+    gen6: "Future Gen 6 Child (born on/after Dec 15, 2025)"
   };
 
   if (renounce === "yes") {
     out.className = "sim-result sim-fail";
-    out.innerHTML = `<strong>Chain Likely Broken by Formal Renunciation:</strong> If a direct ancestor formally renounced Canadian citizenship with the Canadian government before the next generation's birth, transmission stops. (Note: Acquiring U.S. citizenship does <em>not</em> count as formal renunciation.) Consult a Canadian citizenship lawyer to verify via an ATIP/search of citizenship records.`;
+    out.innerHTML = `<strong>Chain Likely Broken by Formal Renunciation:</strong> If a direct ancestor formally renounced Canadian citizenship with the Canadian government before the next generation's birth, transmission stops. (Note: Acquiring U.S. citizenship does <em>not</em> count as formal renunciation.)`;
     return;
   }
 
-  if (dob === "before") {
+  const effectiveAfter = (dob === "after" || role === "gen6");
+  if (!effectiveAfter) {
     out.className = "sim-result sim-pass";
     out.innerHTML = `<strong>✓ Eligible Automatically Under Bill C-3 (${roleLabels[role]}):</strong><br/>
-    Because the birth occurred abroad <strong>before December 15, 2025</strong>, the First-Generation Limit is retroactively removed with <strong>no physical-presence requirement</strong>. Apply for <strong>Proof of Citizenship (Form CIT 0001, $75 CAD)</strong> with certified vital records tracing back to Édouard Rémillard (b. 1857, Quebec).${role === "gen5" ? " Bundling with Christopher and Laura in one paper envelope keeps the full chain crystal-clear." : ""}`;
+    Because the birth occurred abroad <strong>before December 15, 2025</strong>, the First-Generation Limit is retroactively removed with <strong>no physical-presence requirement</strong>. Apply for <strong>Proof of Citizenship (Form CIT 0001, $75 CAD)</strong> bundled with the family paper packet tracing back to Édouard Rémillard (b. 1857, Quebec).${role === "gen5" ? " Note: Under 14 (Taraneh) → parent signs; 14+ → minor signs &amp; parent co-signs." : ""}`;
   } else {
     if (presence === "yes") {
       out.className = "sim-result sim-pass";
       out.innerHTML = `<strong>✓ Eligible Under Substantial Connection Rule (${roleLabels[role]}):</strong><br/>
-      Born abroad on/after December 15, 2025 in the 2nd+ generation, and the Canadian parent met the <strong>1,095-day physical presence test</strong> in Canada prior to birth. Apply using <strong>Form CIT 0001 + Form CIT 0555</strong> with residency evidence (tax filings, leases, school/travel records).`;
+      Born abroad on/after December 15, 2025 in the 2nd+ generation, and the Canadian parent met the <strong>1,095-day physical presence test</strong> in Canada prior to birth. Apply using <strong>Form CIT 0001 + Form CIT 0555</strong> with residency evidence.`;
     } else {
       out.className = "sim-result sim-cond";
-      out.innerHTML = `<strong>⚠ Not Automatically Eligible Yet (${roleLabels[role]}):</strong><br/>
+      out.innerHTML = `<strong>⚠ Substantial Connection Rule Applies (${roleLabels[role]}):</strong><br/>
       For 2nd+ generation births abroad <strong>on or after December 15, 2025</strong>, Bill C-3 requires the Canadian parent born abroad to accumulate at least <strong>1,095 cumulative days (3 years) of physical presence in Canada</strong> <em>before</em> the child's birth or adoption (documented on Form CIT 0555).`;
     }
   }
@@ -1617,8 +1822,13 @@ function updateCalculator() {
     </tr>
   `).join("") + `
     <tr class="calc-total-row">
-      <td colspan="2">Estimated Total (${n} applicant${n > 1 ? "s" : ""} bundled) — <strong>~$${perPerson.toLocaleString()} / person</strong></td>
+      <td colspan="2">Track 3 Remillard Bundle Total (${n} applicant${n > 1 ? "s" : ""}) — <strong>~$${perPerson.toLocaleString()} / person</strong></td>
       <td class="num">$${total.toLocaleString()} USD</td>
+    </tr>
+    <tr>
+      <td><em>Separate Track 2 Fast-Track (Online):</em> Caron &amp; Kaarina Loer via Petra (2 × $75 CAD + photos)</td>
+      <td><span class="tag">Online · ~5 mos</span></td>
+      <td class="num">~$150 USD</td>
     </tr>
   `;
 }
@@ -1655,7 +1865,7 @@ function valOr(id, fallback) {
 }
 
 function renderCoverLetter() {
-  const co = factsState.fCoApplicants ? `\nCo-Applicant(s) Bundled in This Envelope: ${factsState.fCoApplicants}` : "";
+  const co = `\nCo-Applicants Bundled in This Envelope: ${valOr("fCoApplicants", "Laura Lyman Loer (Gen 3, mother), Peter Loer (Gen 4, brother), Aram Loer (Gen 5, child), Taraneh Loer (Gen 5, child, b. 2019)")}`;
   const letter = `Date: [Insert Mailing Date]
 
 To: Immigration, Refugees and Citizenship Canada (IRCC)
@@ -1663,16 +1873,16 @@ To: Immigration, Refugees and Citizenship Canada (IRCC)
     IRCC Digitization Centre – Citizenship (Proofs)
     3050 Wilson Ave, New Waterford, NS B1H 5V8, Canada
 
-RE: Application for Canadian Citizenship Certificate (Proof of Citizenship — Form CIT 0001)
+RE: Bundled Family Applications for Canadian Citizenship Certificates (Form CIT 0001)
     Primary Applicant: Christopher Jacob Loer${co}
     Basis: Citizenship by Descent under the Citizenship Act as amended by Bill C-3
            (An Act to amend the Citizenship Act (2025), in force December 15, 2025) & s. 3(1.5)
 
 Dear Citizenship Officer,
 
-Please find enclosed my Application for a Citizenship Certificate (Form CIT 0001), Document Checklist (Form CIT 0014), two compliant citizenship photographs, two valid government-issued identity documents, payment receipt ($75 CAD per applicant), and supporting color copies of certified vital records establishing an unbroken chain of Canadian citizenship by descent.
+Please find enclosed bundled family Applications for Citizenship Certificates (Form CIT 0001) for five direct descendants of Édouard ("Edward") Rémillard—spanning Generations 3, 4, and 5—each accompanied by a Document Checklist (Form CIT 0014), two compliant citizenship photographs, two valid identity documents, online payment receipts ($75 CAD per applicant), and one shared set of legible color copies of certified vital records establishing an unbroken chain of descent.
 
-I was born outside Canada prior to December 15, 2025, and trace direct, unbroken descent from my Canadian-born maternal great-great-grandfather, Édouard ("Edward") Rémillard (born June 5, 1857, baptized June 7, 1857, Saint-Cyprien-de-Napierville, Quebec). Under Bill C-3 (in force December 15, 2025), the first-generation limit was retroactively removed for persons born outside Canada before December 15, 2025, and subsection 3(1.5) ensures that the prior deaths of intermediate ancestors do not break the transmission of citizenship.
+All five applicants were born outside Canada prior to December 15, 2025 (the youngest applicant, Taraneh Loer, was born in 2019). Under Bill C-3 (in force December 15, 2025), the first-generation limit was retroactively removed for persons born outside Canada before December 15, 2025, and subsection 3(1.5) ensures that the prior deaths of intermediate ancestors do not break the transmission of citizenship.
 
 LINEAGE SUMMARY & NUMBERED EXHIBIT INDEX
 ========================================================================
@@ -1704,27 +1914,35 @@ GEN 2 — 2nd Generation Born Abroad: Yvonne Elaine Remillard (married: Yvonne R
   • Exhibit F: Authorized Certified Marriage Certificate — California (Remillard → Lyman)
   • Exhibit G: Authorized Certified Death Certificate — California
 
-GEN 3 — 3rd Generation Born Abroad: Laura Lyman (married: Laura Lyman Loer) [Living]
+GEN 3 — 3rd Generation Born Abroad (Applicant): Laura Lyman (married: Laura Lyman Loer) [Living]
   • Born: ${valOr("fLauraDob", "[Insert Birth Date & CA County]")}
   • Parents: Peter Tompkins Lyman & Yvonne Elaine Remillard Lyman
   • Married: ${valOr("fLauraMar", "[Insert Marriage Date & Place]")}
   • Exhibit H: Authorized Certified Long-Form Birth Certificate — California
-  • Exhibit I: Certified Marriage Certificate (Laura Lyman → Laura Lyman Loer)
+  • Exhibit I: Certified Marriage Certificate (Laura Lyman → Laura Lyman Loer) + 2 IDs
 
-GEN 4 — 4th Generation Born Abroad (Applicant): Christopher Jacob Loer [Living]
-  • Born: ${valOr("fChrisDob", "[Insert Birth Date & Place — prior to Dec 15, 2025]")}
+GEN 4 — 4th Generation Born Abroad (Applicants): Christopher Jacob Loer & Peter Loer [Living]
+  • Christopher Born: ${valOr("fChrisDob", "[Insert Birth Date & Place — prior to Dec 15, 2025]")}
+  • Peter Born: [Insert Birth Date & Place — prior to Dec 15, 2025]
   • Mother: Laura Lyman (Laura Lyman Loer)
-  • Exhibit J: Authorized Certified Long-Form Birth Certificate + Color Copies of Two Government IDs
+  • Exhibit J: Authorized Certified Long-Form Birth Certificates (Christopher & Peter) + 2 IDs each
+
+GEN 5 — 5th Generation Born Abroad (Minor Applicants): Aram Loer & Taraneh Loer [Living, Pre-Dec 15, 2025]
+  • Aram Loer: Born [Insert Date & Place — prior to 2019]
+  • Taraneh Loer: Born [Insert Date, 2019 & Place — prior to Dec 15, 2025]
+  • Father: Christopher Jacob Loer
+  • Exhibit K: Authorized Certified Long-Form Birth Certificates (Aram & Taraneh) + Minor IDs
+               [Signed by parent for under age 14; signed by minor + co-signed by parent if age 14+]
 
 NAME SPELLING NOTE
 ========================================================================
-Historical Quebec French records use "Édouard Rémillard" (with diacritics), while U.S. civil records anglicize the name to "Edward Remillard" (without diacritics). All exhibits clearly establish continuity of identity across generations.
+Historical Quebec French records use "Édouard Rémillard" (with diacritics), while U.S. civil records anglicize the name to "Edward Remillard" (without diacritics). All exhibits clearly establish continuity of identity across all generations.
 
-Thank you for your review of this application. Please contact me if IRCC requires any additional documentation or original certified copies.
+Thank you for your review of these bundled family applications. Please contact us if IRCC requires any additional documentation or original certified copies.
 
 Sincerely,
 
-Christopher Jacob Loer
+Christopher Jacob Loer (on behalf of bundled family applicants)
 [Street Address]
 [City, State, ZIP, USA]
 [Email] | [Phone]`;
