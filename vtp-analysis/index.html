@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vectored Thermal Pulsation (LipiFlow) for MGD — Critical Analysis, Market Reality &amp; Citation Impact</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --surface-alt: #f4f3ee;
+    --ink: #1a1d21;
+    --ink-muted: #525965;
+    --ink-soft: #6f7785;
+    --border: #e4e2da;
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --slate: #334155;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .subtitle {
+    font-size: 16.5px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    max-width: 780px;
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+  }
+
+  .meta-bar strong { color: var(--ink); font-weight: 600; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .kpi-value.accent { color: var(--accent); }
+  .kpi-value.teal { color: var(--teal); }
+  .kpi-value.amber { color: var(--amber); }
+  .kpi-value.rose { color: var(--rose); }
+
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  /* Executive Summary Box */
+  .exec-box {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+  }
+
+  .exec-box h2 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    border: none;
+    padding: 0;
+  }
+
+  .exec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px 22px;
+    margin-top: 14px;
+  }
+
+  .exec-item {
+    font-size: 14.5px;
+  }
+
+  .exec-item strong {
+    display: block;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  /* Navigation Pills */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .toc a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+
+  .toc a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 44px;
+  }
+
+  h2 {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 22px 0 8px;
+  }
+
+  p { margin: 0 0 12px; }
+
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* Callouts */
+  .callout {
+    padding: 15px 18px;
+    border-radius: var(--radius);
+    margin: 16px 0;
+    font-size: 14.5px;
+    border: 1px solid transparent;
+  }
+
+  .callout.blue { background: var(--accent-soft); border-color: #bfdbfe; }
+  .callout.teal { background: var(--teal-soft); border-color: #99f6e4; }
+  .callout.amber { background: var(--amber-soft); border-color: #fde68a; }
+
+  blockquote {
+    margin: 12px 0 14px;
+    padding: 12px 16px;
+    background: var(--surface-alt);
+    border-left: 3px solid #94a3b8;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    color: #334155;
+    font-style: italic;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+  }
+
+  th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    background: var(--surface-alt);
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 11px 13px;
+    border-bottom: 1px solid #efede6;
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .b-blue { background: #dbeafe; color: #1e40af; }
+  .b-teal { background: #ccfbf1; color: #115e59; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-rose { background: #ffe4e6; color: #9f1239; }
+  .b-gray { background: #e2e8f0; color: #334155; }
+
+  /* Charts */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 16px 0 20px;
+  }
+
+  .chart-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+  }
+
+  .chart-sub {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h3 { margin-top: 0; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .page { max-width: 100%; padding: 0; }
+    .toc { display: none; }
+    .card, .kpi, .exec-box, .table-wrap, .chart-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">Clinical Evidence &amp; Literature Forensics</div>
+  <h1>Vectored Thermal Pulsation (LipiFlow) for MGD</h1>
+  <p class="subtitle">
+    A critical analysis of <strong>Fallah &amp; Loer (<em>Cornea</em>, 2021)</strong>, its surprising real-world impact on insurance policy and peer literature, how independent clinical evidence evolved through 2026, and where the MGD device market actually moved.
+  </p>
+
+  <div class="meta-bar">
+    <div><strong>Anchor Paper:</strong> Fallah S, Loer CJ. <em>Cornea</em> 2021;40(12):1594–1599</div>
+    <div><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/33734160/" target="_blank" rel="noopener">33734160</a></div>
+    <div><strong>DOI:</strong> <a href="https://doi.org/10.1097/ICO.0000000000002714" target="_blank" rel="noopener">10.1097/ICO.0000000000002714</a></div>
+    <div><strong>Compiled:</strong> December 2026</div>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Cochrane 2024 Certainty</div>
+      <div class="kpi-value rose">Low / Very Low</div>
+      <div class="kpi-sub">13 RCTs (n = 1,155); no clear edge over warm compresses on TBUT or expression</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Non-Industry Level I RCTs</div>
+      <div class="kpi-value amber">2 of 4 Null</div>
+      <div class="kpi-sub">AAO OTA (2023): half of unconflicted RCTs saw no superiority over standard care</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Paper's Policy Impact</div>
+      <div class="kpi-value accent">Aetna CPB 0797</div>
+      <div class="kpi-sub">Full dedicated paragraph cited verbatim to keep LipiFlow non-covered (0207T)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Academic Citations</div>
+      <div class="kpi-value teal">4 (RCR 0.45)</div>
+      <div class="kpi-sub">Includes sole objective counter-cite in a 227-citation review (Sheppard 2023)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">2026 Scale Reality</div>
+      <div class="kpi-value">~$400M vs $476M</div>
+      <div class="kpi-sub">Miebo (1 drop, ~$476M/yr run-rate) outsells all global dry-eye devices combined</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="exec-box">
+    <h2>Executive Summary — Key Findings Up Front</h2>
+    <p style="margin-bottom:8px;">
+      <strong>Bottom line:</strong> Five years after Fallah &amp; Loer (2021), the skepticism behind the study has aged remarkably well. In broadly referred MGD patients, LipiFlow fails to move objective tear-film biomarkers and delivers sub-MCID symptom relief. Independent syntheses still lack sham-controlled proof of superiority over disciplined conservative care, clinical consensus has narrowed thermal expression to a tighter obstructive phenotype, and the commercial market has largely shifted away from LipiFlow toward IPL, clinician-guided expression (TearCare/iLux), and anti-evaporative drops (Miebo).
+    </p>
+    <div class="exec-grid">
+      <div class="exec-item">
+        <strong>1. Outsized Real-World Impact for 4 Citations</strong>
+        Featured verbatim in <em>Aetna CPB 0797</em> supporting LipiFlow's "investigational" status; used as the sole objective counter-citation in a 227-citation MGD review (Sheppard &amp; Nichols 2023); and selectively cited only for safety/OSDI in J&amp;J / Blackie's 15-year LipiFlow defense (2024).
+      </div>
+      <div class="exec-item">
+        <strong>2. Evidence Base Remains Industry-Skewed</strong>
+        Cochrane (2024) rated LipiFlow evidence low-to-very-low certainty; AAO OTA (2023) flagged the sponsorship split; no robust independent sham-device RCT has been published.
+      </div>
+      <div class="exec-item">
+        <strong>3. Narrower Responder Window (TFOS DEWS III)</strong>
+        Thermal expression plausibly helps only <em>obstructive, hyposecretory MGD with preserved gland architecture</em>—not hypersecretory eyes (&gt;100 nm LLT), severe gland atrophy, or vascular rosacea MGD.
+      </div>
+      <div class="exec-item">
+        <strong>4. Market Moved to IPL, Reimbursed TearCare &amp; Miebo</strong>
+        IPL leads clinic adoption (18%) and device revenue (~40–50%). TearCare is growing rapidly (~$12M–$16M/yr) after winning ~30% Medicare FFS coverage (<code>0563T</code>). LipiFlow (<code>0207T</code>) stays cash-pay.
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <a href="#impact">1. Citation &amp; Policy Impact</a>
+    <a href="#evolution">2. Clinical Evolution (2021–2026)</a>
+    <a href="#market">3. Market Share &amp; Economics</a>
+    <a href="#methods">4. Methodological Critique</a>
+  </nav>
+
+  <!-- SECTION 1: IMPACT -->
+  <section id="impact">
+    <h2>1. Impact &amp; Citation Forensics</h2>
+
+    <h3>A. Real-World Payer Impact: Aetna Clinical Policy Bulletin 0797</h3>
+    <p>
+      The highest-leverage place Fallah &amp; Loer (2021) landed is not an academic journal—it is <a href="https://www.aetna.com/cpb/medical/data/700_799/0797.html" target="_blank" rel="noopener"><strong>Aetna CPB 0797 (<em>Management of Meibomian Glands</em>)</strong></a>, covering tens of millions of U.S. beneficiaries and classifying LipiFlow/VTP (CPT <code>0207T</code>) as <strong>experimental, investigational, or unproven (non-covered)</strong>. Aetna devotes a dedicated paragraph to the study right ahead of <em>UpToDate</em>'s skeptical blepharitis review:
+    </p>
+    <blockquote>
+      "Fallah and Loer (2021) examined the effect of VTPT for the treatment of MGD on objective measures of LLT and tear osmolarity... Mean improvement in OSDI was 5.6 points (95% CI: -9.0 to -2.1, p = 0.002). There was no significant change in tear osmolarity (mean change -1.6 mOsm/L, 95% CI: -4.7 to +1.3 mOsm/L, p = 0.3). There was no significant change in LLT (mean change -4.3 nm, 95% CI: -9.1 to +0.5 nm, p = 0.08). The authors concluded that the hypothesis that VTPT would decrease tear osmolarity and increase LLT was not substantiated... They stated that these findings suggested that the current understanding of the effects of VTPT is incomplete."
+    </blockquote>
+    <p>
+      Because Aetna's CPBs are public and mirrored by smaller payers and utilization-review teams, an independent, non-industry U.S. Navy study in <em>Cornea</em> with null objective outcomes directly bolsters ongoing non-coverage of LipiFlow.
+    </p>
+
+    <h3>B. Exact Audit of All 4 Peer-Reviewed Academic Citations</h3>
+    <p>
+      Verified across NIH iCite, OpenAlex, Europe PMC, and Semantic Scholar (total = <strong>4</strong>; NIH Relative Citation Ratio = <strong>0.45</strong>). All four citing articles are open-access on PubMed Central, allowing exact context verification:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:25%">Citing Paper</th>
+            <th class="num" style="width:9%">Cites</th>
+            <th style="width:18%">Citation Role</th>
+            <th>Exact Usage &amp; Context</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10164226/" target="_blank" rel="noopener"><strong>Sheppard &amp; Nichols (2023)</strong></a><br><span style="color:var(--ink-soft)"><em>Ophthalmol Ther</em> — MGD &amp; Therapeutic Landscape</span></td>
+            <td class="num"><strong>227</strong></td>
+            <td><span class="badge b-teal">High-Leverage Counter</span></td>
+            <td>Used as the <strong>sole objective counter-citation</strong> closing their thermal pulsation review: <em>"however, a study of patients with MGD (n = 96) did not find a significant change in tear osmolarity or lipid layer thickness 2–3 months after vectored thermal pulsation treatment."</em> (Notably backed by Bausch + Lomb/Novaliq ahead of Miebo.)</td>
+          </tr>
+          <tr>
+            <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11246355/" target="_blank" rel="noopener"><strong>Blackie, Murakami, Donnenfeld &amp; Oliff (2024)</strong></a><br><span style="color:var(--ink-soft)"><em>Ophthalmol Ther</em> — 15-Year VTP Review (J&amp;J)</span></td>
+            <td class="num">16</td>
+            <td><span class="badge b-amber">Selective Curation</span></td>
+            <td>J&amp;J / LipiFlow co-developer's 15-year defense. Cited in <strong>prose exclusively under Safety</strong> (zero adverse events). In <strong>Table 4</strong>, tabulated only OSDI (<code>35.7 → 30.1*</code>) while <strong>completely omitting the primary LLT and osmolarity null results</strong> (table lacked those columns).</td>
+          </tr>
+          <tr>
+            <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9109882/" target="_blank" rel="noopener"><strong>Dierker &amp; Hauswirth (2022)</strong></a><br><span style="color:var(--ink-soft)"><em>Clin Ophthalmol</em> — VTP ± Dex Insert</span></td>
+            <td class="num">6</td>
+            <td><span class="badge b-rose">Citation Blunder</span></td>
+            <td>Swept into a 21-reference range (<code>[21–41]</code>) supporting <em>"The benefits of thermal pulsation lid therapy on symptomatic MGD have been thoroughly characterized..."</em> — classic skim-citing by title.</td>
+          </tr>
+          <tr>
+            <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9181409/" target="_blank" rel="noopener"><strong>Chang &amp; Wu (2022)</strong></a><br><span style="color:var(--ink-soft)"><em>J Clin Med</em> — Dry Eye Parameters</span></td>
+            <td class="num">12</td>
+            <td><span class="badge b-gray">Background Mention</span></td>
+            <td>Included in an 8-citation string (<code>[17–24]</code>) noting interferometric LLT is used to evaluate MGD treatment effects.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout blue">
+      <strong>Why it wasn't inside Cochrane (2024) or AAO OTA (2023):</strong> Both authoritative reviews restricted inclusion to <em>randomized controlled trials</em> (Level I/II comparative designs) and focused on MGS/TBUT. As an uncontrolled single-arm cohort focused on LLT and osmolarity, Fallah &amp; Loer (2021) was structurally ineligible for their primary tables regardless of sample size.
+    </div>
+  </section>
+
+  <!-- SECTION 2: CLINICAL EVOLUTION -->
+  <section id="evolution">
+    <h2>2. How the Clinical Evidence Evolved (2021–2026)</h2>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Cochrane Systematic Review (Pucker et al., 2024)</h3>
+        <ul>
+          <li><strong>Scope:</strong> 13 RCTs, 1,155 participants evaluating LipiFlow vs. warm compresses, thermostatic devices, or other care.</li>
+          <li><strong>Certainty:</strong> Rated <strong>low to very low</strong> across outcomes due to poor masking, inconsistent questionnaires, and industry bias.</li>
+          <li><strong>vs. Warm Compresses (5 RCTs):</strong> Conflicting 4-week symptom data; <strong>no statistically significant difference</strong> in TBUT, meibum quality, or gland expression.</li>
+          <li><strong>vs. Other Thermostatic Devices (5 RCTs):</strong> Competitors slightly outperformed LipiFlow on OSDI (~4.6 points at 4 weeks).</li>
+          <li><strong>Sham Gap:</strong> Still essentially no robust, independent, non-activated sham-device RCT.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>AAO OTA (Tao et al., 2023) &amp; TFOS DEWS III (2025)</h3>
+        <ul>
+          <li><strong>AAO OTA (<em>Ophthalmology</em> 2023):</strong> Reviewed 11 Level I/II studies (all LipiFlow). Concluded VTP may safely improve short-term signs/symptoms, but explicitly highlighted a conflict-of-interest split: <strong>among non-industry Level I RCTs, half (2 of 4) showed no significant superiority over warm compresses.</strong></li>
+          <li><strong>TFOS DEWS III (mid-2025):</strong> Replaced generic stepwise MGD care with <strong>driver-based phenotyping</strong>—separating mechanical obstruction, gland atrophy, vascular inflammation, and <em>Demodex</em>.</li>
+          <li><strong>Pre-Cataract Niche:</strong> An independent Korean hospital RCT (<em>AJO</em> 2021; 124 eyes) found pre-op LipiFlow mitigated post-cataract MGD worsening vs. no treatment (still unmasked).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Who Actually Responds? The Narrowed Phenotype Map</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clinical Phenotype</th>
+            <th>Expected VTP / Thermal Response</th>
+            <th>Current Preferred Direction (2025–2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Obstructive, hyposecretory MGD with preserved glands</strong><br><span style="color:var(--ink-soft)">Inspissated meibum, thin LLT, low–moderate dropout</span></td>
+            <td><span class="badge b-teal">Best Responder Window</span></td>
+            <td>Clinician-guided thermal expression (TearCare/iLux), LipiFlow, or disciplined warm compress + expression</td>
+          </tr>
+          <tr>
+            <td><strong>Hypersecretory / Thick LLT (&gt;100 nm)</strong><br><span style="color:var(--ink-soft)">34% of eyes in Fallah &amp; Loer (2021)</span></td>
+            <td><span class="badge b-rose">Poor / Paradoxical</span></td>
+            <td>Lid hygiene, tear-film stabilization; increasing LLT further is counterproductive</td>
+          </tr>
+          <tr>
+            <td><strong>Advanced Meibomian Gland Atrophy</strong><br><span style="color:var(--ink-soft)">&gt;2/3 gland dropout on infrared meibography</span></td>
+            <td><span class="badge b-amber">Low Ceiling</span></td>
+            <td>Anti-evaporative drops (Miebo), lubricants, moisture chambers; dead glands cannot be expressed</td>
+          </tr>
+          <tr>
+            <td><strong>Ocular Rosacea / Vascular Lid Inflammation</strong></td>
+            <td><span class="badge b-amber">Incomplete Alone</span></td>
+            <td><strong>Intense Pulsed Light (IPL)</strong> ± manual expression, anti-inflammatory Rx</td>
+          </tr>
+          <tr>
+            <td><strong>Demodex Blepharitis</strong></td>
+            <td><span class="badge b-rose">Minimal</span></td>
+            <td><strong>Xdemvy</strong> (lotilaner, FDA-approved 2023) + lid hygiene</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Why Practice Shifted Away From LipiFlow Specifically</h3>
+    <ul>
+      <li><strong>Clinician-guided expression (TearCare, iLux):</strong> Rather than a "black-box" automated squeeze, TearCare and iLux heat the lids and let the doctor directly visualize and manually express each gland. In the Sight Sciences–sponsored <strong>OLYMPIA</strong> RCT (Gupta et al., 2022), TearCare matched LipiFlow overall and beat it on symptoms in severe gland obstruction. Following 24-month <strong>SAHARA</strong> data (vs. Restasis), TearCare won local Medicare MAC pricing (Novitas &amp; First Coast, ~30% of Medicare FFS lives, CPT <code>0563T</code>, <strong>$1,141.59</strong>) starting in 2025—while LipiFlow (<code>0207T</code>) stays cash-pay ($700–$1,500).</li>
+      <li><strong>Intense Pulsed Light (IPL):</strong> Overtook LipiFlow in mindshare at specialty dry-eye practices by targeting lid-margin telangiectasias and inflammatory cascades (though IPL also carries cash-pay incentives and masking limits).</li>
+      <li><strong>Anti-evaporative prescription drops:</strong> <strong>Miebo</strong> (perfluorohexyloctane, approved 2023) directly forms an anti-evaporative barrier on the tear film, eroding the cash-pay argument for LipiFlow in unselected patients.</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 3: MARKET SHARE -->
+  <section id="market">
+    <h2>3. Market Share &amp; Economic Reality Check (2026)</h2>
+    <p>
+      Exact manufacturer shares are opaque because J&amp;J Vision (LipiFlow) and Alcon (iLux) bundle devices into multi-billion-dollar divisions and Lumenis (OptiLight) is private. However, three hard anchors let us triangulate the market cleanly: <strong>Sight Sciences' audited SEC filings</strong> (the only publicly reported pure-play MGD device line), a <strong>2025 PubMed US provider adoption survey</strong> (n = 100: 50 ODs + 50 MDs), and global market sizing (~$380M–$410M/yr global; ~$160M–$220M/yr North America).
+    </p>
+
+    <div class="two-col">
+      <!-- SVG CHART 1: Provider Adoption -->
+      <div class="chart-card">
+        <div class="chart-title">US Eye-Care Provider Device Adoption (2025 Survey)</div>
+        <div class="chart-sub">% of surveyed US ODs &amp; MDs offering each device (n = 100; multi-select)</div>
+        <svg viewBox="0 0 420 175" width="100%" role="img" aria-label="US Provider Device Adoption Bar Chart">
+          <style>
+            .lbl { font: 600 12px -apple-system, sans-serif; fill: #1e293b; }
+            .val { font: 700 12px -apple-system, sans-serif; fill: #0f172a; }
+            .grid { stroke: #e2e8f0; stroke-width: 1; }
+          </style>
+          <line x1="120" y1="10" x2="120" y2="155" class="grid" />
+          <line x1="230" y1="10" x2="230" y2="155" class="grid" stroke-dasharray="3,3" />
+          <line x1="340" y1="10" x2="340" y2="155" class="grid" stroke-dasharray="3,3" />
+
+          <!-- IPL 18% -->
+          <text x="112" y="33" text-anchor="end" class="lbl">IPL (OptiLight+)</text>
+          <rect x="120" y="18" width="198" height="22" rx="4" fill="#1d4ed8" />
+          <text x="326" y="33" class="val">18%</text>
+
+          <!-- LipiFlow 16% -->
+          <text x="112" y="69" text-anchor="end" class="lbl">LipiFlow (J&amp;J)</text>
+          <rect x="120" y="54" width="176" height="22" rx="4" fill="#64748b" />
+          <text x="304" y="69" class="val">16%</text>
+
+          <!-- iLux 9% -->
+          <text x="112" y="105" text-anchor="end" class="lbl">iLux (Alcon)</text>
+          <rect x="120" y="90" width="99" height="22" rx="4" fill="#0f766e" />
+          <text x="227" y="105" class="val">9%</text>
+
+          <!-- TearCare 7% -->
+          <text x="112" y="141" text-anchor="end" class="lbl">TearCare (SGHT)</text>
+          <rect x="120" y="126" width="77" height="22" rx="4" fill="#d97706" />
+          <text x="205" y="141" class="val">7%</text>
+
+          <text x="120" y="169" font-size="10.5" fill="#64748b">0%</text>
+          <text x="222" y="169" font-size="10.5" fill="#64748b">10%</text>
+          <text x="332" y="169" font-size="10.5" fill="#64748b">20%</text>
+        </svg>
+      </div>
+
+      <!-- SVG CHART 2: Revenue Scale Comparison -->
+      <div class="chart-card">
+        <div class="chart-title">Economic Scale: Devices vs. One Drop (2026 Est.)</div>
+        <div class="chart-sub">Annualized manufacturer revenue ($ Millions USD)</div>
+        <svg viewBox="0 0 420 175" width="100%" role="img" aria-label="Revenue Scale Comparison Bar Chart">
+          <style>
+            .lbl2 { font: 600 11.5px -apple-system, sans-serif; fill: #1e293b; }
+            .val2 { font: 700 11.5px -apple-system, sans-serif; fill: #0f172a; }
+          </style>
+          <line x1="125" y1="10" x2="125" y2="155" stroke="#e2e8f0" />
+          <line x1="215" y1="10" x2="215" y2="155" stroke="#e2e8f0" stroke-dasharray="3,3" />
+          <line x1="305" y1="10" x2="305" y2="155" stroke="#e2e8f0" stroke-dasharray="3,3" />
+
+          <!-- TearCare $12M (FY26E) / $15.6M run rate (scale: 0.45 px per $M) -->
+          <text x="118" y="33" text-anchor="end" class="lbl2">TearCare (FY26E)</text>
+          <rect x="125" y="18" width="6" height="22" rx="2" fill="#d97706" />
+          <text x="137" y="33" class="val2">$12M <tspan font-weight="400" fill="#64748b">(Q3 ann. $15.6M)</tspan></text>
+
+          <!-- North America MGD Devices ~$190M -->
+          <text x="118" y="69" text-anchor="end" class="lbl2">All N.A. Devices</text>
+          <rect x="125" y="54" width="85.5" height="22" rx="4" fill="#64748b" />
+          <text x="217" y="69" class="val2">~$190M</text>
+
+          <!-- Global Dry Eye Devices ~$400M -->
+          <text x="118" y="105" text-anchor="end" class="lbl2">All Global Devices</text>
+          <rect x="125" y="90" width="180" height="22" rx="4" fill="#1d4ed8" />
+          <text x="312" y="105" class="val2">~$400M</text>
+
+          <!-- Miebo Alone ~$476M -->
+          <text x="118" y="141" text-anchor="end" class="lbl2">Miebo Drop Alone</text>
+          <rect x="125" y="126" width="214" height="22" rx="4" fill="#0f766e" />
+          <text x="346" y="141" class="val2">$476M</text>
+
+          <text x="122" y="169" font-size="10.5" fill="#64748b">$0</text>
+          <text x="200" y="169" font-size="10.5" fill="#64748b">$200M</text>
+          <text x="290" y="169" font-size="10.5" fill="#64748b">$400M</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modality / Device</th>
+            <th>Owner</th>
+            <th class="num">US Clinic %<br>(2025)</th>
+            <th class="num">Est. US Install<br>Share</th>
+            <th class="num">Est. US Mfr.<br>Rev Share</th>
+            <th>Commercial Dynamics (2025–2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IPL Systems</strong><br><span style="color:var(--ink-soft)">OptiLight, Envision, Eye-Light</span></td>
+            <td>Lumenis, InMode, others</td>
+            <td class="num"><strong>18%</strong></td>
+            <td class="num">~30–35%</td>
+            <td class="num"><strong>~40–50%</strong></td>
+            <td><span class="badge b-teal">Rising Fast</span> High console capex ($70k–$120k), 4-session cash packages ($1.2k–$2k), strong clinic ROI.</td>
+          </tr>
+          <tr>
+            <td><strong>LipiFlow</strong></td>
+            <td>J&amp;J Vision</td>
+            <td class="num"><strong>16%</strong></td>
+            <td class="num">~25–30%</td>
+            <td class="num">~20–30%</td>
+            <td><span class="badge b-gray">Mature / Declining Share</span> Large legacy footprint (1,000+ practices), often lightly utilized; cash-pay (<code>0207T</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Systane iLux / iLux2</strong></td>
+            <td>Alcon</td>
+            <td class="num"><strong>9%</strong></td>
+            <td class="num">~15–20%</td>
+            <td class="num">~10–15%</td>
+            <td><span class="badge b-blue">Steady</span> Low-capex handheld ($10k–$15k) favored in optometry; lower revenue per console.</td>
+          </tr>
+          <tr>
+            <td><strong>TearCare</strong></td>
+            <td>Sight Sciences (<code>SGHT</code>)</td>
+            <td class="num"><strong>7%</strong></td>
+            <td class="num">~10%</td>
+            <td class="num"><strong>~6–10%</strong><br><span style="color:var(--ink-soft)">(Audited)</span></td>
+            <td><span class="badge b-amber">Fastest Thermal Growth</span> FY24 $4.0M → FY25 $1.64M → FY26E ~$12M (Q3'26 $3.9M, 222 accounts, 4,600 SmartLids) on Novitas/First Coast MAC coverage.</td>
+          </tr>
+          <tr>
+            <td><strong>Long Tail</strong><br><span style="color:var(--ink-soft)">MiBo, RF, Tixel, LLLT</span></td>
+            <td>Various</td>
+            <td class="num">—</td>
+            <td class="num">~10–15%</td>
+            <td class="num">~10–15%</td>
+            <td>Budget no-disposable thermal wands (MiBo) and RF/light adjuncts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: METHODOLOGICAL REVIEW -->
+  <section id="methods">
+    <h2>4. Critical Methodological Review of Fallah &amp; Loer (2021)</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Outcome (Follow-up: 79 ± 17 days)</th>
+            <th class="num">n</th>
+            <th class="num">Baseline</th>
+            <th class="num">Follow-Up</th>
+            <th class="num">Mean Δ (SD)</th>
+            <th class="num">95% CI</th>
+            <th class="num">P</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OSDI (0–100)</strong> — Full Cohort</td>
+            <td class="num">95</td>
+            <td class="num">35.7</td>
+            <td class="num">30.1</td>
+            <td class="num"><strong>−5.6</strong> (16.9)</td>
+            <td class="num">−9.0 to −2.1</td>
+            <td class="num">0.002</td>
+          </tr>
+          <tr>
+            <td><strong>Tear Osmolarity (mOsm/L)</strong> — Full Cohort</td>
+            <td class="num">96 (192 eyes)</td>
+            <td class="num">312.9</td>
+            <td class="num">311.3</td>
+            <td class="num"><strong>−1.6</strong> (16.8)</td>
+            <td class="num">−4.7 to +1.3</td>
+            <td class="num">0.3</td>
+          </tr>
+          <tr>
+            <td><strong>LLT (nm)</strong> — Full Cohort</td>
+            <td class="num">96 (188 eyes)</td>
+            <td class="num">83.5</td>
+            <td class="num">79.3</td>
+            <td class="num"><strong>−4.3</strong> (23.8)</td>
+            <td class="num">−9.1 to +0.5</td>
+            <td class="num">0.08</td>
+          </tr>
+          <tr style="background:#fafaf5">
+            <td><strong>OSDI</strong> — Severe Subgroup (OSDI ≥13, LLT ≤80)</td>
+            <td class="num">55</td>
+            <td class="num">42.1</td>
+            <td class="num">33.3</td>
+            <td class="num"><strong>−8.8</strong> (17.8)</td>
+            <td class="num">−13.6 to −4.0</td>
+            <td class="num">&lt;0.001</td>
+          </tr>
+          <tr style="background:#fafaf5">
+            <td><strong>Tear Osmolarity</strong> — Severe Subgroup</td>
+            <td class="num">55 (85 eyes)</td>
+            <td class="num">314.8</td>
+            <td class="num">310.8</td>
+            <td class="num"><strong>−4.0</strong> (18.3)</td>
+            <td class="num">−7.5 to +1.7</td>
+            <td class="num">0.2</td>
+          </tr>
+          <tr style="background:#fafaf5">
+            <td><strong>LLT (nm)</strong> — Severe Subgroup</td>
+            <td class="num">55 (85 eyes)</td>
+            <td class="num">63.5</td>
+            <td class="num">72.7</td>
+            <td class="num"><strong>+9.2</strong> (21.7)</td>
+            <td class="num">+2.3 to +14.5</td>
+            <td class="num">0.01</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>What the Study Got Right</h3>
+        <ul>
+          <li><strong>Zero COI &amp; no sunk-cost placebo:</strong> Free Navy-hospital care at NMCSD removed both manufacturer sponsorship and the $1,000+ out-of-pocket expectancy bias that inflates private-clinic OSDI drops.</li>
+          <li><strong>Tight precision &amp; 96% retention:</strong> At n = 96, far larger than prior LLT/osmolarity studies (n = 26–50), cleanly bounding average cohort effects.</li>
+          <li><strong>Correct unit of analysis:</strong> Analyzed per patient rather than naively treating 192 eyes as independent observations.</li>
+          <li><strong>Intellectual honesty:</strong> Explicitly refused to overclaim the subgroup LLT gain (+9.2 nm, P = 0.01), highlighting regression to the mean without a control arm.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Key Methodological Limitations</h3>
+        <ul>
+          <li><strong>Permissive diagnosis &amp; case-mix dilution:</strong> Provider judgment only—no MGS, meibography, TBUT, or demographics table. <strong>34% of eyes had baseline LLT &gt; 100 nm</strong> (mean 83.5 nm) and ~18% had normal OSDI (&lt;12).</li>
+          <li><strong>Pre-analytic confounders:</strong> No stated artificial-tear/contact-lens washout, no follow-up drop tracking, no diurnal/humidity control, and a p. 2 text slip reversing LLT/osmolarity order at follow-up.</li>
+          <li><strong>Biomarker &amp; modeling choices:</strong> Bilateral averaging of TearLab osmolarity dilutes asymmetric hyperosmolarity (validated metrics are higher eye ≥308 mOsm/L and inter-eye difference &gt;8 mOsm/L). ImageJ extrapolation above 100 nm doesn't validate interferometric calibration past the device ceiling, and 4 unmeasurable &gt;100 nm eyes were excluded.</li>
+          <li><strong>Observed power &amp; MCID:</strong> Observed SDs yielded ~83% power for 5 mOsm/L osmolarity, ~54% power for 5 nm LLT (though upper 95% CI +0.5 nm still rules out a +5 nm gain). The −5.6 OSDI drop falls below severe-disease MCID (7.3–13.4; Miller 2010) and is unattributable without a control arm.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Sources synthesized:</strong> Fallah &amp; Loer (<em>Cornea</em> 2021; <a href="https://pubmed.ncbi.nlm.nih.gov/33734160/" target="_blank" rel="noopener">PMID 33734160</a>); NIH iCite / OpenAlex / Europe PMC / Semantic Scholar citation indices; PMC full-text XML audits (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10164226/" target="_blank" rel="noopener">Sheppard &amp; Nichols 2023</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11246355/" target="_blank" rel="noopener">Blackie et al. 2024</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9109882/" target="_blank" rel="noopener">Dierker &amp; Hauswirth 2022</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9181409/" target="_blank" rel="noopener">Chang &amp; Wu 2022</a>); <a href="https://www.aetna.com/cpb/medical/data/700_799/0797.html" target="_blank" rel="noopener">Aetna Clinical Policy Bulletin 0797</a>; Cochrane Systematic Review (Pucker et al., 2024); AAO Ophthalmic Technology Assessment (Tao et al., <em>Ophthalmology</em> 2023); TFOS DEWS III (2025); Sight Sciences (<code>SGHT</code>) &amp; Bausch + Lomb (<code>BLCO</code>) 2024–2026 financial disclosures; 2025 US OD/MD Dry Eye Device Survey (PubMed).
+  </footer>
+</div>
+</body>
+</html>
