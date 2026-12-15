@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Canadian Citizenship by Descent — Remillard · Lyman · Loer</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface-alt: #f2f0ea;
+    --ink: #181c20;
+    --ink-muted: #4b5563;
+    --ink-soft: #6b7280;
+    --border: #e2dfd7;
+    --border-strong: #cfc9bc;
+    --maple: #c8102e;
+    --maple-dark: #9b0c23;
+    --maple-soft: #fef2f4;
+    --navy: #1d3557;
+    --navy-soft: #eef3f9;
+    --teal: #0f766e;
+    --teal-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--navy); text-decoration: none; font-weight: 500; }
+  a:hover { color: var(--maple); text-decoration: underline; }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .brand svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .progress-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-soft);
+    border: 1px solid #a7f3d0;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .progress-pill-bar {
+    width: 56px;
+    height: 6px;
+    background: #d1fae5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-pill-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--teal);
+    transition: width 0.25s ease;
+  }
+
+  /* Main Container */
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1d3557 0%, #243b55 58%, #3c1e2a 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 32px 34px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(200, 16, 46, 0.28) 0%, rgba(200, 16, 46, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: clamp(24px, 3.2vw, 34px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    margin: 0 0 22px;
+    max-width: 780px;
+    color: rgba(255,255,255,0.88);
+    font-size: 15.5px;
+  }
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 3px;
+  }
+  .kpi-val {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .kpi-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.76);
+    margin-top: 2px;
+  }
+
+  /* Section Headings */
+  section {
+    margin-top: 34px;
+    scroll-margin-top: 72px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .section-head p {
+    margin: 2px 0 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 13px 16px;
+    font-size: 14px;
+    margin: 14px 0;
+    border-left: 4px solid;
+  }
+  .callout-teal { background: var(--teal-soft); border-color: var(--teal); color: #134e4a; }
+  .callout-amber { background: var(--amber-soft); border-color: var(--amber); color: #78350f; }
+  .callout-maple { background: var(--maple-soft); border-color: var(--maple); color: #7f1d1d; }
+  .callout-navy { background: var(--navy-soft); border-color: var(--navy); color: #1e3a5f; }
+  .callout strong { font-weight: 700; }
+
+  /* Interactive Lineage Explorer */
+  .lineage-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .lineage-grid { grid-template-columns: 1fr; }
+  }
+
+  .gen-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gen-node {
+    position: relative;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .gen-node:hover {
+    border-color: var(--navy);
+    transform: translateY(-1px);
+  }
+  .gen-node.active {
+    border-color: var(--maple);
+    background: #fffafb;
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+  }
+  .gen-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1.05;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .gen-node.root .gen-badge {
+    background: var(--maple);
+    color: #fff;
+  }
+  .gen-node.applicant .gen-badge {
+    background: var(--teal);
+    color: #fff;
+  }
+  .gen-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .gen-meta {
+    font-size: 12.8px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-verified { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
+  .pill-partial { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+  .pill-living { background: var(--navy-soft); color: var(--navy); border: 1px solid #bfdbfe; }
+
+  .chain-arrow {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1;
+    margin: -3px 0;
+    user-select: none;
+  }
+
+  /* Inspector Card */
+  .inspector {
+    position: sticky;
+    top: 68px;
+  }
+  .inspector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .inspector-head h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .inspector-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .kv-list {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 7px 12px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+  .kv-k { color: var(--ink-soft); font-weight: 600; }
+  .kv-v { color: var(--ink); }
+  .inspector-section-title {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin: 14px 0 6px;
+  }
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--navy);
+  }
+  .chip:hover { border-color: var(--navy); text-decoration: none; }
+
+  /* Migration Map */
+  .map-wrap {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f0f5fa 0%, #f8fafc 100%);
+    border: 1px solid var(--border);
+  }
+  .map-stop { cursor: pointer; }
+  .map-stop circle.pin { transition: r 0.15s, fill 0.15s; }
+  .map-stop:hover circle.pin { r: 10; }
+  .map-stop.active circle.pin { fill: var(--maple); stroke: #fff; stroke-width: 3; }
+
+  /* Legal Assessment & Simulator */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 820px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  .sim-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .sim-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  select, input[type="text"], input[type="date"], input[type="number"] {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+  }
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.12);
+  }
+  .sim-result {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    border: 1px solid;
+    font-size: 13.8px;
+  }
+  .sim-pass { background: var(--teal-soft); border-color: #99f6e4; color: #134e4a; }
+  .sim-cond { background: var(--amber-soft); border-color: #fcd34d; color: #78350f; }
+  .sim-fail { background: var(--maple-soft); border-color: #fecdd3; color: #881337; }
+
+  /* Dependency Flow */
+  .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .dep-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 10px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow);
+  }
+  .dep-card.urgent { border-top-color: var(--maple); }
+  .dep-card.dep { border-top-color: var(--amber); }
+  .dep-card.tip { border-top-color: var(--teal); }
+  .dep-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+  }
+  .dep-card h4 { margin: 0 0 6px; font-size: 14.5px; }
+  .dep-card p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+  /* Family Facts Scratchpad */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .fact-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  /* Interactive Checklist */
+  .checklist-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn:hover { background: var(--surface-alt); }
+  .btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-primary {
+    background: var(--maple);
+    color: #fff;
+    border-color: var(--maple);
+  }
+  .btn-primary:hover { background: var(--maple-dark); border-color: var(--maple-dark); }
+
+  .phase-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .phase-header {
+    background: var(--surface-alt);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .phase-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .task-item {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: 10px 12px;
+    padding: 13px 18px;
+    border-bottom: 1px solid #f0eee8;
+    align-items: start;
+    transition: background 0.12s;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-item.done { background: #fafdfb; }
+  .task-item.done .task-title {
+    text-decoration: line-through;
+    color: var(--ink-soft);
+  }
+  .task-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .task-title {
+    font-weight: 600;
+    font-size: 14.3px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .task-detail {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+  .tag-critical { background: var(--maple-soft); color: var(--maple); border-color: #fecdd3; }
+  .tag-cost { background: var(--navy-soft); color: var(--navy); border-color: #bfdbfe; }
+  .tag-dep { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+
+  /* Budget Calculator */
+  .calc-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+  }
+  .calc-table th, .calc-table td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .calc-table th {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    background: var(--surface-alt);
+  }
+  .calc-table td.num, .calc-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .calc-total-row td {
+    font-weight: 800;
+    font-size: 15px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+
+  /* Cover Letter Generator */
+  .letter-box {
+    background: #fcfcfa;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.6px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    color: var(--ink);
+    max-height: 460px;
+    overflow-y: auto;
+  }
+
+  /* Print Styles */
+  @media print {
+    .topbar, .checklist-toolbar, .no-print { display: none !important; }
+    body { background: #fff; font-size: 12px; }
+    .card, .phase-block, .hero { box-shadow: none; break-inside: avoid; }
+    .hero { color: #111; background: #f3f4f6; border: 1px solid #ccc; }
+    .hero-sub, .kpi-label, .kpi-val, .kpi-note { color: #111 !important; }
+    .letter-box { max-height: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Top Bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect width="24" height="24" rx="5" fill="#c8102e"/>
+        <path d="M12 4.2L13.3 8.1L15.4 7.3L14.6 10.6L17.8 9.6L16.9 11.5L18.8 12.4L15.2 14.3L15.7 16L12.6 15.4V19.6H11.4V15.4L8.3 16L8.8 14.3L5.2 12.4L7.1 11.5L6.2 9.6L9.4 10.6L8.6 7.3L10.7 8.1L12 4.2Z" fill="#fff"/>
+      </svg>
+      <span>Remillard → Lyman → Loer · Citizenship Dossier</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#lineage">Lineage &amp; Map</a>
+      <a href="#law">Bill C-3 Law</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#budget">Cost Calculator</a>
+      <a href="#letter">Cover Letter</a>
+    </nav>
+    <div class="progress-pill" id="topProgressPill">
+      <div class="progress-pill-bar"><div class="progress-pill-fill" id="topProgressFill"></div></div>
+      <span id="topProgressText">0 / 0 done</span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- Hero Banner -->
+  <section class="hero" style="margin-top:0;">
+    <div class="hero-eyebrow">
+      <span>Canadian Citizenship by Descent</span>
+      <span>•</span>
+      <span>Bill C-3 (In Force Dec 15, 2025)</span>
+    </div>
+    <h1>Christopher Jacob Loer — Canadian Citizenship Assessment &amp; Action Plan</h1>
+    <p class="hero-sub">
+      Tracing the unbroken maternal line from <strong>Édouard (“Edward”) Rémillard</strong> (born June 5, 1857 in Saint-Cyprien-de-Napierville, Quebec) through <strong>Leo Wilfred Remillard</strong>, <strong>Yvonne Elaine Remillard Lyman</strong>, and <strong>Laura Lyman Loer</strong> to <strong>Christopher Jacob Loer</strong>.
+    </p>
+    <div class="hero-kpis">
+      <div class="kpi">
+        <div class="kpi-label">Legal Eligibility</div>
+        <div class="kpi-val">Likely Eligible</div>
+        <div class="kpi-note">Born abroad before Dec 15, 2025; FGL repealed</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Canadian Root (Gen 0)</div>
+        <div class="kpi-val">Napierville, QC · 1857</div>
+        <div class="kpi-note">Édouard Rémillard (bapt. June 7, 1857)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Application Path</div>
+        <div class="kpi-val">Form CIT 0001 · $75 CAD</div>
+        <div class="kpi-note">Proof of Citizenship (no residency test)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">IRCC Wait Estimate</div>
+        <div class="kpi-val">~35 Months</div>
+        <div class="kpi-note">Multi-gen Bill C-3 queue (as of Dec 2026)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disambiguation Callout -->
+  <div class="callout callout-teal">
+    <strong>Genealogical Breakthrough (Disambiguation):</strong> Two 19th-century men named <em>Édouard (“Edward”) Rémillard</em> emigrated from the Napierville/St-Valentin area of Quebec. The famous Oakland brickmaker (1840–1903, Remillard Brick Co.) had <strong>no biological children</strong>. Public records confirm your ancestor is <strong>Édouard Rémillard (June 5, 1857 – Nov 16, 1931)</strong> of Saint-Cyprien-de-Napierville, Quebec → Staples, Minnesota, who married <strong>Asylda Benjamin</strong> (1867–1949) and fathered <strong>Leo Wilfred Remillard (1898–1970)</strong> of Fargo, North Dakota — father of <strong>Yvonne Elaine Remillard</strong> (wife of JPL Deputy Director Dr. Peter Tompkins Lyman).
+  </div>
+
+  <!-- SECTION 1: Interactive Lineage & Migration Map -->
+  <section id="lineage">
+    <div class="section-head">
+      <div>
+        <h2>1. Interactive 5-Generation Lineage Explorer</h2>
+        <p>Click any generation card or map stop to inspect verified public records, statutory basis, and required IRCC documents.</p>
+      </div>
+    </div>
+
+    <div class="lineage-grid">
+      <!-- Left: Clickable Chain -->
+      <div class="gen-chain" id="genChain"></div>
+
+      <!-- Right: Dynamic Inspector -->
+      <div class="card inspector" id="genInspector"></div>
+    </div>
+
+    <!-- Interactive North American Migration SVG Map -->
+    <div class="map-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14.5px;">Geographic Chain of Records (1857 → Present)</strong>
+          <span style="font-size:12.5px; color:var(--ink-soft); margin-left:8px;">4 archival jurisdictions — click a stop to jump to that generation</span>
+        </div>
+        <span style="font-size:12px; color:var(--ink-muted);">Quebec (BAnQ) → Minnesota (County) → North Dakota (DHHS) → California (CDPH/County)</span>
+      </div>
+      <svg class="map-svg" viewBox="0 0 920 270" role="img" aria-label="Migration path from Napierville Quebec to Staples Minnesota, Fargo North Dakota, and California">
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#c8102e" />
+          </marker>
+        </defs>
+
+        <!-- Stylized Regional Bands -->
+        <rect x="0" y="0" width="920" height="72" fill="#e6eff8" opacity="0.55" />
+        <line x1="0" y1="72" x2="920" y2="72" stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="1.2" />
+        <text x="16" y="24" font-size="11" font-weight="700" fill="#475569" letter-spacing="1.2">CANADA (PRE-1947 BRITISH SUBJECTS / QUEBEC PARISH REGISTERS)</text>
+        <text x="16" y="92" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1.2">UNITED STATES (STATE &amp; COUNTY VITAL RECORDS)</text>
+
+        <!-- Connecting Migration Arcs -->
+        <path d="M 790 54 C 710 105, 620 120, 560 128" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead)"/>
+        <path d="M 544 130 C 485 130, 445 126, 408 124" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead)"/>
+        <path d="M 388 128 C 300 155, 225 185, 162 200" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead)"/>
+
+        <!-- Journey Year Labels -->
+        <text x="665" y="108" font-size="11" font-weight="600" fill="#9b0c23" text-anchor="middle">~1868 via Vermont</text>
+        <text x="476" y="116" font-size="11" font-weight="600" fill="#9b0c23" text-anchor="middle">~1921</text>
+        <text x="278" y="160" font-size="11" font-weight="600" fill="#9b0c23" text-anchor="middle">~1950s (UC Berkeley / JPL)</text>
+
+        <!-- Stop 0: Napierville, QC -->
+        <g class="map-stop" data-gen="0" transform="translate(800, 48)">
+          <circle class="pin" r="8" fill="#c8102e" stroke="#fff" stroke-width="2.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="12" font-weight="700" fill="#181c20">Gen 0 · Napierville, QC</text>
+          <text x="0" y="22" text-anchor="middle" font-size="11" fill="#4b5563">Édouard Rémillard (b. 1857)</text>
+          <text x="0" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9b0c23">Record: BAnQ ($350 CAD)</text>
+        </g>
+
+        <!-- Stop 1: Staples, MN -->
+        <g class="map-stop" data-gen="1" transform="translate(552, 130)">
+          <circle class="pin" r="8" fill="#1d3557" stroke="#fff" stroke-width="2.5"/>
+          <text x="0" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#181c20">Gen 1 · Staples, MN</text>
+          <text x="0" y="39" text-anchor="middle" font-size="11" fill="#4b5563">Leo Wilfred Remillard (b. 1898)</text>
+          <text x="0" y="53" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">Record: Todd / Wadena Co.</text>
+        </g>
+
+        <!-- Stop 2: Fargo, ND -->
+        <g class="map-stop" data-gen="2" transform="translate(396, 124)">
+          <circle class="pin" r="8" fill="#1d3557" stroke="#fff" stroke-width="2.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="12" font-weight="700" fill="#181c20">Gen 2 · Fargo, ND</text>
+          <text x="0" y="24" text-anchor="middle" font-size="11" fill="#4b5563">Yvonne Elaine Remillard</text>
+          <text x="0" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">Record: ND Vital Records*</text>
+        </g>
+
+        <!-- Stop 3/4: California -->
+        <g class="map-stop" data-gen="3" transform="translate(148, 204)">
+          <circle class="pin" r="8" fill="#0f766e" stroke="#fff" stroke-width="2.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="12" font-weight="700" fill="#181c20">Gen 3 &amp; 4 · California</text>
+          <text x="0" y="24" text-anchor="middle" font-size="11" fill="#4b5563">Laura Lyman Loer → Christopher Loer</text>
+          <text x="0" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">Record: CA Authorized Copies</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Legal Assessment & Interactive Simulator -->
+  <section id="law">
+    <div class="section-head">
+      <div>
+        <h2>2. Legal Assessment &amp; Bill C-3 Eligibility Simulator</h2>
+        <p>Test eligibility for yourself, Laura, siblings, or children under Canada's amended <em>Citizenship Act</em> (in force Dec 15, 2025).</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Interactive Simulator -->
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:16.5px;">Family Member Eligibility Checker</h3>
+        <div class="sim-row">
+          <label for="simRole">Which family member are you checking?</label>
+          <select id="simRole">
+            <option value="gen3">Laura Lyman Loer (Gen 3 — child of Yvonne)</option>
+            <option value="gen4" selected>Christopher Jacob Loer / Sibling (Gen 4 — child of Laura)</option>
+            <option value="gen5">Child of Christopher / Sibling (Gen 5 — grandchild of Laura)</option>
+          </select>
+        </div>
+        <div class="sim-row">
+          <label for="simDob">Born before December 15, 2025?</label>
+          <select id="simDob">
+            <option value="before" selected>Yes — born before December 15, 2025</option>
+            <option value="after">No — born on or after December 15, 2025</option>
+          </select>
+        </div>
+        <div class="sim-row" id="simPresenceRow" style="display:none;">
+          <label for="simPresence">Did the Canadian parent accumulate 1,095+ days (3 yrs) physically in Canada before the birth?</label>
+          <select id="simPresence">
+            <option value="no" selected>No (fewer than 1,095 days)</option>
+            <option value="yes">Yes (1,095+ cumulative days)</option>
+          </select>
+        </div>
+        <div class="sim-row">
+          <label for="simRenounce">Did any direct ancestor formally renounce Canadian citizenship to the Canadian government?</label>
+          <select id="simRenounce">
+            <option value="no" selected>No (note: U.S. naturalization ≠ formal renunciation)</option>
+            <option value="yes">Yes (filed formal renunciation with Canada)</option>
+          </select>
+        </div>
+
+        <div id="simOutput" class="sim-result sim-pass"></div>
+      </div>
+
+      <!-- Legal Parameters & Nuances -->
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16.5px;">Statutory Pillars &amp; Key Caveats</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13.8px; display:flex; flex-direction:column; gap:8px;">
+          <li><strong>Bill C-3 (Royal Assent Nov 20, 2025; in force Dec 15, 2025):</strong> Repealed the 2009 First-Generation Limit retroactively for anyone born abroad prior to Dec 15, 2025. No cap on generational depth.</li>
+          <li><strong>Subsection 3(1.5) (“Death Bridge”):</strong> Protects descendants whose parent—or both parent and grandparent—died before Dec 15, 2025. Because <strong>Laura (Gen 3)</strong> is living and <strong>Leo (Gen 1, 1898–1970)</strong> was already alive on Jan 1, 1947, your chain lines up especially cleanly.</li>
+          <li><strong>U.S. Naturalization Does Not Break the Chain:</strong> Even if Édouard naturalized as a U.S. citizen before Leo's birth in 1898, modern remedial amendments (2015 + Bill C-3) prevent pre-1947 foreign naturalization from disqualifying descendants.</li>
+          <li><strong>Dual Citizenship &amp; Taxes:</strong> Both the U.S. and Canada permit dual citizenship. Canada taxes based on <strong>residency, not citizenship</strong>—holding a Canadian passport creates zero Canadian tax filing obligations while living in the U.S.</li>
+        </ul>
+        <div class="callout callout-amber" style="margin-bottom:0;">
+          <strong>Honest Legal Caveat (Pre-1947 2nd-Gen Nuance):</strong> Because Yvonne was born abroad before Jan 1, 1947 (her mother Grace died in Aug 1940), 4th-generation pre-1947 applications are closely scrutinized by IRCC. While IRCC's post-C-3 operational posture covers pre-1947 multi-generational chains, consider a <strong>1-hour review with a Canadian citizenship lawyer</strong> before mailing—especially given the ~35-month wait.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Critical Dependencies & Interactive Checklist -->
+  <section id="checklist">
+    <div class="section-head">
+      <div>
+        <h2>3. Sequenced Action Plan &amp; Interactive Checklist</h2>
+        <p>Your progress and family notes are saved automatically in your browser. Complete the four critical-path traps in order.</p>
+      </div>
+    </div>
+
+    <!-- 4 Critical Traps -->
+    <div class="dep-grid">
+      <div class="dep-card urgent">
+        <div class="dep-tag" style="color:var(--maple);">1 · Start Day 1 (Longest Wait)</div>
+        <h4>Order Quebec 1857 from BAnQ</h4>
+        <p>Pre-1900 Quebec records (&gt;100 yrs old) are held by <strong>BAnQ</strong>, <em>not</em> the Directeur de l'état civil. Heavy backlog; $350 CAD non-resident fee ($55 CAD for QC residents).</p>
+      </div>
+      <div class="dep-card dep">
+        <div class="dep-tag" style="color:var(--amber);">2 · Strict Dependency</div>
+        <h4>CA Death Cert → ND Birth Cert</h4>
+        <p>North Dakota Vital Records will <strong>only</strong> issue deceased Yvonne's certified birth certificate to Laura or Chris if you attach a <strong>certified copy of Yvonne's CA death certificate</strong>.</p>
+      </div>
+      <div class="dep-card dep">
+        <div class="dep-tag" style="color:var(--amber);">3 · Skip State MDH</div>
+        <h4>MN 1898 = County Recorder</h4>
+        <p>Minnesota statewide birth registration began <strong>Jan 1, 1900</strong>. Leo's July 25, 1898 birth in Staples straddles <strong>Todd &amp; Wadena Counties</strong>—call both County Recorders.</p>
+      </div>
+      <div class="dep-card tip">
+        <div class="dep-tag" style="color:var(--teal);">4 · Best Filing Strategy</div>
+        <h4>Bundle Paper Packet with Laura</h4>
+        <p>File <strong>CIT 0001 on paper</strong> via courier to New Waterford, NS. Bundle Laura, Chris, siblings, and pre-Dec 15, 2025 kids in one envelope using <strong>one shared set</strong> of ancestor copies.</p>
+      </div>
+    </div>
+
+    <!-- Family Facts Scratchpad (Feeds Cover Letter!) -->
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>
+          <strong style="font-size:15px;">Family Dates &amp; Details Worksheet</strong>
+          <span style="font-size:12.5px; color:var(--ink-soft); margin-left:6px;">Fill in missing dates once confirmed — automatically updates the IRCC Cover Letter below (stored locally only)</span>
+        </div>
+        <button class="btn no-print" id="clearFactsBtn" type="button">Reset Defaults</button>
+      </div>
+      <div class="facts-grid">
+        <div class="fact-field">
+          <label for="fYvonneDob">Yvonne Elaine Remillard — Birth Date &amp; Place</label>
+          <input type="text" id="fYvonneDob" placeholder="e.g., [Month Day, 193X], Fargo, Cass Co., ND" />
+        </div>
+        <div class="fact-field">
+          <label for="fYvonneMar">Yvonne &amp; Peter T. Lyman — Marriage Date &amp; County</label>
+          <input type="text" id="fYvonneMar" placeholder="e.g., [Month Day, 195X], Alameda County, CA" />
+        </div>
+        <div class="fact-field">
+          <label for="fYvonneDod">Yvonne Remillard Lyman — Death Date &amp; County</label>
+          <input type="text" id="fYvonneDod" placeholder="e.g., [Month Day, 20XX], Los Angeles Co., CA" />
+        </div>
+        <div class="fact-field">
+          <label for="fLauraDob">Laura Lyman Loer — Birth Date &amp; County</label>
+          <input type="text" id="fLauraDob" placeholder="e.g., [Month Day, 19XX], [County], CA" />
+        </div>
+        <div class="fact-field">
+          <label for="fLauraMar">Laura Lyman → Loer — Marriage Date &amp; Place</label>
+          <input type="text" id="fLauraMar" placeholder="e.g., [Month Day, 19XX], [County/State]" />
+        </div>
+        <div class="fact-field">
+          <label for="fChrisDob">Christopher Jacob Loer — Birth Date &amp; Place</label>
+          <input type="text" id="fChrisDob" placeholder="e.g., [Month Day, 19XX], [City/State]" />
+        </div>
+        <div class="fact-field">
+          <label for="fCoApplicants">Bundled Co-Applicants (optional)</label>
+          <input type="text" id="fCoApplicants" placeholder="e.g., Laura Lyman Loer (mother)" />
+        </div>
+        <div class="fact-field">
+          <label for="fBanqRef">1857 St-Cyprien Baptism Folio / Act #</label>
+          <input type="text" id="fBanqRef" placeholder="e.g., Acte B. [XX], June 7, 1857" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist Filter Toolbar -->
+    <div class="checklist-toolbar no-print">
+      <div class="filter-group" id="filterGroup">
+        <button class="btn active" data-filter="all" type="button">All Tasks</button>
+        <button class="btn" data-filter="todo" type="button">Remaining</button>
+        <button class="btn" data-filter="done" type="button">Completed</button>
+        <button class="btn" data-filter="critical" type="button">Critical Path Only</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="printBtn" type="button">Print / Save PDF</button>
+        <button class="btn" id="resetChecksBtn" type="button">Clear Checkboxes</button>
+      </div>
+    </div>
+
+    <!-- Checklist Container -->
+    <div id="checklistContainer"></div>
+  </section>
+
+  <!-- SECTION 4: Interactive Cost Calculator -->
+  <section id="budget">
+    <div class="section-head">
+      <div>
+        <h2>4. Interactive Budget &amp; Family Bundle Calculator</h2>
+        <p>See how bundling Laura, siblings, or children reduces per-person costs by sharing historical vital records.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="calc-controls">
+        <div>
+          <label for="calcApplicants" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">
+            Family Applicants in Bundle: <strong id="calcApplicantsVal" style="color:var(--maple);">2</strong>
+          </label>
+          <input type="range" id="calcApplicants" min="1" max="6" value="2" style="width:100%; accent-color:var(--maple);" />
+          <div style="font-size:12px; color:var(--ink-soft);">e.g., 1 = Chris only · 2 = Chris + Laura</div>
+        </div>
+        <div>
+          <label for="calcQcRes" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">BAnQ 1857 Quebec Record Rate</label>
+          <select id="calcQcRes">
+            <option value="nonres" selected>Non-Resident of Quebec ($350 CAD ≈ $255 USD)</option>
+            <option value="res">Quebec Resident Friend/Relative ($55 CAD ≈ $40 USD)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calcLawyer" style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Optional Pre-Filing Legal Review</label>
+          <select id="calcLawyer">
+            <option value="0" selected>DIY Filing ($0)</option>
+            <option value="400">1-Hour Canadian Citizenship Lawyer Check (~$400 USD)</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="calc-table">
+        <thead>
+          <tr>
+            <th>Expense Item</th>
+            <th>Category</th>
+            <th class="num">Estimated (USD)</th>
+          </tr>
+        </thead>
+        <tbody id="calcBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Ready-to-Use IRCC Cover Letter Generator -->
+  <section id="letter">
+    <div class="section-head">
+      <div>
+        <h2>5. Auto-Generated IRCC Cover Letter &amp; Exhibit Index</h2>
+        <p>Updates live as you fill in the Family Dates Worksheet above. Copy and print on top of your paper CIT 0001 packet.</p>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px;">
+        <button class="btn btn-primary" id="copyLetterBtn" type="button">Copy Cover Letter</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="letter-box" id="letterPreview"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="margin-top:42px; padding-top:18px; border-top:1px solid var(--border); font-size:12.5px; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+    <div>Prepared Dec 15, 2026 for Christopher Jacob Loer · Sources: Canada.ca (Bill C-3 / Citizenship Act s. 3(1.5)), NosOrigines, FamilySearch, Red River Genealogy, JPL <em>Universe</em> (June 2020).</div>
+    <div>Informational research dossier — not formal legal advice.</div>
+  </footer>
+
+</main>
+
+<script>
+const GENERATIONS = [
+  {
+    id: 0,
+    badge: "GEN 0",
+    role: "Canadian Root Ancestor",
+    name: "Édouard (“Edward”) Rémillard",
+    years: "June 5, 1857 – Nov 16, 1931",
+    location: "St-Cyprien-de-Napierville, Quebec → Staples & Lincoln Co., MN",
+    status: "verified",
+    statusLabel: "Verified",
+    nodeClass: "root",
+    facts: [
+      ["Birth / Baptism", "Born June 5, 1857; baptized June 7, 1857, Parish of Saint-Cyprien-de-Napierville, Quebec, Canada"],
+      ["Parents", "Alexandre Rémillard (1823–1903, Napierville, QC) & Josephte Goyette (1817/1819–1916, Napierville, QC)"],
+      ["Migration", "Emigrated to U.S. ~1868 (Norton Mills, VT → Wheatland/Rice Co., MN → Long Prairie → Staples, MN)"],
+      ["Marriage", "Married Asylda Benjamin (Feb 7, 1867, Erin, MN – Sept 28, 1949, St. Louis Co., MN) on June 22/28, 1883 in Rice County, MN"],
+      ["Death", "November 16, 1931 (age 74), Lincoln County, Minnesota"]
+    ],
+    legal: "Natural-born British subject in Quebec, Canada prior to Jan 1, 1947. Although he died in 1931 (before the 1947 Citizenship Act), the 2015 Lost Canadians amendments and Bill C-3 (2025) anchor multi-generational descent from pre-1947 Canadian-born ancestors. (Bonus backup: Asylda Benjamin's parents Étienne Benjamin & Justine Bazinet were also from Quebec, and Asylda lived until Sept 28, 1949!)",
+    docs: [
+      "Primary: Official authenticated/certified copy of June 7, 1857 St-Cyprien-de-Napierville baptismal act from BAnQ ($350 CAD non-resident; French does not need translation).",
+      "Corroboration: Certified June 1883 marriage certificate from Rice County Recorder, MN ($9 USD; verify on moms.mn.gov)."
+    ],
+    warning: "Do not confuse with Édouard Rémillard (1840–1903) of Oakland's Remillard Brick Co., who had no biological children.",
+    sources: [
+      { label: "NosOrigines PID 2201930 (Édouard)", url: "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Remillard_Edouard&pid=2201930" },
+      { label: "NosOrigines PID 2201931 (Asylda)", url: "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Benjamin_Asylda&pid=2201931" },
+      { label: "BAnQ Vital Records", url: "https://www.banq.qc.ca/en/" },
+      { label: "MN Official Marriage System", url: "https://moms.mn.gov" }
+    ]
+  },
+  {
+    id: 1,
+    badge: "GEN 1",
+    role: "1st Generation Born Abroad (Great-Grandfather)",
+    name: "Leo Wilfred Remillard",
+    years: "July 25, 1898 – Nov 12, 1970",
+    location: "Staples, MN (Todd/Wadena Co.) → Fargo, Cass County, ND",
+    status: "verified",
+    statusLabel: "Verified",
+    nodeClass: "",
+    facts: [
+      ["Birth", "July 25, 1898, Staples, Minnesota (straddles Todd & Wadena Counties)"],
+      ["Parents", "Édouard (“Edward”) Rémillard & Asylda Benjamin"],
+      ["Marriage", "Married Grace Anderson (b. May 28, 1901, IN; d. Aug 2, 1940, Fargo, ND) circa 1921"],
+      ["Residence", "Fargo, Cass County, North Dakota (1940 U.S. Federal Census)"],
+      ["Death / Burial", "November 12, 1970 (age 72), Fargo, Cass County, ND; buried Riverside Cemetery, Fargo (R.C.F.)"]
+    ],
+    legal: "Born outside Canada before Jan 1, 1947 to a Canadian-born father—and ALIVE on January 1, 1947 (lived until 1970). Squarely covered as a 1st-generation citizen by descent under the pre-1947 remedial rules (s. 3(1)(o)/(q)) carried forward by Bill C-3.",
+    docs: [
+      "Primary: Certified birth record (July 25, 1898) from Todd County Recorder OR Wadena County Recorder ($26 USD; pre-1900 births are NOT held by Minnesota Dept. of Health).",
+      "Fallback if unrecorded in 1898 civil ledgers: Official Letter of No Record + Sacred Heart Catholic Church (Staples, MN) baptismal certificate + 1900 U.S. Census + Leo's Nov 12, 1970 ND Death Certificate ($15 USD, listing parents)."
+    ],
+    warning: "Staples sits directly on the Todd/Wadena county line. Call both Todd County (320-732-4428) and Wadena County (218-631-7622) before paying by mail.",
+    sources: [
+      { label: "NosOrigines PID 2211258 (Leo)", url: "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Remillard_Leo-Wilfred&pid=2211258" },
+      { label: "Todd County Recorder", url: "https://www.toddcountymn.gov/" },
+      { label: "Wadena County Recorder", url: "https://www.co.wadena.mn.us/" },
+      { label: "FamilySearch Sibling (Edward Steven)", url: "https://ancestors.familysearch.org/en/M8HB-XHZ/edward-steven-remillard-1893-1957" }
+    ]
+  },
+  {
+    id: 2,
+    badge: "GEN 2",
+    role: "2nd Generation Born Abroad (Maternal Grandmother)",
+    name: "Yvonne Elaine Remillard (Lyman)",
+    years: "c. 1922–1938 – pre-May 2020",
+    location: "Fargo, Cass County, ND → Berkeley & Pasadena/La Cañada, CA",
+    status: "partial",
+    statusLabel: "Dates to Confirm",
+    nodeClass: "",
+    facts: [
+      ["Full Maiden Name", "Yvonne Elaine Remillard (confirmed on FamilySearch via sister Cheryl Leonne Remillard Larson, 1939–2007)"],
+      ["Parents", "Leo Wilfred Remillard (1898–1970) & Grace Anderson (1901–1940)"],
+      ["Spouse", "Dr. Peter Tompkins Lyman (Sept 13, 1930, Berkeley, CA – May 6, 2020; NASA JPL Deputy Director 1987–1992) — married 47 years"],
+      ["Children", "Laura Lyman (Loer), David Remillard Lyman, and Jon (John) Remillard Lyman (predeceased Peter)"],
+      ["Dates Needed", "Confirm exact birth date (ND), marriage date/county (CA), and death date/county (CA) with Laura"]
+    ],
+    legal: "2nd generation born abroad prior to Dec 15, 2025 (and prior to 1947). Previously blocked by the 2009 First-Generation Limit; retroactively recognized under Bill C-3, with her pre-2025 passing bridged by subsection 3(1.5) ('Citizen despite death of parent').",
+    docs: [
+      "Step 1 (Order First!): Authorized Certified Copy of Yvonne's CA Death Certificate (~$24 USD + notarized Sworn Statement; order 2 copies).",
+      "Step 2: Certified Long-Form Birth Certificate from North Dakota Vital Records ($15 USD — requires attaching Yvonne's CA death certificate!).",
+      "Step 3: Authorized Certified Copy of Yvonne & Peter T. Lyman's CA Marriage Certificate ($19 USD — bridges maiden name Remillard → Lyman)."
+    ],
+    warning: "Dependency trap: North Dakota will reject a birth certificate request for deceased Yvonne unless you enclose a certified copy of her California death certificate.",
+    sources: [
+      { label: "FamilySearch Sister (Cheryl Larson)", url: "https://ancestors.familysearch.org/en/G97S-KY8/cheryl-leonne-remillard-1939-2007" },
+      { label: "ND Health & Human Services Vital Records", url: "https://www.hhs.nd.gov/vital" },
+      { label: "California CDPH Vital Records", url: "https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records.aspx" }
+    ]
+  },
+  {
+    id: 3,
+    badge: "GEN 3",
+    role: "3rd Generation Born Abroad (Mother — Living)",
+    name: "Laura Lyman (Laura Lyman Loer)",
+    years: "Living",
+    location: "California",
+    status: "living",
+    statusLabel: "Living · Eligible",
+    nodeClass: "",
+    facts: [
+      ["Parents", "Dr. Peter Tompkins Lyman & Yvonne Elaine Remillard Lyman"],
+      ["Siblings", "David Remillard Lyman & Jon (John) Remillard Lyman"],
+      ["Surname Continuity", "Born Laura Lyman; married name Laura Lyman Loer"],
+      ["Status on Dec 15, 2025", "Living — anchors the living parent link directly above Christopher"]
+    ],
+    legal: "Born outside Canada before December 15, 2025 to a Canadian parent (Yvonne). Automatically recognized as a Canadian citizen from birth under Bill C-3 (no residency requirement). Strongly recommended to bundle Laura's CIT 0001 application in the same paper envelope as Christopher's.",
+    docs: [
+      "Authorized Certified Long-Form Birth Certificate (California — County Recorder or CDPH, $31 USD; must show mother's maiden name Yvonne Elaine Remillard).",
+      "Certified Marriage Certificate linking Laura Lyman → Laura Lyman Loer.",
+      "If Laura also applies: Signed CIT 0001 + 2 Canadian citizenship photos + 2 valid government IDs + $75 CAD fee."
+    ],
+    warning: "Always request an 'Authorized Certified Copy' in California — never an 'Informational' copy (IRCC rejects informational copies).",
+    sources: [
+      { label: "California CDPH Vital Records", url: "https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records.aspx" },
+      { label: "IRCC Proof of Citizenship (CIT 0001)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html" }
+    ]
+  },
+  {
+    id: 4,
+    badge: "GEN 4",
+    role: "4th Generation Born Abroad (Primary Applicant)",
+    name: "Christopher Jacob Loer",
+    years: "Living (Born pre-Dec 15, 2025)",
+    location: "United States",
+    status: "living",
+    statusLabel: "Applicant · Eligible",
+    nodeClass: "applicant",
+    facts: [
+      ["Mother", "Laura Lyman (Laura Lyman Loer)"],
+      ["Birth Cutoff", "Born abroad prior to December 15, 2025 → exempt from 1,095-day physical presence test"],
+      ["Application Type", "Form CIT 0001 — Application for a Citizenship Certificate (Proof of Citizenship)"],
+      ["Children Note", "Any child born before Dec 15, 2025 is also automatically eligible; any child born on/after Dec 15, 2025 requires 1,095 days physical presence in Canada prior to birth (CIT 0555)"]
+    ],
+    legal: "Under Bill C-3, the First-Generation Limit was repealed retroactively for everyone born abroad before December 15, 2025. Because Laura (Gen 3) is living and automatically recognized, Christopher inherits citizenship directly from a living Canadian parent and applies for Proof of Citizenship via Form CIT 0001 ($75 CAD).",
+    docs: [
+      "Authorized Certified Long-Form Birth Certificate showing both parents' full names (linking Christopher Jacob Loer to Laura Lyman / Laura Lyman Loer).",
+      "Two valid pieces of government ID (at least one with photo, e.g., U.S. passport bio page + driver's license).",
+      "2 identical Canadian citizenship photos (50 × 70 mm — NOT U.S. passport size!) with name, date, and studio address on the back.",
+      "Signed Form CIT 0001, Form CIT 0014 checklist, $75 CAD IRCC payment receipt, and cover letter + exhibit index."
+    ],
+    warning: "Mail legible COLOR PHOTOCOPIES of vital certificates to IRCC — never mail irreplaceable certified originals unless IRCC explicitly requests them later.",
+    sources: [
+      { label: "IRCC Apply for Citizenship Certificate", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html" },
+      { label: "IRCC Online Fee Payment ($75 CAD)", url: "https://eservices.cic.gc.ca/epay/welcome.do?lang=en" }
+    ]
+  }
+];
+
+const CHECKLIST_PHASES = [
+  {
+    id: "p1",
+    title: "Phase 1 — Family Fact-Finding (Day 1)",
+    tasks: [
+      {
+        id: "t1",
+        title: "Confirm Yvonne Elaine Remillard Lyman's exact dates & counties with Laura",
+        detail: "Record Yvonne's exact birth date/city (expected: Fargo, Cass Co., ND ~1922–1938), marriage date/county to Peter T. Lyman (likely Alameda Co., CA ~1951–1955), and exact death date/county (CA, pre-May 2020) in the worksheet above.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }]
+      },
+      {
+        id: "t2",
+        title: "Confirm Laura's birth/marriage details & decide who is bundling together",
+        detail: "Confirm whether Laura Lyman Loer, any siblings, or any children born before Dec 15, 2025 want to submit together in a single bundled paper packet to share the historical documents.",
+        tags: [{ text: "Saves Money", cls: "" }]
+      }
+    ]
+  },
+  {
+    id: "p2",
+    title: "Phase 2 — Immediate Long-Lead & Dependency Orders (Week 1)",
+    tasks: [
+      {
+        id: "t3",
+        title: "Locate free scan of Édouard Rémillard's June 7, 1857 St-Cyprien baptismal act",
+        detail: "Look up Édouard Rémillard (born June 5, 1857; baptized June 7, 1857; Parish of Saint-Cyprien-de-Napierville; parents Alexandre Rémillard & Josephte Goyette) on FamilySearch or BAnQ numérique to capture the exact act/folio number before ordering.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "Free", cls: "" }]
+      },
+      {
+        id: "t4",
+        title: "Order official authenticated 1857 baptismal copy from BAnQ (Quebec)",
+        detail: "Submit BAnQ's online Reproduction de documents d'état civil form (NOT Directeur de l'état civil). BAnQ emails a quote once located; French records need no translation for IRCC.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "$350 CAD Non-Res / $55 QC", cls: "tag-cost" }, { text: "Longest Backlog", cls: "tag-dep" }]
+      },
+      {
+        id: "t5",
+        title: "Order 2 Authorized Certified Copies of Yvonne's California Death Certificate",
+        detail: "Order from the CA County Recorder where she died (fastest) or CDPH Vital Records (MS 5103, Sacramento). Grandchild or child is eligible under CA H&S Code § 103526; mail requests require a notarized Sworn Statement.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "Unlocks ND Birth Cert", cls: "tag-dep" }, { text: "~$24 × 2", cls: "tag-cost" }]
+      },
+      {
+        id: "t6",
+        title: "Call Todd County & Wadena County Recorders (MN) for Leo's July 25, 1898 birth",
+        detail: "Minnesota MDH only holds births from Jan 1, 1900 onward. Staples straddles both counties: call Todd County (320-732-4428) and Wadena County (218-631-7622) to locate Leo Wilfred Remillard's 1898 ledger entry, then order certified copy ($26 USD).",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "$26 USD", cls: "tag-cost" }]
+      },
+      {
+        id: "t7",
+        title: "If 1898 MN civil ledger is missing: assemble official secondary proof for Leo",
+        detail: "Obtain official written Letter of No Record from county + certified baptismal certificate from Sacred Heart Catholic Church (Staples, MN) + Leo's Nov 12, 1970 ND Death Certificate ($15 USD, listing parents) + 1900 U.S. Census page.",
+        tags: [{ text: "Fallback Only", cls: "tag-dep" }]
+      },
+      {
+        id: "t8",
+        title: "Order Édouard & Asylda's June 1883 Rice County, MN Marriage Certificate",
+        detail: "Verify exact date/certificate # on moms.mn.gov (Wheatland, Rice Co., June 22/28, 1883) and order certified copy from Rice County Recorder, Faribault, MN (507-332-6114). Strong corroboration linking Edward & Asylda.",
+        tags: [{ text: "$9 USD", cls: "tag-cost" }]
+      }
+    ]
+  },
+  {
+    id: "p3",
+    title: "Phase 3 — Dependent & Modern Vital Records (Weeks 2–4)",
+    tasks: [
+      {
+        id: "t9",
+        title: "Order Yvonne Elaine Remillard's Certified Long-Form Birth Certificate (North Dakota)",
+        detail: "Once Yvonne's CA death certificate arrives, submit ND Vital Records request ($15 USD, 3–5 business days) enclosing her CA death certificate + ID + proof of relationship (or have Laura sign as daughter). Verify Father: Leo Wilfred Remillard.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "Needs CA Death Cert First", cls: "tag-dep" }, { text: "$15 USD", cls: "tag-cost" }]
+      },
+      {
+        id: "t10",
+        title: "Order Yvonne Remillard & Peter T. Lyman's CA Authorized Marriage Certificate",
+        detail: "Order from the CA County Clerk-Recorder (likely Alameda County) or CDPH ($19 USD + notarized Sworn Statement). Bridges Yvonne's surname change Remillard → Lyman.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "$19 USD", cls: "tag-cost" }]
+      },
+      {
+        id: "t11",
+        title: "Obtain Laura Lyman's CA Authorized Long-Form Birth Certificate & Marriage Certificate",
+        detail: "Authorized certified birth certificate ($31 USD) showing mother's maiden name Yvonne Elaine Remillard, plus certified marriage certificate linking Laura Lyman → Laura Lyman Loer.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "$31–$50 USD", cls: "tag-cost" }]
+      },
+      {
+        id: "t12",
+        title: "Obtain Christopher Jacob Loer's Authorized Long-Form Birth Certificate & 2 IDs",
+        detail: "Long-form certified birth certificate naming mother Laura Lyman (Loer), plus high-res color copies of two valid government IDs (e.g., U.S. passport bio page + driver's license).",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }]
+      }
+    ]
+  },
+  {
+    id: "p4",
+    title: "Phase 4 — Assemble the CIT 0001 Paper Packet",
+    tasks: [
+      {
+        id: "t13",
+        title: "Download & complete current IRCC Forms CIT 0001 and CIT 0014",
+        detail: "Download latest PDFs from Canada.ca (one signed CIT 0001 per applicant; select Electronic Citizenship Certificate for fastest delivery upon approval). Form CIT 0555 is NOT needed for births before Dec 15, 2025.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }]
+      },
+      {
+        id: "t14",
+        title: "Get 2 identical Canadian Citizenship Photos per applicant (50 × 70 mm)",
+        detail: "Strictly 50 × 70 mm (2\" × 2¾\"), chin-to-crown 31–36 mm, neutral expression. On the back of at least one photo (handwritten or stamped, NO stick-on labels): full name, date photo taken, and studio name + full address.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "~$20 USD", cls: "tag-cost" }]
+      },
+      {
+        id: "t15",
+        title: "Make crisp COLOR PHOTOCOPIES of all vital records (keep originals!)",
+        detail: "Assemble Exhibits A–J in chronological order with the Cover Letter generated below. Never mail irreplaceable certified originals to IRCC unless explicitly requested later.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }]
+      },
+      {
+        id: "t16",
+        title: "Pay $75 CAD per applicant on the IRCC online payment portal & print receipt",
+        detail: "Pay under Citizenship → Proof of citizenship (Citizenship certificate) at eservices.cic.gc.ca/epay. Include printed receipt in envelope.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "$75 CAD / person", cls: "tag-cost" }]
+      },
+      {
+        id: "t17",
+        title: "(Optional) 1-hour pre-filing review by a Canadian citizenship lawyer",
+        detail: "Recommended if you want extra peace of mind on the 4th-gen pre-1947 chain before entering a ~35-month queue.",
+        tags: [{ text: "Optional", cls: "" }]
+      }
+    ]
+  },
+  {
+    id: "p5",
+    title: "Phase 5 — Ship, Track & Next Steps",
+    tasks: [
+      {
+        id: "t18",
+        title: "Scan complete packet & ship via tracked courier to IRCC New Waterford, NS",
+        detail: "Verify address on Canada.ca before shipping. Courier (FedEx/UPS/DHL, sturdy envelope — NO rigid box): IRCC Digitization Centre – Citizenship (Proofs), 3050 Wilson Ave, New Waterford, NS B1H 5V8, Canada. (Regular mail: CPC Sydney, P.O. Box 10000, Sydney, NS B1P 7C1.) Do NOT also submit online.",
+        tags: [{ text: "Critical Path", cls: "tag-critical" }, { text: "~$45 USD", cls: "tag-cost" }]
+      },
+      {
+        id: "t19",
+        title: "Save AOR email (UCI & Application #) and download e-Certificate upon approval",
+        detail: "Track status via IRCC portal. Once your Citizenship Certificate is issued, apply for a Canadian passport from the U.S. via Canada.ca.",
+        tags: [{ text: "Final Milestone", cls: "" }]
+      }
+    ]
+  }
+];
+
+const STORAGE_CHECKS = "loer_ca_checks_v1";
+const STORAGE_FACTS = "loer_ca_facts_v1";
+
+let activeGen = 0;
+let activeFilter = "all";
+let checkedState = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
+let factsState = JSON.parse(localStorage.getItem(STORAGE_FACTS) || "{}");
+
+// ---- 1. Lineage Explorer & Map ----
+function renderChain() {
+  const wrap = document.getElementById("genChain");
+  wrap.innerHTML = "";
+  GENERATIONS.forEach((g, idx) => {
+    const pillClass = g.status === "verified" ? "pill-verified" : g.status === "partial" ? "pill-partial" : "pill-living";
+    const card = document.createElement("div");
+    card.className = `gen-node ${g.nodeClass} ${activeGen === g.id ? "active" : ""}`;
+    card.innerHTML = `
+      <div class="gen-badge">${g.badge}</div>
+      <div>
+        <div class="gen-title">${g.name}</div>
+        <div class="gen-meta">${g.years} · ${g.location}</div>
+      </div>
+      <span class="status-pill ${pillClass}">${g.statusLabel}</span>
+    `;
+    card.addEventListener("click", () => selectGen(g.id));
+    wrap.appendChild(card);
+
+    if (idx < GENERATIONS.length - 1) {
+      const arrow = document.createElement("div");
+      arrow.className = "chain-arrow";
+      arrow.textContent = "↓";
+      wrap.appendChild(arrow);
+    }
+  });
+
+  document.querySelectorAll(".map-stop").forEach(el => {
+    const gId = Number(el.dataset.gen);
+    const isActive = (gId === activeGen) || (gId === 3 && activeGen === 4);
+    el.classList.toggle("active", isActive);
+  });
+}
+
+function renderInspector() {
+  const g = GENERATIONS[activeGen];
+  const el = document.getElementById("genInspector");
+  const pillClass = g.status === "verified" ? "pill-verified" : g.status === "partial" ? "pill-partial" : "pill-living";
+  el.innerHTML = `
+    <div class="inspector-head">
+      <div>
+        <h3>${g.name}</h3>
+        <div class="inspector-sub">${g.badge} — ${g.role}</div>
+      </div>
+      <span class="status-pill ${pillClass}">${g.statusLabel}</span>
+    </div>
+    <div class="kv-list">
+      ${g.facts.map(([k, v]) => `<div class="kv-k">${k}</div><div class="kv-v">${v}</div>`).join("")}
+    </div>
+    <div class="inspector-section-title">Statutory Legal Basis (Bill C-3)</div>
+    <p style="margin:0 0 10px; font-size:13.5px; color:var(--ink-muted);">${g.legal}</p>
+    <div class="inspector-section-title">Required IRCC Evidence</div>
+    <ul style="margin:0 0 10px; padding-left:18px; font-size:13.3px; color:var(--ink);">
+      ${g.docs.map(d => `<li style="margin-bottom:5px;">${d}</li>`).join("")}
+    </ul>
+    <div class="callout callout-amber" style="margin:10px 0; font-size:13px;"><strong>Watch Out:</strong> ${g.warning}</div>
+    <div class="inspector-section-title">Public Sources &amp; Official Agencies</div>
+    <div class="chip-list">
+      ${g.sources.map(s => `<a class="chip" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label} ↗</a>`).join("")}
+    </div>
+  `;
+}
+
+function selectGen(id) {
+  activeGen = id;
+  renderChain();
+  renderInspector();
+}
+
+document.querySelectorAll(".map-stop").forEach(el => {
+  el.addEventListener("click", () => selectGen(Number(el.dataset.gen)));
+});
+
+// ---- 2. Legal Simulator ----
+function updateSimulator() {
+  const role = document.getElementById("simRole").value;
+  const dob = document.getElementById("simDob").value;
+  const presenceRow = document.getElementById("simPresenceRow");
+  const presence = document.getElementById("simPresence").value;
+  const renounce = document.getElementById("simRenounce").value;
+  const out = document.getElementById("simOutput");
+
+  presenceRow.style.display = dob === "after" ? "flex" : "none";
+
+  const roleLabels = {
+    gen3: "Laura Lyman Loer (Gen 3)",
+    gen4: "Christopher Jacob Loer / Sibling (Gen 4)",
+    gen5: "Gen 5 Child (Grandchild of Laura)"
+  };
+
+  if (renounce === "yes") {
+    out.className = "sim-result sim-fail";
+    out.innerHTML = `<strong>Chain Likely Broken by Formal Renunciation:</strong> If a direct ancestor formally renounced Canadian citizenship with the Canadian government before the next generation's birth, transmission stops. (Note: Acquiring U.S. citizenship does <em>not</em> count as formal renunciation.) Consult a Canadian citizenship lawyer to verify via an ATIP/search of citizenship records.`;
+    return;
+  }
+
+  if (dob === "before") {
+    out.className = "sim-result sim-pass";
+    out.innerHTML = `<strong>✓ Eligible Automatically Under Bill C-3 (${roleLabels[role]}):</strong><br/>
+    Because the birth occurred abroad <strong>before December 15, 2025</strong>, the First-Generation Limit is retroactively removed with <strong>no physical-presence requirement</strong>. Apply for <strong>Proof of Citizenship (Form CIT 0001, $75 CAD)</strong> with certified vital records tracing back to Édouard Rémillard (b. 1857, Quebec).${role === "gen5" ? " Bundling with Christopher and Laura in one paper envelope keeps the full chain crystal-clear." : ""}`;
+  } else {
+    if (presence === "yes") {
+      out.className = "sim-result sim-pass";
+      out.innerHTML = `<strong>✓ Eligible Under Substantial Connection Rule (${roleLabels[role]}):</strong><br/>
+      Born abroad on/after December 15, 2025 in the 2nd+ generation, and the Canadian parent met the <strong>1,095-day physical presence test</strong> in Canada prior to birth. Apply using <strong>Form CIT 0001 + Form CIT 0555</strong> with residency evidence (tax filings, leases, school/travel records).`;
+    } else {
+      out.className = "sim-result sim-cond";
+      out.innerHTML = `<strong>⚠ Not Automatically Eligible Yet (${roleLabels[role]}):</strong><br/>
+      For 2nd+ generation births abroad <strong>on or after December 15, 2025</strong>, Bill C-3 requires the Canadian parent born abroad to accumulate at least <strong>1,095 cumulative days (3 years) of physical presence in Canada</strong> <em>before</em> the child's birth or adoption (documented on Form CIT 0555).`;
+    }
+  }
+}
+
+["simRole", "simDob", "simPresence", "simRenounce"].forEach(id => {
+  document.getElementById(id).addEventListener("change", updateSimulator);
+});
+
+// ---- 3. Interactive Checklist ----
+function renderChecklist() {
+  const container = document.getElementById("checklistContainer");
+  container.innerHTML = "";
+
+  let totalTasks = 0;
+  let doneTasks = 0;
+
+  CHECKLIST_PHASES.forEach(phase => {
+    const phaseDone = phase.tasks.filter(t => checkedState[t.id]).length;
+    totalTasks += phase.tasks.length;
+    doneTasks += phaseDone;
+
+    const visibleTasks = phase.tasks.filter(t => {
+      const isDone = !!checkedState[t.id];
+      const isCrit = t.tags.some(tag => tag.cls === "tag-critical");
+      if (activeFilter === "todo") return !isDone;
+      if (activeFilter === "done") return isDone;
+      if (activeFilter === "critical") return isCrit;
+      return true;
+    });
+
+    if (visibleTasks.length === 0) return;
+
+    const block = document.createElement("div");
+    block.className = "phase-block";
+    block.innerHTML = `
+      <div class="phase-header">
+        <h3>${phase.title}</h3>
+        <span class="phase-count">${phaseDone} / ${phase.tasks.length}</span>
+      </div>
+    `;
+
+    visibleTasks.forEach(task => {
+      const isDone = !!checkedState[task.id];
+      const row = document.createElement("div");
+      row.className = `task-item ${isDone ? "done" : ""}`;
+      row.innerHTML = `
+        <input type="checkbox" id="chk_${task.id}" ${isDone ? "checked" : ""} />
+        <div>
+          <label class="task-title" for="chk_${task.id}">${task.title}</label>
+          <div class="task-detail">${task.detail}</div>
+          <div class="task-meta">
+            ${task.tags.map(tg => `<span class="tag ${tg.cls}">${tg.text}</span>`).join("")}
+          </div>
+        </div>
+        <div></div>
+      `;
+      row.querySelector("input").addEventListener("change", e => {
+        checkedState[task.id] = e.target.checked;
+        localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checkedState));
+        renderChecklist();
+      });
+      block.appendChild(row);
+    });
+
+    container.appendChild(block);
+  });
+
+  if (container.innerHTML === "") {
+    container.innerHTML = `<div class="card" style="text-align:center; color:var(--ink-soft);">No tasks match this filter.</div>`;
+  }
+
+  const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+  document.getElementById("topProgressFill").style.width = `${pct}%`;
+  document.getElementById("topProgressText").textContent = `${doneTasks} / ${totalTasks} done (${pct}%)`;
+}
+
+document.querySelectorAll("#filterGroup button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll("#filterGroup button").forEach(b => b.classList.toggle("active", b === btn));
+    renderChecklist();
+  });
+});
+
+document.getElementById("resetChecksBtn").addEventListener("click", () => {
+  if (confirm("Clear all checklist checkmarks?")) {
+    checkedState = {};
+    localStorage.setItem(STORAGE_CHECKS, "{}");
+    renderChecklist();
+  }
+});
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+// ---- 4. Budget Calculator ----
+function updateCalculator() {
+  const n = Number(document.getElementById("calcApplicants").value);
+  const qcRate = document.getElementById("calcQcRes").value === "res" ? 40 : 255;
+  const lawyer = Number(document.getElementById("calcLawyer").value);
+  document.getElementById("calcApplicantsVal").textContent = n;
+
+  const rows = [
+    ["BAnQ Certified Copy (1857 Quebec Baptism)", "Shared Historical", qcRate],
+    ["MN 1898 Birth Record (Todd/Wadena Co.) + 1883 Rice Co. Marriage", "Shared Historical", 35],
+    ["Yvonne's CA Death Cert (×2) + CA Marriage Cert + Notary", "Shared Historical", 75],
+    ["ND Birth Cert (Yvonne) + ND Death Cert (Leo, if needed)", "Shared Historical", 30],
+    ["Laura's CA Birth Cert + Marriage Cert (Lyman → Loer)", "Shared Historical", 50],
+    [`Applicants' Own Birth Certificates (${n} × ~$31)`, "Per Applicant", n * 31],
+    [`Canadian Citizenship Photos 50×70mm (${n} × ~$20)`, "Per Applicant", n * 20],
+    [`IRCC Form CIT 0001 Fees (${n} × $75 CAD ≈ $55 USD)`, "Per Applicant", n * 55],
+    ["Tracked Courier to IRCC New Waterford, NS (1 bundled envelope)", "Shared Shipping", 50]
+  ];
+  if (lawyer > 0) {
+    rows.push(["Optional 1-Hour Canadian Citizenship Lawyer Review", "Shared Legal", lawyer]);
+  }
+
+  const total = rows.reduce((s, r) => s + r[2], 0);
+  const perPerson = Math.round(total / n);
+
+  const tbody = document.getElementById("calcBody");
+  tbody.innerHTML = rows.map(([item, cat, cost]) => `
+    <tr>
+      <td>${item}</td>
+      <td><span class="tag">${cat}</span></td>
+      <td class="num">$${cost.toLocaleString()}</td>
+    </tr>
+  `).join("") + `
+    <tr class="calc-total-row">
+      <td colspan="2">Estimated Total (${n} applicant${n > 1 ? "s" : ""} bundled) — <strong>~$${perPerson.toLocaleString()} / person</strong></td>
+      <td class="num">$${total.toLocaleString()} USD</td>
+    </tr>
+  `;
+}
+
+["calcApplicants", "calcQcRes", "calcLawyer"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateCalculator);
+  document.getElementById(id).addEventListener("change", updateCalculator);
+});
+
+// ---- 5. Family Facts Worksheet + Cover Letter Generator ----
+const FACT_IDS = ["fYvonneDob", "fYvonneMar", "fYvonneDod", "fLauraDob", "fLauraMar", "fChrisDob", "fCoApplicants", "fBanqRef"];
+
+function loadFacts() {
+  FACT_IDS.forEach(id => {
+    const input = document.getElementById(id);
+    if (factsState[id]) input.value = factsState[id];
+    input.addEventListener("input", () => {
+      factsState[id] = input.value.trim();
+      localStorage.setItem(STORAGE_FACTS, JSON.stringify(factsState));
+      renderCoverLetter();
+    });
+  });
+}
+
+document.getElementById("clearFactsBtn").addEventListener("click", () => {
+  factsState = {};
+  localStorage.setItem(STORAGE_FACTS, "{}");
+  FACT_IDS.forEach(id => { document.getElementById(id).value = ""; });
+  renderCoverLetter();
+});
+
+function valOr(id, fallback) {
+  return factsState[id] && factsState[id].length ? factsState[id] : fallback;
+}
+
+function renderCoverLetter() {
+  const co = factsState.fCoApplicants ? `\nCo-Applicant(s) Bundled in This Envelope: ${factsState.fCoApplicants}` : "";
+  const letter = `Date: [Insert Mailing Date]
+
+To: Immigration, Refugees and Citizenship Canada (IRCC)
+    Case Processing Centre – Sydney (Proof of Citizenship)
+    IRCC Digitization Centre – Citizenship (Proofs)
+    3050 Wilson Ave, New Waterford, NS B1H 5V8, Canada
+
+RE: Application for Canadian Citizenship Certificate (Proof of Citizenship — Form CIT 0001)
+    Primary Applicant: Christopher Jacob Loer${co}
+    Basis: Citizenship by Descent under the Citizenship Act as amended by Bill C-3
+           (An Act to amend the Citizenship Act (2025), in force December 15, 2025) & s. 3(1.5)
+
+Dear Citizenship Officer,
+
+Please find enclosed my Application for a Citizenship Certificate (Form CIT 0001), Document Checklist (Form CIT 0014), two compliant citizenship photographs, two valid government-issued identity documents, payment receipt ($75 CAD per applicant), and supporting color copies of certified vital records establishing an unbroken chain of Canadian citizenship by descent.
+
+I was born outside Canada prior to December 15, 2025, and trace direct, unbroken descent from my Canadian-born maternal great-great-grandfather, Édouard ("Edward") Rémillard (born June 5, 1857, baptized June 7, 1857, Saint-Cyprien-de-Napierville, Quebec). Under Bill C-3 (in force December 15, 2025), the first-generation limit was retroactively removed for persons born outside Canada before December 15, 2025, and subsection 3(1.5) ensures that the prior deaths of intermediate ancestors do not break the transmission of citizenship.
+
+LINEAGE SUMMARY & NUMBERED EXHIBIT INDEX
+========================================================================
+
+GEN 0 — Canadian-Born Root Ancestor: Édouard ("Edward") Rémillard
+  • Born June 5, 1857; baptized June 7, 1857, Saint-Cyprien-de-Napierville, Quebec, Canada
+    (${valOr("fBanqRef", "[Insert BAnQ Folio / Act #]")})
+  • Parents: Alexandre Rémillard & Josephte Goyette
+  • Married: Asylda Benjamin, June 22/28, 1883, Rice County, Minnesota
+  • Died: November 16, 1931, Lincoln County, Minnesota
+  • Exhibit A: BAnQ Authenticated Copy of June 7, 1857 Baptismal Act (Saint-Cyprien-de-Napierville, QC)
+               [Note: Under Quebec's 100-year archival rule, pre-1900 civil status registers are held by BAnQ.]
+  • Exhibit B: Certified Copy of 1883 Marriage Certificate (Rice County, Minnesota)
+
+GEN 1 — 1st Generation Born Abroad: Leo Wilfred Remillard
+  • Born: July 25, 1898, Staples, Minnesota (son of Edward Remillard & Asylda Benjamin)
+  • Alive on January 1, 1947; Died: November 12, 1970, Fargo, Cass County, North Dakota
+  • Married: Grace Anderson (1901–1940)
+  • Exhibit C: Certified Birth Record — Todd / Wadena County Recorder, Minnesota
+               [If pre-1900 civil entry unavailable: Letter of No Record + Staples Parish Baptismal Cert + 1900 Census]
+  • Exhibit D: Certified Death Certificate — North Dakota Vital Records (Nov 12, 1970, listing parents)
+
+GEN 2 — 2nd Generation Born Abroad: Yvonne Elaine Remillard (married: Yvonne Remillard Lyman)
+  • Born: ${valOr("fYvonneDob", "[Insert Birth Date & Place — expected Fargo, Cass Co., ND]")}
+  • Parents: Leo Wilfred Remillard & Grace Anderson
+  • Married: Peter Tompkins Lyman, ${valOr("fYvonneMar", "[Insert Marriage Date & CA County]")}
+  • Died: ${valOr("fYvonneDod", "[Insert Death Date & CA County]")}
+  • Exhibit E: Certified Long-Form Birth Certificate — North Dakota Vital Records
+  • Exhibit F: Authorized Certified Marriage Certificate — California (Remillard → Lyman)
+  • Exhibit G: Authorized Certified Death Certificate — California
+
+GEN 3 — 3rd Generation Born Abroad: Laura Lyman (married: Laura Lyman Loer) [Living]
+  • Born: ${valOr("fLauraDob", "[Insert Birth Date & CA County]")}
+  • Parents: Peter Tompkins Lyman & Yvonne Elaine Remillard Lyman
+  • Married: ${valOr("fLauraMar", "[Insert Marriage Date & Place]")}
+  • Exhibit H: Authorized Certified Long-Form Birth Certificate — California
+  • Exhibit I: Certified Marriage Certificate (Laura Lyman → Laura Lyman Loer)
+
+GEN 4 — 4th Generation Born Abroad (Applicant): Christopher Jacob Loer [Living]
+  • Born: ${valOr("fChrisDob", "[Insert Birth Date & Place — prior to Dec 15, 2025]")}
+  • Mother: Laura Lyman (Laura Lyman Loer)
+  • Exhibit J: Authorized Certified Long-Form Birth Certificate + Color Copies of Two Government IDs
+
+NAME SPELLING NOTE
+========================================================================
+Historical Quebec French records use "Édouard Rémillard" (with diacritics), while U.S. civil records anglicize the name to "Edward Remillard" (without diacritics). All exhibits clearly establish continuity of identity across generations.
+
+Thank you for your review of this application. Please contact me if IRCC requires any additional documentation or original certified copies.
+
+Sincerely,
+
+Christopher Jacob Loer
+[Street Address]
+[City, State, ZIP, USA]
+[Email] | [Phone]`;
+
+  document.getElementById("letterPreview").textContent = letter;
+}
+
+document.getElementById("copyLetterBtn").addEventListener("click", async () => {
+  const txt = document.getElementById("letterPreview").textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    const btn = document.getElementById("copyLetterBtn");
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = "Copy Cover Letter"; }, 1800);
+  } catch (e) {
+    alert("Copy failed — you can select and copy the text directly from the box.");
+  }
+});
+
+// Init
+selectGen(0);
+updateSimulator();
+loadFacts();
+renderChecklist();
+updateCalculator();
+renderCoverLetter();
+</script>
+</body>
+</html>
