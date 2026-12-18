@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas 2026 Road Trip · Portland → Truckee → Berkeley</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --border: #dfe5ec;
+      --text: #16202a;
+      --muted: #536471;
+      --accent: #1d5b96;
+      --accent-soft: #e6f0fa;
+      --pine: #1e6b52;
+      --pine-soft: #e5f4ee;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #132a46 0%, #1d5b96 55%, #1e6b52 100%);
+      color: #fff;
+      padding: 2.2rem 1.25rem 2.6rem;
+    }
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.16);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.65rem, 3.6vw, 2.4rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .hero-sub {
+      margin: 0 0 1.25rem;
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem;
+    }
+    .crew-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .crew-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.82rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .crew-pill span { opacity: 0.8; font-size: 0.76rem; }
+
+    /* Nav tabs */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding: 0.55rem 1.25rem;
+    }
+    .nav-inner a {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .nav-inner a:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
+
+    /* Main layout */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    section { margin-bottom: 2.2rem; scroll-margin-top: 64px; }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h3 { font-size: 1.05rem; margin: 0 0 0.45rem; }
+
+    /* Urgent alert */
+    .urgent-banner {
+      background: var(--red-soft);
+      border: 1px solid #fca5a5;
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .urgent-banner strong { color: #7f1d1d; }
+    .urgent-banner p { margin: 0.2rem 0 0; font-size: 0.92rem; color: #7f1d1d; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #991b1b; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #164675; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-green { background: var(--pine-soft); color: var(--pine); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Checklist */
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .checklist li:last-child { border-bottom: none; padding-bottom: 0; }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--pine);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-meta { font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* Day Timeline */
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.9rem 1.2rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .day-date {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+    .day-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-left: 0.45rem;
+    }
+    .day-body { padding: 1rem 1.2rem; }
+    .day-body ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+    .day-body li { margin-bottom: 0.35rem; font-size: 0.94rem; }
+    .day-crew { font-size: 0.8rem; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.6rem 0.7rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    tr.total-row td {
+      font-weight: 800;
+      font-size: 0.98rem;
+      background: var(--accent-soft);
+      border-top: 2px solid var(--accent);
+      border-bottom: none;
+    }
+    tr.subtotal-row td {
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    /* Interactive controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .control-group { display: flex; flex-direction: column; gap: 0.25rem; min-width: 200px; flex: 1; }
+    .control-group label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .control-group select {
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .callout {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 0.85rem;
+    }
+    .callout-info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .callout-warn { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+    .callout-green { background: var(--pine-soft); border-left: 4px solid var(--pine); }
+
+    .route-card { border-top: 4px solid var(--accent); }
+    .route-card.scenic { border-top-color: var(--pine); }
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.6rem 0 0.8rem;
+    }
+    .stat-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Holiday 2026 Live Trip Tracker · Updated Dec 18, 2026</div>
+      <h1>Portland → Truckee → Berkeley</h1>
+      <p class="hero-sub">Dec 26, 2026 – Jan 2, 2027 · Tesla Model Y · Tahoe Donner Skiing · Bay Area New Year's</p>
+      <div class="crew-strip">
+        <span class="crew-pill">Chris <span>(Driver · Skis)</span></span>
+        <span class="crew-pill">Jiarui <span>(17 · First-time skier)</span></span>
+        <span class="crew-pill">Aram <span>(11 · Skis)</span></span>
+        <span class="crew-pill">Taraneh <span>(7 · Youth lesson)</span></span>
+        <span class="crew-pill">Kaarina <span>(12 · Truckee+Bay · Strong skier)</span></span>
+        <span class="crew-pill">Mom <span>(Truckee cabin)</span></span>
+        <span class="crew-pill">Peter &amp; Petra <span>(Berkeley hosts)</span></span>
+        <span class="crew-pill">Carson <span>(14 · Joins NYE!)</span></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <a href="#action-items">Action Items</a>
+      <a href="#itinerary">Day-by-Day</a>
+      <a href="#drive">Model Y Drive</a>
+      <a href="#ski">Tahoe Donner &amp; Budget</a>
+      <a href="#nye">NYE &amp; Jan 1</a>
+      <a href="#links">Booking Links</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- URGENT ALERT -->
+    <div class="urgent-banner">
+      <div>
+        <strong>Urgent — Taraneh's Dec 28 Afternoon Youth Ski Lesson is down to 6 spots!</strong>
+        <p>Live check on Dec 18: Youth (7–12) Afternoon Ski Lesson dropped from 15 → <strong>6 spots left</strong> for Mon Dec 28, only <strong>2 left</strong> for Tue Dec 29, and is <strong>SOLD OUT</strong> for Wed Dec 30. Lock in Dec 28 today!</p>
+      </div>
+      <a class="btn btn-red" href="https://shop.tahoedonner.com/s/downhill-ski/private-group-lessons/p/downhill-ski-and-snowboard-group-lesson-packages-member" target="_blank" rel="noopener">Open ShopTD Lessons ↗</a>
+    </div>
+
+    <!-- ACTION ITEMS -->
+    <section id="action-items">
+      <h2>Booking &amp; Decision Checklist</h2>
+      <div class="card">
+        <p style="margin:0 0 0.6rem; font-size:0.86rem; color:var(--muted);">Checkboxes save locally in your browser so you can track progress.</p>
+        <ul class="checklist" id="checklist">
+          <li data-id="td-member-check">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-red">Today</span> Confirm Tahoe Donner Member profiles on ShopTD</div>
+              <div class="task-meta">Check which family members have Member profiles under Petra's account (Member lift tickets are $57/$38 vs. $99/$62 Public; lessons are $154/$164 vs. $224/$204).</div>
+            </div>
+          </li>
+          <li data-id="td-lessons">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-red">Urgent</span> Book Mon Dec 28 Tahoe Donner Lessons (Taraneh + Jiarui)</div>
+              <div class="task-meta">Taraneh: Youth (7–12) Afternoon 1:00–3:30 PM (<strong>6 spots left</strong>). Jiarui: Adult (13+) Afternoon 1:15–3:15 PM (<strong>27 spots left</strong>). Leave rental add-on unchecked (renting at Tahoe Dave's).</div>
+            </div>
+          </li>
+          <li data-id="kaarina-confirm">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-amber">Decide</span> Confirm Kaarina's (12) ski days &amp; rental gear needs</div>
+              <div class="task-meta">Does Kaarina have her own skis/boots/helmet or need a Tahoe Dave's Jr Performance rental? Skiing both Dec 28 &amp; 29?</div>
+            </div>
+          </li>
+          <li data-id="day2-lesson">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-amber">Decide</span> Decide whether Jiarui (17) wants a Day 2 lesson on Tue Dec 29</div>
+              <div class="task-meta">First-time teens often benefit hugely from a second 2-hr lesson on Day 2 to move from magic carpet to chairlift (18 spots left on Dec 29 afternoon, 17 morning). Taraneh has ski experience so family skiing on Day 2 is usually great.</div>
+            </div>
+          </li>
+          <li data-id="td-tickets">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-blue">Book</span> Buy Tahoe Donner lift tickets (Dec 28 &amp; Dec 29)</div>
+              <div class="task-meta">Plenty of inventory for all dates. Note: Dec 28 lessons include full-day lift tickets for Taraneh &amp; Jiarui — they only need standalone tickets for Dec 29!</div>
+            </div>
+          </li>
+          <li data-id="daves-rentals">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-blue">Book</span> Reserve Tahoe Dave's Truckee West rentals (Dec 28–29)</div>
+              <div class="task-meta">Check <em>Early Pickup</em> (free after 3 PM Sun Dec 27; open until 6 PM Sun). 5% deposit online. Remember to pack Chris's ski boots &amp; helmet!</div>
+            </div>
+          </li>
+          <li data-id="route-weather">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-purple">Dec 25 Eve</span> Check TripCheck + Caltrans QuickMap &amp; pick Model Y route</div>
+              <div class="task-meta">Forecast shows post-Christmas winter weather around Dec 26 (highs ~36–39°F, lows ~23°F, snow possible on Donner &amp; Siskiyou). Pack snow socks in frunk/sub-trunk!</div>
+            </div>
+          </li>
+          <li data-id="nye-jan1">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-amber">Decide</span> Pick NYE (Dec 31) &amp; Jan 1 Bay Area plan + book any timed tickets</div>
+              <div class="task-meta">If doing Muir Woods on Jan 1, parking passes at GoMuirWoods.com must be booked ahead. Lawrence Hall of Science NYE Confetti Launch also fills up.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DAY BY DAY ITINERARY -->
+    <section id="itinerary">
+      <h2>Day-by-Day Itinerary (Dec 26 – Jan 2)</h2>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Sat, Dec 26</span><span class="day-title">Drive: Portland → Truckee (Tesla Model Y)</span></div>
+          <span class="day-crew">Chris, Jiarui, Aram, Taraneh</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>Leave early (7:00–7:30 AM)</strong> at 95–100% battery so you cross the high passes in daylight and arrive before dark.</li>
+            <li><strong>Route call on Dec 25 night:</strong> Default to <strong>I-5 → Sacramento → I-80</strong> (~625 mi) if weather is snowy/cold; only take <strong>US-97 → Weed/Klamath Falls → Susanville → Reno</strong> (~590 mi) if eastern OR/CA roads are clear &amp; dry. (Full comparison below.)</li>
+            <li>Arrive at brother's cabin in Tahoe Donner, settle in with Mom &amp; Kaarina.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Sun, Dec 27</span><span class="day-title">Truckee Cabin Decompression + Gear Pickup</span></div>
+          <span class="day-crew">Chris, Jiarui, Aram, Taraneh, Kaarina, Mom</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>Morning/Early Afternoon:</strong> Relax at the cabin, sledding/snowplay nearby, recover from the 10+ hour drive.</li>
+            <li><strong>3:00–6:00 PM:</strong> Free early rental pickup at <strong>Tahoe Dave's Truckee West</strong> (12047 Donner Pass Rd — closes at <strong>6:00 PM</strong> on Sundays!). Bring Chris's ski boots so techs adjust the bindings, and confirm the 20% in-store helmet discount for kids 12 &amp; under.</li>
+            <li><em>Tip:</em> Double-check everyone has goggles, waterproof gloves, warm socks, and snow pants ready for Monday morning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Mon, Dec 28</span><span class="day-title">Ski Day 1 · Tahoe Donner (Overlapping Lessons)</span></div>
+          <span class="day-crew">Chris, Aram (11), Kaarina (12), Taraneh (7), Jiarui (17)</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>Morning:</strong> Pick up RFID lift tickets at the Express Pickup Box kiosks (zero rental line since you already have Tahoe Dave's gear!). Easy warmup laps or cabin hang before afternoon lessons.</li>
+            <li><strong>12:45 PM:</strong> Check in Taraneh on-snow for <strong>Youth Ski Lesson (1:00–3:30 PM)</strong>.</li>
+            <li><strong>1:00 PM:</strong> Check in Jiarui on-snow for <strong>Adult Ski Lesson (1:15–3:15 PM)</strong>.</li>
+            <li><strong>1:15–3:15 PM (2-Hour Overlapping Window):</strong> Chris + Aram + Kaarina ski the whole mountain freely!</li>
+            <li><strong>3:15 / 3:30 PM:</strong> Pick up Jiarui &amp; Taraneh, hot cocoa at the lodge.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Tue, Dec 29</span><span class="day-title">Ski Day 2 · Tahoe Donner (All-Family Ski Day)</span></div>
+          <span class="day-crew">Chris, Aram, Kaarina, Taraneh, Jiarui</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>Plan A (Default):</strong> No lessons — everyone skis together! Taraneh and Jiarui practice on Snowbird / Eagle Rock beginner runs; Chris can split off with Aram &amp; Kaarina for faster runs if Mom or Jiarui/Taraneh take a lodge cocoa break.</li>
+            <li><strong>Plan B (Optional Jiarui Day 2 Lesson):</strong> For a brand-new 17yo skier, Day 1 typically stays on the beginner carpet/bunny slope. Adding a second 2-hr lesson on Dec 29 (10:15 AM has 17 spots; 1:15 PM has 18 spots) is the fastest way to get him riding the chairlift confidently.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Wed, Dec 30</span><span class="day-title">Return Gear &amp; Drive: Truckee → North Berkeley</span></div>
+          <span class="day-crew">Chris, Jiarui, Aram, Taraneh (+ Kaarina?) → Peter &amp; Petra</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>By 10:00 AM:</strong> Free rental drop-off at Tahoe Dave's Truckee West (opens 8:00 AM).</li>
+            <li><strong>Drive down I-80 (~175 miles, ~3–3.5 hrs):</strong> Easy single-charge cruise downhill from 6,500 ft to sea level (regenerative braking saves huge battery!).</li>
+            <li><strong>Afternoon/Evening:</strong> Arrive at Peter &amp; Petra's in North Berkeley Hills; relaxed family dinner &amp; catch-up.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Thu, Dec 31</span><span class="day-title">New Year's Eve · SF + Kids' Celebration (5 Kids, Ages 7–17!)</span></div>
+          <span class="day-crew">Chris + Jiarui (17), Carson (14), Kaarina (12), Aram (11), Taraneh (7) · Peter &amp; Petra out at NYE event</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>Recommended Game Plan:</strong> BART from North Berkeley into SF late morning → Ferry Building lunch → Exploratorium OR Cable Car + Chinatown + Musée Mécanique/Pier 39 → early dinner → BART back to Berkeley before the midnight chaos → <strong>watch SF's midnight fireworks from the North Berkeley Hills</strong> (Grizzly Peak / Lawrence Hall of Science plaza / Indian Rock) with hot chocolate!</li>
+            <li>See the <a href="#nye">NYE &amp; Jan 1 section below</a> for 3 concrete options tailored to ages 7–17.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Fri, Jan 1</span><span class="day-title">New Year's Day · Bay Area Outing</span></div>
+          <span class="day-crew">Full Berkeley crew</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li>All three big hitters are <strong>confirmed OPEN on Jan 1, 2027</strong>: <strong>California Academy of Sciences</strong> (Golden Gate Park, 9:30–5), <strong>The Exploratorium</strong> (Pier 15, 10–5), and <strong>Muir Woods</strong> (8–5, advance parking reservation required).</li>
+            <li>Great low-key backup right in the neighborhood: Tilden Park Steam Train &amp; Merry-Go-Round + stroll down Solano Ave / Shattuck.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Sat, Jan 2</span><span class="day-title">Drive Home: Berkeley → Portland (Tesla Model Y)</span></div>
+          <span class="day-crew">Chris, Jiarui, Aram, Taraneh</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>~630 miles straight up I-5 (~10.5–11.5 hrs including 3–4 Supercharger stops):</strong> Williams/Corning → Redding → Weed/Mt. Shasta → Grants Pass → Eugene/Woodburn → Home.</li>
+            <li><strong>Leave by 7:30–8:00 AM</strong> so you hit Siskiyou Summit (~4,310 ft) in early afternoon daylight.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESLA MODEL Y ROUTE COMPARISON -->
+    <section id="drive">
+      <h2>Dec 26 Drive: Tesla Model Y Route Comparison</h2>
+      <div class="grid-2">
+        <div class="card route-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <h3>Route A: I-5 → Sacramento → I-80</h3>
+            <span class="badge badge-blue">Winter Default</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-chip">~625 miles</span>
+            <span class="stat-chip">~10.5–11.5 hrs w/ charging</span>
+            <span class="stat-chip">Highways: 4-lane Interstates</span>
+          </div>
+          <ul style="padding-left:1.15rem; margin:0; font-size:0.92rem;">
+            <li><strong>Superchargers (Unmatched redundancy):</strong> Eugene, Roseburg, Grants Pass, Yreka/Weed, Redding (44 stalls, 250kW), Corning/Williams, Sacramento/Roseville, Auburn, Truckee (4 locations, 40+ stalls).</li>
+            <li><strong>Mountain Passes:</strong> Siskiyou Summit (4,310 ft) &amp; Donner Summit (7,227 ft). Both get top-priority plowing &amp; sanding.</li>
+            <li><strong>Why pick this:</strong> Cold temps cut Model Y winter range by 25–35%. Massive V3/V4 Supercharger density + warmer Sacramento Valley miles mean zero range anxiety with 3 kids in the car.</li>
+            <li><strong>Watch out for:</strong> I-80 Donner Pass chain controls (R-2 requires AWD + snow tires OR traction devices/snow socks; Caltrans accepts snow socks as traction devices, carry them in reach!).</li>
+          </ul>
+        </div>
+
+        <div class="card route-card scenic">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <h3>Route B: US-97 → Klamath/Weed → Susanville → Reno</h3>
+            <span class="badge badge-green">Clear-Weather Scenic</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-chip">~590 miles</span>
+            <span class="stat-chip">~10.5–11.5 hrs w/ charging</span>
+            <span class="stat-chip">Mostly 2-lane Rural</span>
+          </div>
+          <ul style="padding-left:1.15rem; margin:0; font-size:0.92rem;">
+            <li><strong>Superchargers (Thinner):</strong> Sisters/Bend, Klamath Falls (8 stalls, 150kW), Weed (16 stalls, 325kW), Susanville (Diamond Mtn Casino, 8 stalls, 250kW), Reno, Truckee.</li>
+            <li><strong>Mountain Passes:</strong> Cascade crossing (Santiam 4,817 ft or Willamette 5,128 ft) + sustained 4,000–5,500 ft high desert plateau (Chemult/Klamath/Modoc) + Fredonyer/Beckwourth or I-80 west from Reno.</li>
+            <li><strong>Why pick this:</strong> 35 miles shorter, gorgeous scenery, avoids Sacramento traffic AND avoids climbing the steep west side of Donner Pass (you come into Truckee from Reno/east side, which is lower grade).</li>
+            <li><strong>Watch out for:</strong> Sustained sub-freezing temps hammer EV range; long rural gaps with spotty cell service and slower snowplow priority.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>Dec 25 Evening Decision Rule (Early Forecast: Post-Christmas Snow Possible):</strong>
+        Extended forecasts for Dec 26 show cold temps (highs 36–39°F, lows ~23°F) and possible snow/mix on both Siskiyou and Donner Pass.
+        <strong>Take Route A (I-5/I-80)</strong> if there is any active winter storm or freezing fog east of the Cascades — UNLESS Donner Summit (I-80 west of Truckee) is closed/gridlocked while US-97/Susanville/Reno is clear. Always plug the next Supercharger directly into Tesla Nav so the battery preconditions before charging!
+        <div style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <a class="btn btn-outline" href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck ↗</a>
+          <a class="btn btn-outline" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap ↗</a>
+          <a class="btn btn-outline" href="https://abetterrouteplanner.com/" target="_blank" rel="noopener">ABRP Model Y Planner ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHOE DONNER AVAILABILITY + INTERACTIVE BUDGET -->
+    <section id="ski">
+      <h2>Tahoe Donner Live Availability &amp; Budget Calculator</h2>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <h3>Live Lesson &amp; Ticket Snapshot (Checked Dec 18, 2026)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Sun Dec 27</th>
+                <th>Mon Dec 28 <span class="badge badge-blue">Target</span></th>
+                <th>Tue Dec 29 <span class="badge badge-blue">Ski Day 2</span></th>
+                <th>Wed Dec 30</th>
+                <th class="num">Member Rate</th>
+                <th class="num">Public Online</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Taraneh (7)</strong> · Youth Ski Afternoon (1:00–3:30 PM, no rental, incl. lift)</td>
+                <td>7 left</td>
+                <td><strong style="color:var(--red);">6 left!</strong></td>
+                <td><strong style="color:var(--red);">2 left!</strong></td>
+                <td><span class="badge badge-red">Sold Out</span></td>
+                <td class="num">$154</td>
+                <td class="num">$224</td>
+              </tr>
+              <tr>
+                <td><strong>Taraneh (7)</strong> · Youth Ski Full-Day Backup (10:00–3:30 w/ lunch)</td>
+                <td>16 left</td>
+                <td>20 left</td>
+                <td>21 left</td>
+                <td>31 left</td>
+                <td class="num">$224</td>
+                <td class="num">$334</td>
+              </tr>
+              <tr>
+                <td><strong>Jiarui (17)</strong> · Adult (13+) Ski Afternoon (1:15–3:15 PM, no rental, incl. lift)</td>
+                <td>27 left</td>
+                <td><strong>27 left</strong></td>
+                <td>18 left</td>
+                <td>20 left</td>
+                <td class="num">$164</td>
+                <td class="num">$204</td>
+              </tr>
+              <tr>
+                <td><strong>Jiarui (17)</strong> · Adult (13+) Ski Morning (10:15–12:15 PM, no rental, incl. lift)</td>
+                <td>26 left</td>
+                <td>24 left</td>
+                <td>17 left</td>
+                <td>21 left</td>
+                <td class="num">$164</td>
+                <td class="num">$204</td>
+              </tr>
+              <tr>
+                <td><strong>Lift Tickets</strong> · Adult (18–59) / Junior (7–17)</td>
+                <td>Plenty</td>
+                <td>Plenty</td>
+                <td>Plenty</td>
+                <td>Plenty</td>
+                <td class="num">$57 / $38</td>
+                <td class="num">$99 / $62<br><span style="font-size:0.78rem; color:var(--muted);">(2-Day: $188 / $118)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info">
+          <strong>Tahoe Donner Member vs. Guest Rule:</strong> Member pricing ($57 Adult / $38 Jr / $154 Youth Lesson / $164 Adult Lesson) applies to anyone with an active <strong>Member profile / Member Photo ID</strong> on Petra's property account. Tahoe Donner no longer sells advance online Guest tickets (guest discounts are day-of window only, and online Public advance rates usually beat day-of window rates).
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BUDGET CALCULATOR -->
+      <div class="card">
+        <h3>Interactive 2-Day Ski &amp; Rental Estimator (Dec 28–29)</h3>
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="tdTier">Tahoe Donner Pricing Tier</label>
+            <select id="tdTier">
+              <option value="member">All Member Rates (Petra's Membership)</option>
+              <option value="hybrid">Hybrid: Chris Member + Kids/Jiarui Public</option>
+              <option value="public" selected>All Public Online Advance (2-Day Passes)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="kaarinaOpt">Kaarina (12) Plan</label>
+            <select id="kaarinaOpt">
+              <option value="tickets_only" selected>Skis both days (has own gear)</option>
+              <option value="tickets_rental">Skis both days + Tahoe Dave's Jr Perf Rental</option>
+              <option value="none">Not skiing</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="jiaruiDay2">Jiarui (17) Day 2 (Dec 29)</label>
+            <select id="jiaruiDay2">
+              <option value="ticket" selected>Family Ski Day (lift ticket only)</option>
+              <option value="lesson">Add 2nd Afternoon Lesson (incl. lift ticket)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="adultSkiTier">Chris Skis (Tahoe Dave's)</label>
+            <select id="adultSkiTier">
+              <option value="perf" selected>Performance Skis + Poles ($125 / 2d)</option>
+              <option value="basic">Basic Skis + Poles ($103 / 2d)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="budgetTable">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Details</th>
+                <th class="num">Cost</th>
+              </tr>
+            </thead>
+            <tbody id="budgetBody"></tbody>
+          </table>
+        </div>
+        <p style="margin:0.65rem 0 0; font-size:0.82rem; color:var(--muted);">
+          *Tahoe Dave's totals include the <strong>20% in-store helmet discount</strong> for kids 12 &amp; under ($19.20 vs $24.00 for 2 days; online checkout displays $24 and adjusts at pickup). Excludes CA sales tax on rentals and optional $5/day damage waiver.
+        </p>
+      </div>
+    </section>
+
+    <!-- NYE & JAN 1 BAY AREA PLANS -->
+    <section id="nye">
+      <h2>Bay Area Plans: NYE (Dec 31) &amp; New Year's Day (Jan 1)</h2>
+      <p style="margin:0 0 0.9rem; color:var(--muted); font-size:0.94rem;">
+        Crew on Dec 31: <strong>Chris + 5 kids spanning ages 7 to 17</strong> — Jiarui (17), Carson (14), Kaarina (12), Aram (11), Taraneh (7) — while Peter &amp; Petra are out at their own NYE event.
+      </p>
+
+      <div class="grid-3" style="margin-bottom:1rem;">
+        <div class="card" style="border-top:4px solid var(--pine);">
+          <span class="badge badge-green">Recommended NYE</span>
+          <h3 style="margin-top:0.4rem;">Option 1: SF Day + Berkeley Hills Fireworks</h3>
+          <ul style="padding-left:1.1rem; margin:0.4rem 0 0; font-size:0.9rem;">
+            <li><strong>10:30 AM:</strong> Ride BART from North Berkeley → Embarcadero (fun for Jiarui &amp; kids, zero SF parking stress).</li>
+            <li><strong>Daytime SF:</strong> Ferry Building snacks → <strong>Exploratorium</strong> (Pier 15, awesome for 7–17!) OR Cable Car + Chinatown + Musée Mécanique &amp; Pier 39 sea lions.</li>
+            <li><strong>Evening:</strong> Early dinner in Chinatown/North Beach → BART back to Berkeley by ~8:30 PM.</li>
+            <li><strong>Midnight:</strong> Drive 5 min up the hill from Peter &amp; Petra's to <strong>Grizzly Peak / Lawrence Hall of Science plaza / Indian Rock</strong> with thermoses of hot cocoa to watch SF's 11:59 PM fireworks across the Bay! (Taraneh can even crash early if tired.)</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top:4px solid var(--accent);">
+          <span class="badge badge-blue">High Energy NYE</span>
+          <h3 style="margin-top:0.4rem;">Option 2: Embarcadero Midnight Fireworks Live</h3>
+          <ul style="padding-left:1.1rem; margin:0.4rem 0 0; font-size:0.9rem;">
+            <li>Same SF afternoon + dinner, plus the <strong>SkyStar Observation Wheel</strong> at Pier 43 or Union Square ice skating.</li>
+            <li><strong>11:00 PM:</strong> Stake out a spot <strong>south of the Ferry Building (Mission–Folsom St / Rincon Park)</strong> — never directly in front of the Ferry Building.</li>
+            <li><strong>11:59 PM:</strong> 15-minute fireworks right over the water (200k crowd), then late-night BART back to North Berkeley.</li>
+            <li><strong>Caveat:</strong> Incredible memory for Jiarui (17) &amp; Carson (14), but freezing cold &amp; very late for Taraneh (7) — bring ski jackets, hats, gloves, and earplugs.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top:4px solid var(--purple);">
+          <span class="badge badge-purple">Low-Stress Local NYE</span>
+          <h3 style="margin-top:0.4rem;">Option 3: LHS Confetti Launch + House Party</h3>
+          <ul style="padding-left:1.1rem; margin:0.4rem 0 0; font-size:0.9rem;">
+            <li><strong>Daytime:</strong> <strong>Lawrence Hall of Science NYE Grand Finale</strong> (right up the hill in Berkeley!) — giant confetti cannons every 45 min from 10:45 AM–4:00 PM + Tilden Steam Train.</li>
+            <li><strong>Night:</strong> Order Zach's / Zachary's Chicago Pizza or Cheese Board, board games / Mario Kart tournament with all 5 kids, sparkling cider toast at <strong>9:00 PM (NYC midnight)</strong>, and optional midnight walk to a Berkeley viewpoint for the older kids!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>New Year's Day (Friday, Jan 1, 2027) — Confirmed Open Options</h3>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <strong>1. Golden Gate Park + Cal Academy</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 9:30 AM–5:00 PM.</strong> Indoor rainforest, aquarium, planetarium — unbeatable rain-or-shine hit for ages 7–17. Pair with Presidio Tunnel Tops &amp; Golden Gate Bridge photo stop for Jiarui!</p>
+          </div>
+          <div>
+            <strong>2. Muir Woods + Marin Headlands</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 8:00 AM–5:00 PM.</strong> Iconic redwoods + Sausalito lunch (~45 min from Berkeley). <em>Requires advance parking pass at GoMuirWoods.com (no cell service at entrance).</em></p>
+          </div>
+          <div>
+            <strong>3. The Exploratorium / SF Waterfront</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 10:00 AM–5:00 PM.</strong> Great if you stayed local on NYE! Pair with Ferry Building or riding a Cable Car up California St.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT BOOKING LINKS -->
+    <section id="links">
+      <h2>Direct Booking &amp; Planning Links</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tahoe Donner &amp; Tahoe Dave's</h3>
+          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.92rem;">
+            <li><a href="https://shop.tahoedonner.com/s/downhill-ski/private-group-lessons/p/downhill-ski-and-snowboard-group-lesson-packages-member" target="_blank" rel="noopener"><strong>ShopTD: Group Ski Lessons (7yo &amp; 17yo) ↗</strong></a></li>
+            <li><a href="https://shop.tahoedonner.com/s/downhill-ski/gear-rental/c/lift-ticket" target="_blank" rel="noopener">ShopTD: Single-Day Lift Tickets ↗</a></li>
+            <li><a href="https://shop.tahoedonner.com/s/downhill-ski/gear-rental/p/downhill-multiday-lift-tickets" target="_blank" rel="noopener">ShopTD: 2-Day Multi-Day Lift Tickets ↗</a></li>
+            <li><a href="https://tahoedaves.com/reservation/" target="_blank" rel="noopener"><strong>Tahoe Dave's Online Reservations (Truckee West) ↗</strong></a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Bay Area &amp; Road Conditions</h3>
+          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.92rem;">
+            <li><a href="https://lawrencehallofscience.org/" target="_blank" rel="noopener">Lawrence Hall of Science (NYE Confetti Launch) ↗</a></li>
+            <li><a href="https://www.exploratorium.edu/visit/tickets" target="_blank" rel="noopener">The Exploratorium Tickets (Pier 15) ↗</a></li>
+            <li><a href="https://www.calacademy.org/buy-tickets" target="_blank" rel="noopener">California Academy of Sciences Tickets ↗</a></li>
+            <li><a href="https://gomuirwoods.com/" target="_blank" rel="noopener">Muir Woods Advance Parking Reservations ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Christmas 2026 Family Trip Dashboard · Exact street addresses intentionally omitted from this public page.
+    </footer>
+  </main>
+
+  <script>
+    // Persist checklist in localStorage
+    const STORE_KEY = 'xmas2026_checklist_v1';
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    document.querySelectorAll('#checklist li').forEach(li => {
+      const id = li.dataset.id;
+      const cb = li.querySelector('input[type="checkbox"]');
+      if (saved[id]) {
+        cb.checked = true;
+        li.classList.add('done');
+      }
+      cb.addEventListener('change', () => {
+        saved[id] = cb.checked;
+        li.classList.toggle('done', cb.checked);
+        localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+      });
+    });
+
+    // Interactive Budget Calculator
+    const fmt = n => '$' + n.toFixed(2).replace(/\.00$/, '');
+
+    function renderBudget() {
+      const tier = document.getElementById('tdTier').value;
+      const kaarina = document.getElementById('kaarinaOpt').value;
+      const jiaruiDay2 = document.getElementById('jiaruiDay2').value;
+      const adultSkiTier = document.getElementById('adultSkiTier').value;
+
+      const isAllMember = tier === 'member';
+      const isChrisMember = tier === 'member' || tier === 'hybrid';
+
+      const rows = [];
+
+      // 1. Tahoe Donner Resort
+      const chrisTickets = isChrisMember ? 57 * 2 : 188;
+      const chrisLabel = isChrisMember ? 'Member 2 × $57' : 'Public 2-Day Multi-Day Pass';
+      rows.push(['Tahoe Donner · Chris (Adult)', `Dec 28–29 Lift Tickets (${chrisLabel})`, chrisTickets]);
+
+      const aramTickets = isAllMember ? 38 * 2 : 118;
+      const aramLabel = isAllMember ? 'Member 2 × $38' : 'Public 2-Day Multi-Day Pass';
+      rows.push(['Tahoe Donner · Aram (11)', `Dec 28–29 Lift Tickets (${aramLabel})`, aramTickets]);
+
+      if (kaarina !== 'none') {
+        const kTickets = isAllMember ? 38 * 2 : 118;
+        rows.push(['Tahoe Donner · Kaarina (12)', `Dec 28–29 Lift Tickets (${aramLabel})`, kTickets]);
+      }
+
+      const tarLesson = isAllMember ? 154 : 224;
+      const tarDay2 = isAllMember ? 38 : 62;
+      rows.push([
+        'Tahoe Donner · Taraneh (7)',
+        `Dec 28 Afternoon Youth Lesson ($${tarLesson}, incl. lift) + Dec 29 Jr Ticket ($${tarDay2})`,
+        tarLesson + tarDay2
+      ]);
+
+      const jiaLesson1 = isAllMember ? 164 : 204;
+      if (jiaruiDay2 === 'lesson') {
+        rows.push([
+          'Tahoe Donner · Jiarui (17)',
+          `Dec 28 + Dec 29 Afternoon Adult Lessons (2 × $${jiaLesson1}, incl. lift both days)`,
+          jiaLesson1 * 2
+        ]);
+      } else {
+        const jiaDay2 = isAllMember ? 38 : 62;
+        rows.push([
+          'Tahoe Donner · Jiarui (17)',
+          `Dec 28 Afternoon Adult Lesson ($${jiaLesson1}, incl. lift) + Dec 29 Jr Ticket ($${jiaDay2})`,
+          jiaLesson1 + jiaDay2
+        ]);
+      }
+
+      const tdSubtotal = rows.reduce((s, r) => s + r[2], 0);
+
+      // 2. Tahoe Dave's 2-Day Rentals (Dec 28-29, pickup Dec 27)
+      const rentalRows = [];
+      const chrisRent = adultSkiTier === 'perf' ? 125.00 : 103.00;
+      const chrisRentDesc = adultSkiTier === 'perf'
+        ? '2-Day Performance Skis Only ($105) + Poles ($20)'
+        : '2-Day Basic Skis Only ($83) + Poles ($20)';
+      rentalRows.push(["Tahoe Dave's · Chris (Adult)", chrisRentDesc, chrisRent]);
+      rentalRows.push(["Tahoe Dave's · Aram (11)", '2-Day Jr Beginner Pkg ($82.40) + Helmet ($19.20 w/ 20% in-store disc.)', 101.60]);
+      rentalRows.push(["Tahoe Dave's · Taraneh (7)", '2-Day Jr Beginner Pkg ($72.10) + Helmet ($19.20 w/ 20% in-store disc.)', 91.30]);
+      rentalRows.push(["Tahoe Dave's · Jiarui (17)", '2-Day Teen Beginner Pkg ($92.70) + Helmet ($24.00)', 116.70]);
+      if (kaarina === 'tickets_rental') {
+        rentalRows.push(["Tahoe Dave's · Kaarina (12)", '2-Day Jr Performance Pkg ($100.00) + Helmet ($19.20 w/ 20% in-store disc.)', 119.20]);
+      }
+      const davesSubtotal = rentalRows.reduce((s, r) => s + r[2], 0);
+
+      const tbody = document.getElementById('budgetBody');
+      tbody.innerHTML = '';
+
+      for (const [item, desc, cost] of rows) {
+        tbody.innerHTML += `<tr><td><strong>${item}</strong></td><td>${desc}</td><td class="num">${fmt(cost)}</td></tr>`;
+      }
+      tbody.innerHTML += `<tr class="subtotal-row"><td colspan="2">Tahoe Donner Resort Subtotal</td><td class="num">${fmt(tdSubtotal)}</td></tr>`;
+
+      for (const [item, desc, cost] of rentalRows) {
+        tbody.innerHTML += `<tr><td><strong>${item}</strong></td><td>${desc}</td><td class="num">${fmt(cost)}</td></tr>`;
+      }
+      tbody.innerHTML += `<tr class="subtotal-row"><td colspan="2">Tahoe Dave's 2-Day Rental Subtotal (pre-tax)</td><td class="num">${fmt(davesSubtotal)}</td></tr>`;
+      tbody.innerHTML += `<tr class="total-row"><td colspan="2">2-Day Truckee Ski Total (Tahoe Donner + Tahoe Dave's)</td><td class="num">${fmt(tdSubtotal + davesSubtotal)}</td></tr>`;
+    }
+
+    ['tdTier', 'kaarinaOpt', 'jiaruiDay2', 'adultSkiTier'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderBudget);
+    });
+    renderBudget();
+  </script>
+</body>
+</html>
