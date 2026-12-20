@@ -194,31 +194,49 @@
     .stat-val { font-size: 1.18rem; font-weight: 800; margin-top: 0.12rem; color: var(--text); }
     .stat-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.1rem; }
 
-    /* Chapter Cards for Proposed Itinerary */
-    .chapter-list { display: grid; gap: 0.85rem; }
-    .chapter {
+    /* Chapter Cards & Day-by-Day Grid */
+    .day-group {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.05rem 1.2rem;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 1rem;
-      align-items: start;
-      border-left: 5px solid var(--accent);
+      overflow: hidden;
+      margin-bottom: 1rem;
     }
-    .chapter.porto { border-left-color: var(--teal); }
-    .chapter.douro { border-left-color: #0284c7; }
-    .chapter.lisbon { border-left-color: var(--amber); }
-    .chapter.immersion { border-left-color: var(--purple); }
-    .chap-dates { font-weight: 800; font-size: 0.94rem; color: var(--text); }
-    .chap-nights { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
-    .chap-body h3 { margin: 0 0 0.35rem; font-size: 1.04rem; }
-    .chap-body ul { margin: 0.35rem 0 0; padding-left: 1.15rem; font-size: 0.92rem; }
-    .chap-body li { margin-bottom: 0.25rem; }
-    @media (max-width: 680px) {
-      .chapter { grid-template-columns: 1fr; gap: 0.4rem; }
+    .day-group-head {
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-group-head.lisbon { background: #fffbeb; border-left: 5px solid var(--amber); }
+    .day-group-head.porto { background: #f0fdfa; border-left: 5px solid var(--teal); }
+    .day-group-head.return-leg { background: #eff6ff; border-left: 5px solid var(--accent); }
+    .day-group-head.immersion { background: #f5f3ff; border-left: 5px solid var(--purple); }
+    .day-group-head h3 { margin: 0; font-size: 1.04rem; }
+    .day-group-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .day-list { display: grid; }
+    .day-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.9rem;
+      padding: 0.8rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .day-row:last-child { border-bottom: none; }
+    .day-tag { font-weight: 800; font-size: 0.88rem; color: var(--text); }
+    .day-date { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+    .day-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; color: var(--text); }
+    .day-desc { font-size: 0.89rem; color: #334155; }
+    .day-desc ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+    .day-desc li { margin-bottom: 0.18rem; }
+    @media (max-width: 650px) {
+      .day-row { grid-template-columns: 1fr; gap: 0.25rem; }
     }
 
     /* Tables */
@@ -348,33 +366,34 @@
 
     <!-- 1. PROPOSED ITINERARY (FRONT AND CENTER) -->
     <section id="itinerary">
-      <h2>Proposed Itinerary: The "Portugal-First" Plan</h2>
+      <h2>Proposed Itinerary: Option 1 — Lisbon, Sintra &amp; Porto</h2>
 
       <div class="proposal-hero">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
           <span class="badge badge-green">Lead Proposal</span>
           <span class="badge badge-blue">Wed Apr 21 – Wed May 5, 2027</span>
+          <span class="badge badge-amber">Includes Sintra!</span>
         </div>
-        <h3 style="font-size:1.22rem; margin:0 0 0.4rem;">Fly 1-Stop KLM into Lisbon ($991 RT) + Scenic Train to Porto</h3>
+        <h3 style="font-size:1.22rem; margin:0 0 0.4rem;">Fly 1-Stop KLM into Lisbon ($991 RT) · 3 Nights Lisbon &amp; Sintra · 9 Nights Porto</h3>
         <p style="margin:0; font-size:0.94rem; color:var(--muted);">
-          Instead of paying a ~$2,500 family premium to break the trip in Amsterdam during peak Dutch tulip/school-break week, fly the <strong>exact same KLM Portland–Amsterdam Dreamliner</strong> all the way through to <strong>Lisbon</strong> for <strong>$991 RT</strong> — then connect Lisbon and Porto via Portugal's smooth <strong>2h45m Alfa Pendular high-speed train</strong> (~$25–$35/adult, 50% off for kids). You get a world-class second city (Lisbon &amp; Sintra's fairytale castles) with zero intra-Europe flights!
+          Fly KLM's Portland–Amsterdam Dreamliner straight through to <strong>Lisbon for $991 RT</strong> (saving ~$2,200–$2,500 vs. stopping in Amsterdam), kick off with <strong>3 unhurried nights in Lisbon &amp; Sintra</strong> right off the plane, then ride the smooth <strong>2h45m Alfa Pendular train</strong> north to spend <strong>9 full nights in Porto</strong> with Mitra, Victor, and Aram before flying home!
         </p>
 
         <div class="proposal-stats">
           <div class="stat-box">
             <div class="stat-label">Family 2-Week Trip</div>
             <div class="stat-val">Apr 21 – May 5</div>
-            <div class="stat-sub">13 nights in Portugal · 5-day buffer after work trip</div>
+            <div class="stat-sub">3n Lisbon + 9n Porto + 1n LIS Airport</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Main Flight (Live)</div>
             <div class="stat-val" style="color:var(--teal);">$991 RT / pp</div>
-            <div class="stat-sub">KLM 1-stop via AMS · 14h flat each way!</div>
+            <div class="stat-sub">KLM 1-stop via AMS · 14h flat each way</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Savings vs. AMS Stop</div>
             <div class="stat-val" style="color:var(--teal);">~$2,200–$2,500</div>
-            <div class="stat-sub">For the family of 4 vs. PDX↔AMS + AMS↔OPO</div>
+            <div class="stat-sub">For 4 ppl vs. PDX↔AMS + AMS↔OPO</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Aram's Portugal Stay</div>
@@ -384,69 +403,269 @@
         </div>
       </div>
 
-      <div class="chapter-list">
-        <div class="chapter lisbon">
-          <div>
-            <div class="chap-dates">Wed Apr 21 – Sun Apr 25</div>
-            <div class="chap-nights">3 nights · Lisbon &amp; Sintra</div>
-          </div>
-          <div class="chap-body">
-            <h3>Chapter 1: Kick Off in Lisbon &amp; Sintra (Jet-Lag Warmup)</h3>
-            <ul>
-              <li><strong>Wed Apr 21:</strong> Depart Portland on KLM (12:55 PM) → quick single connection in Amsterdam → land Lisbon Thu Apr 22 at 10:55 AM (14h flat).</li>
-              <li><strong>Thu Apr 22 – Sat Apr 24:</strong> Shake off jet lag in sunny <strong>Lisbon</strong> — yellow Tram 28, Alfama viewpoints, Pastéis de Belém, and the <strong>Oceanário de Lisboa</strong> (one of the best aquariums in the world for Taraneh &amp; Aram).</li>
-              <li><strong>Day Trip to Sintra:</strong> 40-min commuter train to Pena Palace (colorful hilltop fairytale castle) &amp; Quinta da Regaleira's spiral initiation well — huge hit with 7- and 11-year-olds.</li>
-            </ul>
-          </div>
+      <!-- PART 1: LISBON & SINTRA -->
+      <div class="day-group">
+        <div class="day-group-head lisbon">
+          <h3>Part 1 · Lisbon &amp; Sintra (Jet-Lag Warmup + Castles)</h3>
+          <span class="day-group-sub">Wed Apr 21 – Sun Apr 25 · 3 Hotel Nights in Central Lisbon (Baixa / Chiado / Avenida)</span>
         </div>
+        <div class="day-list">
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 1 · Travel</div>
+              <div class="day-date">Wed, Apr 21</div>
+            </div>
+            <div>
+              <div class="day-title">Fly Portland → Amsterdam → Lisbon (KLM 1-Stop)</div>
+              <div class="day-desc">
+                Depart PDX <strong>12:55 PM</strong> on KLM Dreamliner (KL616) → single connection in Amsterdam → overnight across the Atlantic. <em>(Bonus: KLM sells three Amsterdam layover lengths on this exact date for the same $991 fare — 14h fast landing LIS 10:55 AM, 17h40m relaxed landing 2:35 PM, or a 21h50m daytime AMS layover if you ever want a quick 5-hour canal walk!)</em>
+              </div>
+            </div>
+          </div>
 
-        <div class="chapter porto">
-          <div>
-            <div class="chap-dates">Sun Apr 25 – Sun May 2</div>
-            <div class="chap-nights">7 nights · Porto with Mitra &amp; Victor</div>
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 2 · Arrive</div>
+              <div class="day-date">Thu, Apr 22</div>
+            </div>
+            <div>
+              <div class="day-title">Gentle Landing in Lisbon (No Train Needed on Day 1!)</div>
+              <div class="day-desc">
+                <ul>
+                  <li>Land LIS <strong>10:55 AM</strong> → 15–20 min Uber to central Lisbon hotel (drop bags, grab coffee &amp; first <em>pastéis de nata</em>).</li>
+                  <li>Low-key afternoon to stay awake in sunlight: stroll <strong>Praça do Comércio</strong> along the Tagus riverfront, ride the <strong>Elevador de Santa Justa</strong> or walk Rossio Square, and have an easy early dinner at <strong>Time Out Market</strong> (something for every kid + adults!).</li>
+                  <li><strong>Quick errand before bed:</strong> Pick up &amp; load 4 <em>Viva Viagem</em> transit cards at Rossio Station so you walk straight onto tomorrow's Sintra train with zero line.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <div class="chap-body">
-            <h3>Chapter 2: Scenic Train North &amp; Settle into Porto</h3>
-            <ul>
-              <li><strong>Sun Apr 25:</strong> Hop the <strong>Alfa Pendular</strong> train from Lisbon Santa Apolónia → Porto Campanhã (2h45m, assigned seats, café car) → reunion with <strong>Mitra &amp; Victor</strong>!</li>
-              <li><strong>Porto Favorites:</strong> Ribeira riverfront, walking the upper deck of Dom Luís I Bridge, Six Bridges boat ride, Livraria Lello, São Bento azulejo tiles, Matosinhos beach &amp; grilled fish, and hanging out in Mitra &amp; Victor's neighborhood.</li>
-              <li><strong>Settling Aram In:</strong> A full week together lets Aram get completely comfortable with her room, neighborhood, local parks/cafés, and Mitra's daily routine before mom, dad, and Taraneh head home.</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="chapter douro">
-          <div>
-            <div class="chap-dates">During Porto Week</div>
-            <div class="chap-nights">2–3 easy side trips</div>
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 3 · Sintra!</div>
+              <div class="day-date">Fri, Apr 23</div>
+            </div>
+            <div>
+              <div class="day-title">Sintra Fairytale Castles Day Trip (Shomace's Highlight!)</div>
+              <div class="day-desc">
+                <ul>
+                  <li><strong>8:30 AM:</strong> Catch the direct commuter train from <strong>Rossio Station (lower level) → Sintra</strong> (40 min, ~€2.55/adult, ~50% off for kids). <em>(Going Friday avoids peak Saturday crowds!)</em></li>
+                  <li><strong>Morning — Pena Palace:</strong> Take Bus 434 or an Uber up the mountain to the park gate (~45–60 min before your timed palace door entry). Explore the vivid red-and-yellow hilltop castle ramparts &amp; wooded park.</li>
+                  <li><strong>Lunch in Sintra Village:</strong> Grab warm puff-pastry <em>travesseiros</em> and <em>queijadas</em> at historic <strong>Casa Piriquita</strong> + casual lunch in town.</li>
+                  <li><strong>Afternoon — Quinta da Regaleira:</strong> 10-min walk from town — secret stone tunnels, mossy grottoes, towers, and the famous spiral <strong>Initiation Well</strong> (arguably even more fun for a 7yo and 11yo than Pena Palace!).</li>
+                  <li><strong>Late afternoon:</strong> Train back to Rossio → relaxed dinner in Chiado/Baixa.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <div class="chap-body">
-            <h3>Chapter 3: Northern Portugal Day Trips (with Mitra &amp; Victor)</h3>
-            <ul>
-              <li><strong>Douro Valley:</strong> Ride the iconic Linha do Douro riverfront train from São Bento to Pinhão — terraced vineyards, river views, and a relaxed family lunch.</li>
-              <li><strong>Guimarães or Aveiro:</strong> Easy ~1h train/drive to medieval <strong>Guimarães Castle</strong> (birthplace of Portugal) or <strong>Aveiro's</strong> canals &amp; candy-striped Costa Nova beach houses.</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="chapter immersion">
-          <div>
-            <div class="chap-dates">May 3 – Late June</div>
-            <div class="chap-nights">~7 more weeks · Aram in Porto</div>
-          </div>
-          <div class="chap-body">
-            <h3>Chapter 4: Home for Chris/Shomace/Taraneh · Aram's Immersion &amp; Reunion</h3>
-            <ul>
-              <li><strong>Mon May 3 – Wed May 5 (Return):</strong> Chris, Shomace &amp; Taraneh either ride the train back to Lisbon (1 final night near LIS for the Wed May 5 KLM flight home, landing PDX 11:00 AM) — <em>OR</em> book an <strong>open-jaw ticket (<code>PDX → LIS // OPO → PDX</code>)</strong> to fly home straight out of Porto!</li>
-              <li><strong>May – Mid-June:</strong> Aram's immersion stay with Mitra &amp; Victor (Portuguese practice, Mitra's educational projects, local life — zero rush).</li>
-              <li><strong>Mid/Late June (by ~Jun 22–25):</strong> Mitra &amp; Aram travel back to Portland together (flight or cruise) in time for <strong>Grandpa Steve's 80th birthday (Jul 1, Vancouver Island)</strong> and the <strong>July–August Portland reunion</strong> when Fariba brings Babazia (90) up from San Diego.</li>
-            </ul>
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 4 · Lisbon</div>
+              <div class="day-date">Sat, Apr 24</div>
+            </div>
+            <div>
+              <div class="day-title">Lisbon Classics: Belém, Alfama &amp; World-Class Aquarium</div>
+              <div class="day-desc">
+                <ul>
+                  <li><strong>Morning — Belém:</strong> See <strong>Belém Tower</strong> &amp; Monument to the Discoveries along the water, browse Jerónimos Monastery gardens, and eat warm custard tarts straight from the oven at <strong>Pastéis de Belém</strong>.</li>
+                  <li><strong>Afternoon (Pick One):</strong> Visit the <strong>Oceanário de Lisboa</strong> (one of Europe's best aquariums + riverfront cable car — huge hit for Taraneh &amp; Aram) <em>OR</em> ride historic yellow <strong>Tram 28</strong> / explore hilltop <strong>Castelo de São Jorge</strong> &amp; Alfama viewpoints.</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="callout callout-info">
-        <strong>Why putting Lisbon FIRST (Apr 22–25) works so well:</strong> You spend the final 9–10 days right in Porto with Mitra, Victor, and Aram — so you don't have to leave Aram behind 4 days early to go sightsee! Better yet, check <strong>KLM.us Multi-City (<code>PDX → LIS</code> outbound, <code>OPO → PDX</code> return)</strong>: if it prices near the $991 RT fare, you only ride the Lisbon→Porto train <em>once</em> and fly straight home from Porto.
+      <!-- PART 2: PORTO & NORTHERN PORTUGAL -->
+      <div class="day-group">
+        <div class="day-group-head porto">
+          <h3>Part 2 · Porto &amp; Northern Portugal with Mitra &amp; Victor</h3>
+          <span class="day-group-sub">Sun Apr 25 – Tue May 4 · 9 Nights in Porto (Staying w/ Mitra &amp; Victor)</span>
+        </div>
+        <div class="day-list">
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 5 · Train North</div>
+              <div class="day-date">Sun, Apr 25</div>
+            </div>
+            <div>
+              <div class="day-title">Alfa Pendular High-Speed Train to Porto + Family Reunion!</div>
+              <div class="day-desc">
+                Leisurely Lisbon breakfast → board late-morning <strong>Alfa Pendular</strong> train at <strong>Lisboa Santa Apolónia → Porto Campanhã</strong> (<strong>2h45m</strong>, assigned seats, café car, Wi-Fi). Arrive early afternoon for a big reunion with <strong>Mitra &amp; Victor</strong>, unpack once for 9 full nights, and enjoy a home-cooked evening or neighborhood stroll!
+              </div>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Days 6–7 · Porto</div>
+              <div class="day-date">Mon–Tue, Apr 26–27</div>
+            </div>
+            <div>
+              <div class="day-title">Classic Porto &amp; Riverfront Adventures</div>
+              <div class="day-desc">
+                <ul>
+                  <li><strong>Historic Center:</strong> Blue-and-white azulejo murals at <strong>São Bento Station</strong>, browse <strong>Livraria Lello</strong> (book timed entry ahead), walk across the breathtaking upper deck of <strong>Dom Luís I Bridge</strong> to Vila Nova de Gaia for sunset views over Ribeira.</li>
+                  <li><strong>On the Water &amp; Gardens:</strong> 50-minute <strong>Six Bridges River Cruise</strong> on a traditional rabelo boat + afternoon exploring <strong>Jardins do Palácio de Cristal</strong> (free-roaming peacocks, playgrounds, and sweeping Douro River views).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 8 · Douro</div>
+              <div class="day-date">Wed, Apr 28</div>
+            </div>
+            <div>
+              <div class="day-title">Douro Valley Scenic Train Day Trip (with Mitra &amp; Victor)</div>
+              <div class="day-desc">
+                Take the famous <strong>Linha do Douro</strong> train right along the water from São Bento to <strong>Pinhão</strong> (~2h15m each way — sit on the right side heading east!). Admire terraced hillsides, have a long family lunch by the river, and optionally take a short 1-hour boat ride or visit a family-friendly quinta.
+              </div>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Days 9–10 · Settle In</div>
+              <div class="day-date">Thu–Fri, Apr 29–30</div>
+            </div>
+            <div>
+              <div class="day-title">Ocean Day (Matosinhos / Foz) &amp; Aram's Neighborhood Routine</div>
+              <div class="day-desc">
+                Slow down mid-trip! Ride the vintage tram out to <strong>Foz do Douro</strong> &amp; <strong>Matosinhos Beach</strong> (fresh grilled fish + boardwalk + sand time for the kids), visit <strong>Parque da Cidade</strong>, and spend relaxed everyday time in Mitra &amp; Victor's neighborhood so Aram feels completely at home with local bakeries, parks, and her upcoming routine.
+              </div>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 11 · Side Trip</div>
+              <div class="day-date">Sat, May 1</div>
+            </div>
+            <div>
+              <div class="day-title">Pick-Your-Own Northern Portugal Excursion (1 hr from Porto)</div>
+              <div class="day-desc">
+                <ul>
+                  <li><strong>Option A — Guimarães:</strong> Direct ~1h15m commuter train to Portugal's medieval birthplace — explore <strong>Guimarães Castle</strong>, Ducal Palace, and ride the Penha mountain cable car.</li>
+                  <li><strong>Option B — Aveiro &amp; Costa Nova:</strong> ~1h train south for colorful <em>moliceiro</em> canal boats, <em>ovos moles</em> sweets, and the candy-striped wooden beach houses of Costa Nova.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Days 12–13 · Wrap-Up</div>
+              <div class="day-date">Sun–Mon, May 2–3</div>
+            </div>
+            <div>
+              <div class="day-title">Unhurried Family Time, Aram's Room Setup &amp; Farewell Dinner</div>
+              <div class="day-desc">
+                Zero rushing! Revisit favorite Porto spots, check off any school/book/Portuguese-study setup for Aram with Mitra, let Taraneh &amp; Aram have plenty of cousin/grandparent hang time, and celebrate with a big family dinner Monday night.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 3: RETURN HOME -->
+      <div class="day-group">
+        <div class="day-group-head return-leg">
+          <h3>Part 3 · Smooth Return Home for Chris, Shomace &amp; Taraneh</h3>
+          <span class="day-group-sub">Tue May 4 – Wed May 5 · 1 Night at Lisbon Airport Hotel (or Fly Direct from OPO)</span>
+        </div>
+        <div class="day-list">
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 14 · Goodbye</div>
+              <div class="day-date">Tue, May 4</div>
+            </div>
+            <div>
+              <div class="day-title">Warm Send-Off in Porto → Afternoon Train to Lisbon Airport</div>
+              <div class="day-desc">
+                Enjoy a full morning in Porto with Aram, Mitra &amp; Victor (no dragging Aram to the airport!). Mid-afternoon, Chris, Shomace &amp; Taraneh take the <strong>Alfa Pendular</strong> (2h45m) directly to <strong>Lisboa Oriente</strong> (just 10 min / 3 metro stops from Lisbon Airport) and check into an airport hotel like <strong>Meliá Lisboa Aeroporto</strong> (2-minute walk to Terminal 1) for easy dinner and early sleep.
+              </div>
+            </div>
+          </div>
+
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Day 15 · Fly Home</div>
+              <div class="day-date">Wed, May 5</div>
+            </div>
+            <div>
+              <div class="day-title">Walk to Terminal 1 → Home in Portland by 11:00 AM!</div>
+              <div class="day-desc">
+                Board KLM <strong>LIS 05:00 AM → AMS → PDX</strong> (14h flat, 1 stop) and touch down in Portland at <strong>11:00 AM</strong> same day! <em>(Tip: Before booking, test <strong>KLM.us Multi-City <code>PDX → LIS // OPO → PDX</code></strong> — if an open-jaw return out of Porto prices near $991, you can skip the Tue May 4 train + airport hotel altogether!)</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 4: ARAM'S IMMERSION & REUNION -->
+      <div class="day-group">
+        <div class="day-group-head immersion">
+          <h3>Part 4 · Aram's Porto Immersion &amp; Portland Summer Reunion</h3>
+          <span class="day-group-sub">May 4 – August 2027 · Aram + Mitra &amp; Victor → Portland</span>
+        </div>
+        <div class="day-list">
+          <div class="day-row">
+            <div>
+              <div class="day-tag">May – Mid-Jun</div>
+              <div class="day-date">~7 Solo Weeks</div>
+            </div>
+            <div>
+              <div class="day-title">Aram's Immersion with Mitra &amp; Victor in Porto</div>
+              <div class="day-desc">
+                Portuguese practice, Mitra's educational projects, neighborhood life, and weekend trips around northern Portugal (9 weeks total in Europe — well under 90 days).
+              </div>
+            </div>
+          </div>
+          <div class="day-row">
+            <div>
+              <div class="day-tag">Mid/Late Jun – Aug</div>
+              <div class="day-date">Home Before Jul 1</div>
+            </div>
+            <div>
+              <div class="day-title">Mitra &amp; Aram Return to Portland → Grandpa Steve's 80th &amp; Babazia Reunion</div>
+              <div class="day-desc">
+                Mitra brings Aram back to Portland (by 1-stop KLM flight ~Jun 12–22, or cruise if Mitra finds a great crossing) in time for <strong>Grandpa Steve's 80th (Jul 1, Vancouver Island)</strong> and the <strong>July–August Portland reunion</strong> when Fariba brings Babazia (90) up from San Diego.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICAL PLAYBOOKS + ROUGH BUDGET FOR OPTION 1 -->
+      <div class="grid-2" style="margin-top:1.1rem;">
+        <div class="card">
+          <h3>🏰 Sintra with Kids Playbook</h3>
+          <ul style="padding-left:1.15rem; margin:0.35rem 0 0; font-size:0.89rem;">
+            <li><strong>Book Pena Palace weeks ahead</strong> at <a href="https://www.parquesdesintra.pt/en/" target="_blank" rel="noopener">parquesdesintra.pt ↗</a>. Your timed slot is for the <strong>palace entrance doors</strong> (not the park gate!) — arrive at the outer park gate <strong>45–60 min early</strong>.</li>
+            <li><strong>Don't walk uphill from Sintra Station</strong> (50 min steep road with no sidewalk). Hop on <strong>Bus 434</strong> right outside the station or grab a quick Uber/tuk-tuk to the Pena park gate.</li>
+            <li><strong>Buy Viva Viagem cards the afternoon before</strong> at Rossio Station to bypass morning ticket-machine queues.</li>
+            <li><strong>Pack light jackets &amp; snacks:</strong> Sintra sits in the hills and is often 10°F cooler, windier, or foggier than Lisbon.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🚆 Train &amp; Option 1 Budget Snapshot</h3>
+          <ul style="padding-left:1.15rem; margin:0.35rem 0 0; font-size:0.89rem;">
+            <li><strong>CP Alfa Pendular fare hack:</strong> Kids 4–12 get 50% off standard fares, <em>but</em> booking <strong>CP Promo tickets</strong> 5–60 days ahead on <a href="https://www.cp.pt/passageiros/en" target="_blank" rel="noopener">cp.pt ↗</a> drops seats to <strong>~€10–€15/pp</strong> for <em>everyone</em> (even cheaper than child rate!).</li>
+            <li><strong>Best stations:</strong> Depart <strong>Lisboa Santa Apolónia</strong> (downtown) on Apr 25; return to <strong>Lisboa Oriente</strong> (10 min from LIS airport) on May 4.</li>
+            <li><strong>Option 1 Rough Core Cost (Family of 4):</strong>
+              <ul>
+                <li>Flights (3 × $991 + Aram Apr→Jun RT ~$1,250–$1,370): <strong>~$4,225–$4,350</strong></li>
+                <li>Lisbon lodging (3n central family hotel/apt + 1n LIS airport): <strong>~$800–$1,100</strong> <em>(Porto lodging = $0 with Mitra &amp; Victor!)</em></li>
+                <li>CP Alfa Pendular trains (4 up + 3 back on Promo fares): <strong>~$100–$140</strong></li>
+                <li>Sintra train + Pena Palace + Quinta da Regaleira (4 ppl): <strong>~$180–$220</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -560,6 +779,10 @@
           <div class="mini-pill"><strong>Checked &amp; skipped — Madrid (MAD):</strong> $1,090 RT (pricier than Lisbon &amp; 5.5h from Porto)</div>
           <div class="mini-pill"><strong>Checked — Icelandair (PDX–KEF):</strong> Seasonal nonstop typically opens mid-May (not available late Apr)</div>
         </div>
+      </div>
+
+      <div class="callout callout-info" style="margin-top:0; margin-bottom:1rem;">
+        <strong>KLM Stopover Note:</strong> Unlike Gulf carriers or Icelandair, KLM does <strong>not</strong> offer a free multi-day stopover on cash tickets (24h+ in Amsterdam breaks the $991 through-fare). Two workarounds if you ever want a taste of Amsterdam: (1) a <strong>&lt;24-hour layover</strong> keeps the $991 cash fare (e.g., KLM's 21h50m Apr 21 itinerary includes a ~9-hour daytime AMS window, 17 min by train from downtown), or (2) <strong>Flying Blue award miles</strong> allow a genuinely free 24h–12mo stopover when booked by phone.
       </div>
 
       <div class="grid-2">
