@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spring–Summer 2027 · Amsterdam, Porto &amp; Family Reunion Planner</title>
+  <title>Portugal 2027 · Family Trip &amp; Aram's Porto Immersion</title>
   <style>
     :root {
       --bg: #f6f7f9;
       --surface: #ffffff;
-      --surface-alt: #f0f4f8;
+      --surface-alt: #f1f5f9;
       --border: #dfe5ec;
       --text: #16202a;
       --muted: #536471;
@@ -37,15 +37,16 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
+    /* Hero */
     .hero {
       background: linear-gradient(135deg, #0f2942 0%, #1e40af 52%, #0f766e 100%);
       color: #fff;
-      padding: 2.3rem 1.25rem 2.6rem;
+      padding: 2.3rem 1.25rem 2.5rem;
     }
     .hero-inner { max-width: 1060px; margin: 0 auto; }
     .eyebrow {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -61,22 +62,24 @@
       line-height: 1.15;
     }
     .hero-sub {
-      margin: 0 0 1.2rem;
-      color: rgba(255,255,255,0.88);
+      margin: 0 0 1.15rem;
+      color: rgba(255,255,255,0.9);
       font-size: 1rem;
+      max-width: 780px;
     }
     .crew-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .crew-pill {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 999px;
-      padding: 0.28rem 0.7rem;
+      padding: 0.26rem 0.7rem;
       font-size: 0.82rem;
       color: #fff;
       white-space: nowrap;
     }
     .crew-pill span { opacity: 0.82; font-size: 0.76rem; }
 
+    /* Sticky Nav */
     .sticky-nav {
       position: sticky;
       top: 0;
@@ -103,20 +106,20 @@
     }
     .nav-inner a:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
 
-    main { max-width: 1060px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-    section { margin-bottom: 2.3rem; scroll-margin-top: 64px; }
-    h2 { font-size: 1.35rem; margin: 0 0 0.85rem; letter-spacing: -0.015em; }
+    main { max-width: 1060px; margin: 0 auto; padding: 1.6rem 1.25rem 4rem; }
+    section { margin-bottom: 2.5rem; scroll-margin-top: 64px; }
+    h2 { font-size: 1.4rem; margin: 0 0 0.85rem; letter-spacing: -0.015em; }
     h3 { font-size: 1.05rem; margin: 0 0 0.45rem; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.15rem 1.25rem;
+      padding: 1.2rem 1.3rem;
       box-shadow: var(--shadow);
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 
     .badge {
       display: inline-block;
@@ -124,7 +127,7 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0.18rem 0.52rem;
+      padding: 0.18rem 0.55rem;
       border-radius: 999px;
       vertical-align: middle;
     }
@@ -135,24 +138,23 @@
     .badge-purple { background: var(--purple-soft); color: var(--purple); }
 
     .callout {
-      padding: 0.9rem 1.05rem;
+      padding: 0.95rem 1.1rem;
       border-radius: 10px;
       font-size: 0.92rem;
-      margin-top: 0.85rem;
+      margin-top: 0.9rem;
     }
     .callout-info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
     .callout-warn { background: var(--amber-soft); border-left: 4px solid var(--amber); }
     .callout-green { background: var(--teal-soft); border-left: 4px solid var(--teal); }
-    .callout-red { background: var(--red-soft); border-left: 4px solid var(--red); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 9px;
       font-weight: 600;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none !important;
@@ -164,86 +166,80 @@
     .btn-teal:hover { background: #115e59; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--surface-alt); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
 
-    /* Timeline */
-    .timeline {
-      display: grid;
-      gap: 0.55rem;
+    /* Lead Proposal Summary Strip */
+    .proposal-hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
     }
-    .tl-item {
+    .proposal-stats {
       display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 0.85rem;
-      align-items: baseline;
-      padding: 0.65rem 0.9rem;
-      border-radius: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
     }
-    .tl-item.hard { border-left-color: var(--red); }
-    .tl-item.school { border-left-color: var(--purple); }
-    .tl-item.cruise { border-left-color: var(--teal); }
-    .tl-item.reunion { border-left-color: var(--amber); }
-    .tl-date { font-weight: 800; font-size: 0.88rem; color: var(--text); white-space: nowrap; }
-    .tl-desc { font-size: 0.92rem; }
-    @media (max-width: 620px) {
-      .tl-item { grid-template-columns: 1fr; gap: 0.2rem; }
-    }
+    .stat-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .stat-val { font-size: 1.18rem; font-weight: 800; margin-top: 0.12rem; color: var(--text); }
+    .stat-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.1rem; }
 
-    /* Interactive Calculator */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.85rem;
-      padding: 0.9rem 1rem;
-      background: var(--surface-alt);
+    /* Chapter Cards for Proposed Itinerary */
+    .chapter-list { display: grid; gap: 0.85rem; }
+    .chapter {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 1rem;
-    }
-    .calc-field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-    .calc-field input, .calc-field select {
-      width: 100%;
-      padding: 0.45rem 0.6rem;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .kpi-grid {
+      border-radius: var(--radius);
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: 180px 1fr;
+      gap: 1rem;
+      align-items: start;
+      border-left: 5px solid var(--accent);
     }
-    .kpi {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem 0.9rem;
+    .chapter.porto { border-left-color: var(--teal); }
+    .chapter.douro { border-left-color: #0284c7; }
+    .chapter.lisbon { border-left-color: var(--amber); }
+    .chapter.immersion { border-left-color: var(--purple); }
+    .chap-dates { font-weight: 800; font-size: 0.94rem; color: var(--text); }
+    .chap-nights { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+    .chap-body h3 { margin: 0 0 0.35rem; font-size: 1.04rem; }
+    .chap-body ul { margin: 0.35rem 0 0; padding-left: 1.15rem; font-size: 0.92rem; }
+    .chap-body li { margin-bottom: 0.25rem; }
+    @media (max-width: 680px) {
+      .chapter { grid-template-columns: 1fr; gap: 0.4rem; }
     }
-    .kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .kpi-val { font-size: 1.35rem; font-weight: 800; margin-top: 0.15rem; }
-    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
-    .kpi.ok { background: var(--teal-soft); border-color: #99f6e4; }
-    .kpi.warn { background: var(--amber-soft); border-color: #fcd34d; }
-    .kpi.bad { background: var(--red-soft); border-color: #fca5a5; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-alt); }
+    th, td { padding: 0.65rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-alt); }
     td.num, th.num { text-align: right; white-space: nowrap; }
+    tr.highlight-row { background: #f0fdfa; }
+
+    /* Ruled out pill strip */
+    .pill-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .mini-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.7rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .mini-pill strong { color: var(--text); }
 
     /* Checklist */
     .checklist { list-style: none; padding: 0; margin: 0; }
@@ -266,13 +262,57 @@
     .checklist li.done .task-title { text-decoration: line-through; color: var(--muted); }
     .task-meta { font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+    /* Collapsible Reference Accordion */
+    details.ref-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.ref-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      user-select: none;
+    }
+    details.ref-box summary::-webkit-details-marker { display: none; }
+    details.ref-box summary .chev {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    details.ref-box[open] summary .chev { transform: rotate(180deg); }
+    .ref-content { padding: 1.2rem 1.3rem; border-top: 1px solid var(--border); }
+
+    .mini-tl { display: grid; gap: 0.45rem; }
+    .mini-tl-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0.75rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+    .mini-tl-date { font-weight: 700; color: var(--text); }
+    @media (max-width: 600px) {
+      .mini-tl-row { grid-template-columns: 1fr; gap: 0.15rem; }
+    }
 
     footer {
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 2rem;
+      margin-top: 2.2rem;
       padding-top: 1.2rem;
       border-top: 1px solid var(--border);
     }
@@ -282,678 +322,436 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">2027 Master Planning Hub · Started Dec 19, 2026</div>
-      <h1>Amsterdam, Porto &amp; Aram's Portugal Immersion</h1>
-      <p class="hero-sub">Spring–Summer 2027 · PDX → AMS → Porto · Aram's Extended Stay with Mitra &amp; Victor · Summer Family Reunion in Portland</p>
+      <div class="eyebrow">2027 Family Trip Proposal · Updated Dec 19, 2026</div>
+      <h1>Portugal 2027: Lisbon, Porto &amp; Aram's Immersion</h1>
+      <p class="hero-sub">Proposed 2-week spring trip for Chris, Shomace, Aram &amp; Taraneh — followed by Aram's ~9-week stay with Mitra &amp; Victor in Porto and our July family reunion in Portland.</p>
       <div class="crew-strip">
-        <span class="crew-pill">Chris, Shomace &amp; Taraneh <span>(~2 weeks: AMS + Porto)</span></span>
-        <span class="crew-pill">Aram (11) <span>(Up to 90 days in Porto w/ Mitra &amp; Victor)</span></span>
+        <span class="crew-pill">Chris, Shomace &amp; Taraneh <span>(2 weeks · Apr 21 – May 5)</span></span>
+        <span class="crew-pill">Aram (11) <span>(~9 weeks in Porto · Apr 21 – Jun 22)</span></span>
         <span class="crew-pill">Mitra &amp; Victor <span>(Porto hosts · Mitra brings Aram home)</span></span>
-        <span class="crew-pill">Babazia (90) &amp; Fariba <span>(Iran → San Diego → Portland in July)</span></span>
-        <span class="crew-pill">Grandpa Steve (80!) <span>(Jul 1 · Vancouver Island trip)</span></span>
-        <span class="crew-pill">Jiarui (17) <span>(AFS short stay while away · Leaves Jun 14)</span></span>
+        <span class="crew-pill">July Portland Reunion <span>(Babazia, Fariba, Mitra &amp; Grandpa Steve's 80th)</span></span>
       </div>
     </div>
   </header>
 
   <nav class="sticky-nav">
     <div class="nav-inner">
-      <a href="#timeline">2027 Anchor Timeline</a>
-      <a href="#windows">3 Departure Windows</a>
-      <a href="#calculator">90-Day Schengen Calc</a>
-      <a href="#flights">Flight Strategy</a>
-      <a href="#return">Aram &amp; Mitra Return (Cruise vs. Flight)</a>
-      <a href="#logistics">Legal, School &amp; Checklist</a>
+      <a href="#itinerary">Proposed Itinerary</a>
+      <a href="#flights">Flight Options (Live Prices)</a>
+      <a href="#return">Aram &amp; Mitra's Return</a>
+      <a href="#next-steps">Next Steps</a>
+      <a href="#reference">Constraints &amp; Paperwork</a>
     </div>
   </nav>
 
   <main>
 
-    <!-- MASTER TIMELINE -->
-    <section id="timeline">
-      <h2>2027 Hard Constraints &amp; Anchor Timeline</h2>
-      <div class="timeline">
-        <div class="tl-item school">
-          <div class="tl-date">Mar 18 – May 9</div>
-          <div class="tl-desc"><strong>Keukenhof Tulip Season &amp; Dutch Meivakantie</strong> <span class="badge badge-amber">Price Alert!</span> — Peak tulips Apr 15–25; King's Day Tue Apr 27; <strong>Dutch school break (Meivakantie) Apr 24 – May 2</strong> spikes AMS↔OPO flight prices by +$116/pp!</div>
-        </div>
-        <div class="tl-item hard">
-          <div class="tl-date">Apr 12 – Apr 16</div>
-          <div class="tl-desc"><strong>Chris's Company Work Trip</strong> <span class="badge badge-red">Hard Constraint</span> — Trip must start at least 2–3 days after returning → <strong>earliest departure: Mon, Apr 19, 2027</strong>.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Apr 19 – Mid-May</div>
-          <div class="tl-desc"><strong>2-Week Family Trip (PDX → AMS → Porto)</strong> — Chris, Shomace &amp; Taraneh return after ~14 days; Aram stays with Mitra &amp; Victor. <em>(Jiarui stays with an AFS host family during those ~2 weeks.)</em></div>
-        </div>
-        <div class="tl-item school">
-          <div class="tl-date">Tue, Jun 8</div>
-          <div class="tl-desc"><strong>PPS Last Day of 5th Grade</strong> <span class="badge badge-purple">School</span> — June 9–11 tentative storm make-up days. School/teacher approved Aram missing the tail end of 5th grade.</div>
-        </div>
-        <div class="tl-item cruise">
-          <div class="tl-date">Jun 7 – Jun 14</div>
-          <div class="tl-desc"><strong>Queen Mary 2 Westbound Crossing (Southampton → New York)</strong> <span class="badge badge-green">Best Cruise Fit!</span> — The <em>only</em> June 2027 westbound ocean crossing that lands in time for Dad's July 1 birthday! <em>(Next QM2 sailing is Jun 24 – Jul 2, arriving 1 day too late.)</em></div>
-        </div>
-        <div class="tl-item hard">
-          <div class="tl-date">Mon, Jun 14</div>
-          <div class="tl-desc"><strong>Jiarui Departs Portland for China</strong> <span class="badge badge-amber">Note</span> — Chris/Shomace/Taraneh are home long before this; if Aram flies back by Jun 12–13 she can see Jiarui off too!</div>
-        </div>
-        <div class="tl-item hard">
-          <div class="tl-date">Thu, Jul 1</div>
-          <div class="tl-desc"><strong>Grandpa Steve's 80th Birthday · Vancouver Island / Victoria Trip</strong> <span class="badge badge-red">Hard Deadline</span> — Aram must be back in Portland by late June (~Jun 25–27 latest).</div>
-        </div>
-        <div class="tl-item reunion">
-          <div class="tl-date">July – August</div>
-          <div class="tl-desc"><strong>Portland Summer Family Reunion</strong> — Fariba brings Babazia (90) from Iran → San Diego → Portland; Mitra &amp; Babazia stay with Chris &amp; Shomace for the summer!</div>
-        </div>
-        <div class="tl-item school">
-          <div class="tl-date">Mon, Aug 30 (draft)</div>
-          <div class="tl-desc"><strong>Aram Starts 6th Grade (PPS)</strong> <span class="badge badge-purple">Hard Anchor</span> — Zero 6th grade missed.</div>
-        </div>
-      </div>
-    </section>
+    <!-- 1. PROPOSED ITINERARY (FRONT AND CENTER) -->
+    <section id="itinerary">
+      <h2>Proposed Itinerary: The "Portugal-First" Plan</h2>
 
-    <!-- 3 DEPARTURE WINDOWS -->
-    <section id="windows">
-      <h2>Comparing 3 Departure Windows (Post-Apr 16 Work Trip)</h2>
-      <div class="grid-3">
-        <div class="card" style="border-top: 4px solid var(--teal);">
-          <span class="badge badge-green">Option A · Sweet Spot (Peak Tulips!)</span>
-          <h3 style="margin-top:0.4rem;">Right After Work Trip (~Apr 19–21 → May 3–5)</h3>
-          <ul style="padding-left:1.1rem; margin:0.45rem 0 0; font-size:0.9rem;">
-            <li><strong>Buffer after work trip:</strong> 3–5 days at home to repack after returning Apr 16.</li>
-            <li><strong>Aram's stay:</strong> <strong>48 days</strong> (if taking Jun 7 QM2) or <strong>64–67 days</strong> (flying home Jun 22–25) — huge margin under the 90-day Schengen limit!</li>
-            <li><strong>School impact:</strong> Aram misses ~7 weeks of 5th grade; Taraneh misses 2 weeks of 2nd grade.</li>
-            <li><strong>Perks:</strong> Hits <strong>peak Amsterdam tulip bloom</strong> (Apr 20–24) and leaves AMS for Porto <em>before</em> King's Day (Apr 27) hotel spikes!</li>
-          </ul>
+      <div class="proposal-hero">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+          <span class="badge badge-green">Lead Proposal</span>
+          <span class="badge badge-blue">Wed Apr 21 – Wed May 5, 2027</span>
         </div>
-
-        <div class="card" style="border-top: 4px solid var(--accent);">
-          <span class="badge badge-blue">Option B · Full Week Recovery Buffer</span>
-          <h3 style="margin-top:0.4rem;">Late April (~Apr 24–25 → May 8–9)</h3>
-          <ul style="padding-left:1.1rem; margin:0.45rem 0 0; font-size:0.9rem;">
-            <li><strong>Buffer after work trip:</strong> Full 8–9 days home after Apr 16.</li>
-            <li><strong>Aram's stay:</strong> <strong>43 days</strong> (to Jun 6 for QM2) or <strong>59–62 days</strong> (flying home Jun 22–25).</li>
-            <li><strong>School impact:</strong> Aram misses ~6 weeks of 5th grade; Taraneh misses 2 weeks of 2nd grade.</li>
-            <li><strong>Perks / Watch-out:</strong> Still catches Keukenhof before May 9 close! <em>Note: Tue Apr 27 is King's Day in Amsterdam (super festive, book AMS hotel early or start in Porto first!).</em></li>
-          </ul>
-        </div>
-
-        <div class="card" style="border-top: 4px solid var(--amber);">
-          <span class="badge badge-amber">Option C · Minimal 5th Grade Missed</span>
-          <h3 style="margin-top:0.4rem;">Early May (~May 2–9 → May 16–23)</h3>
-          <ul style="padding-left:1.1rem; margin:0.45rem 0 0; font-size:0.9rem;">
-            <li><strong>Aram's stay:</strong> ~30–35 days (if taking Jun 7 QM2) or <strong>45–54 days</strong> (flying home Jun 22–25).</li>
-            <li><strong>School impact:</strong> Aram misses only <strong>~4–5 weeks</strong> of 5th grade.</li>
-            <li><strong>Flights:</strong> May fares climb toward summer peak (~$1,100–$1,500+ RT on KLM); Condor PDX↔FRA seasonal nonstop opens May 1.</li>
-            <li><strong>Weather:</strong> Warmest Porto weather; Keukenhof closes May 9.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE 90-DAY SCHENGEN CALCULATOR -->
-    <section id="calculator">
-      <h2>Interactive 90-Day Schengen &amp; School-Days Calculator</h2>
-      <div class="card">
-        <p style="margin:0 0 0.85rem; font-size:0.9rem; color:var(--muted);">
-          Schengen counts <strong>both</strong> the day you enter Europe (AMS) and the day you exit Schengen (e.g., flying OPO → London for QM2, or flying OPO → US). Earliest departure is <strong>Mon, Apr 19, 2027</strong> (after Chris's Apr 12–16 work trip).
+        <h3 style="font-size:1.22rem; margin:0 0 0.4rem;">Fly 1-Stop KLM into Lisbon ($991 RT) + Scenic Train to Porto</h3>
+        <p style="margin:0; font-size:0.94rem; color:var(--muted);">
+          Instead of paying a ~$2,500 family premium to break the trip in Amsterdam during peak Dutch tulip/school-break week, fly the <strong>exact same KLM Portland–Amsterdam Dreamliner</strong> all the way through to <strong>Lisbon</strong> for <strong>$991 RT</strong> — then connect Lisbon and Porto via Portugal's smooth <strong>2h45m Alfa Pendular high-speed train</strong> (~$25–$35/adult, 50% off for kids). You get a world-class second city (Lisbon &amp; Sintra's fairytale castles) with zero intra-Europe flights!
         </p>
-        <div class="calc-grid">
-          <div class="calc-field">
-            <label for="presetWin">Quick Preset</label>
-            <select id="presetWin">
-              <option value="custom">Custom Dates</option>
-              <option value="apr19_fly" selected>Apr 19 + Fly Home (Leave Apr 19, Exit Jun 22)</option>
-              <option value="apr19_qm2">Apr 19 + QM2 Cruise (Leave Apr 19, Exit Jun 6)</option>
-              <option value="apr25_fly">Apr 25 + Fly Home (Leave Apr 25, Exit Jun 22)</option>
-              <option value="apr25_qm2">Apr 25 + QM2 Cruise (Leave Apr 25, Exit Jun 6)</option>
-              <option value="may_fly">Early May + Fly Home (Leave May 2, Exit Jun 24)</option>
-            </select>
+
+        <div class="proposal-stats">
+          <div class="stat-box">
+            <div class="stat-label">Family 2-Week Trip</div>
+            <div class="stat-val">Apr 21 – May 5</div>
+            <div class="stat-sub">13 nights in Portugal · 5-day buffer after work trip</div>
           </div>
-          <div class="calc-field">
-            <label for="depPdx">Leave Portland (PDX)</label>
-            <input type="date" id="depPdx" value="2027-04-19" />
+          <div class="stat-box">
+            <div class="stat-label">Main Flight (Live)</div>
+            <div class="stat-val" style="color:var(--teal);">$991 RT / pp</div>
+            <div class="stat-sub">KLM 1-stop via AMS · 14h flat each way!</div>
           </div>
-          <div class="calc-field">
-            <label for="retFam">Chris/Shomace/Taraneh Return</label>
-            <input type="date" id="retFam" value="2027-05-03" />
+          <div class="stat-box">
+            <div class="stat-label">Savings vs. AMS Stop</div>
+            <div class="stat-val" style="color:var(--teal);">~$2,200–$2,500</div>
+            <div class="stat-sub">For the family of 4 vs. PDX↔AMS + AMS↔OPO</div>
           </div>
-          <div class="calc-field">
-            <label for="exitSchengen">Aram Exits Schengen (OPO)</label>
-            <input type="date" id="exitSchengen" value="2027-06-22" />
+          <div class="stat-box">
+            <div class="stat-label">Aram's Portugal Stay</div>
+            <div class="stat-val">~9 Weeks</div>
+            <div class="stat-sub">Apr 22 → mid/late June (home before Jul 1)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter-list">
+        <div class="chapter lisbon">
+          <div>
+            <div class="chap-dates">Wed Apr 21 – Sun Apr 25</div>
+            <div class="chap-nights">3 nights · Lisbon &amp; Sintra</div>
+          </div>
+          <div class="chap-body">
+            <h3>Chapter 1: Kick Off in Lisbon &amp; Sintra (Jet-Lag Warmup)</h3>
+            <ul>
+              <li><strong>Wed Apr 21:</strong> Depart Portland on KLM (12:55 PM) → quick single connection in Amsterdam → land Lisbon Thu Apr 22 at 10:55 AM (14h flat).</li>
+              <li><strong>Thu Apr 22 – Sat Apr 24:</strong> Shake off jet lag in sunny <strong>Lisbon</strong> — yellow Tram 28, Alfama viewpoints, Pastéis de Belém, and the <strong>Oceanário de Lisboa</strong> (one of the best aquariums in the world for Taraneh &amp; Aram).</li>
+              <li><strong>Day Trip to Sintra:</strong> 40-min commuter train to Pena Palace (colorful hilltop fairytale castle) &amp; Quinta da Regaleira's spiral initiation well — huge hit with 7- and 11-year-olds.</li>
+            </ul>
           </div>
         </div>
 
-        <div class="kpi-grid" id="calcOutput"></div>
+        <div class="chapter porto">
+          <div>
+            <div class="chap-dates">Sun Apr 25 – Sun May 2</div>
+            <div class="chap-nights">7 nights · Porto with Mitra &amp; Victor</div>
+          </div>
+          <div class="chap-body">
+            <h3>Chapter 2: Scenic Train North &amp; Settle into Porto</h3>
+            <ul>
+              <li><strong>Sun Apr 25:</strong> Hop the <strong>Alfa Pendular</strong> train from Lisbon Santa Apolónia → Porto Campanhã (2h45m, assigned seats, café car) → reunion with <strong>Mitra &amp; Victor</strong>!</li>
+              <li><strong>Porto Favorites:</strong> Ribeira riverfront, walking the upper deck of Dom Luís I Bridge, Six Bridges boat ride, Livraria Lello, São Bento azulejo tiles, Matosinhos beach &amp; grilled fish, and hanging out in Mitra &amp; Victor's neighborhood.</li>
+              <li><strong>Settling Aram In:</strong> A full week together lets Aram get completely comfortable with her room, neighborhood, local parks/cafés, and Mitra's daily routine before mom, dad, and Taraneh head home.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter douro">
+          <div>
+            <div class="chap-dates">During Porto Week</div>
+            <div class="chap-nights">2–3 easy side trips</div>
+          </div>
+          <div class="chap-body">
+            <h3>Chapter 3: Northern Portugal Day Trips (with Mitra &amp; Victor)</h3>
+            <ul>
+              <li><strong>Douro Valley:</strong> Ride the iconic Linha do Douro riverfront train from São Bento to Pinhão — terraced vineyards, river views, and a relaxed family lunch.</li>
+              <li><strong>Guimarães or Aveiro:</strong> Easy ~1h train/drive to medieval <strong>Guimarães Castle</strong> (birthplace of Portugal) or <strong>Aveiro's</strong> canals &amp; candy-striped Costa Nova beach houses.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter immersion">
+          <div>
+            <div class="chap-dates">May 3 – Late June</div>
+            <div class="chap-nights">~7 more weeks · Aram in Porto</div>
+          </div>
+          <div class="chap-body">
+            <h3>Chapter 4: Home for Chris/Shomace/Taraneh · Aram's Immersion &amp; Reunion</h3>
+            <ul>
+              <li><strong>Mon May 3 – Wed May 5 (Return):</strong> Chris, Shomace &amp; Taraneh either ride the train back to Lisbon (1 final night near LIS for the Wed May 5 KLM flight home, landing PDX 11:00 AM) — <em>OR</em> book an <strong>open-jaw ticket (<code>PDX → LIS // OPO → PDX</code>)</strong> to fly home straight out of Porto!</li>
+              <li><strong>May – Mid-June:</strong> Aram's immersion stay with Mitra &amp; Victor (Portuguese practice, Mitra's educational projects, local life — zero rush).</li>
+              <li><strong>Mid/Late June (by ~Jun 22–25):</strong> Mitra &amp; Aram travel back to Portland together (flight or cruise) in time for <strong>Grandpa Steve's 80th birthday (Jul 1, Vancouver Island)</strong> and the <strong>July–August Portland reunion</strong> when Fariba brings Babazia (90) up from San Diego.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Why putting Lisbon FIRST (Apr 22–25) works so well:</strong> You spend the final 9–10 days right in Porto with Mitra, Victor, and Aram — so you don't have to leave Aram behind 4 days early to go sightsee! Better yet, check <strong>KLM.us Multi-City (<code>PDX → LIS</code> outbound, <code>OPO → PDX</code> return)</strong>: if it prices near the $991 RT fare, you only ride the Lisbon→Porto train <em>once</em> and fly straight home from Porto.
       </div>
     </section>
 
-    <!-- FLIGHT STRATEGY -->
+    <!-- 2. FLIGHT OPTIONS COMPARISON (LIVE PRICES) -->
     <section id="flights">
-      <h2>Flight Strategy: PDX → Amsterdam → Porto (and Aram's One-Way!)</h2>
+      <h2>Flight Options Compared: Beyond Amsterdam</h2>
+      <p style="margin:0 0 0.9rem; font-size:0.93rem; color:var(--muted);">
+        You asked whether Amsterdam is an over-complicated way to get from PDX to Porto. <strong>Live Dec 19, 2026 fares confirm it:</strong> because KLM charges a hefty nonstop hub premium to <em>end</em> your trip in Amsterdam (<strong>$1,398 RT</strong>), flying <em>through</em> Amsterdam on the very same KLM plane to Lisbon (<strong>$991</strong>) or London (<strong>$956</strong>) is <strong>$400–$440/person cheaper</strong> — before you even add the separate Amsterdam↔Porto flight!
+      </p>
 
       <div class="card" style="margin-bottom:1rem;">
-        <h3>Current Live Flight Prices (Checked Dec 19, 2026)</h3>
-        <p style="margin:0 0 0.7rem; font-size:0.88rem; color:var(--muted);">
-          Live economy fares pulled Dec 19, 2026 (USD per person, carry-on/personal item baseline unless noted). <em>Why ~$1,400 vs. ~$600 in January?</em> January is winter off-season, whereas late April–May is peak Dutch tulip season + spring Europe shoulder.
-        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Leg / Route</th>
+                <th>Strategy / Routing</th>
                 <th>Dates Checked</th>
-                <th>Live Price / Person</th>
-                <th>Airlines &amp; Notes</th>
+                <th class="num">Live Fare / pp</th>
+                <th class="num">Est. Family of 4<br><span style="font-weight:400; text-transform:none;">(incl. Aram's Jun return)</span></th>
+                <th>Travel Time, Tradeoffs &amp; Verdict</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>PDX ↔ AMS Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Mid-week (Wed)</span></td>
-                <td>Wed Apr 21 – Wed May 5<br>Wed May 5 – Wed May 19</td>
-                <td class="num"><strong>$1,398</strong></td>
-                <td><strong>KLM Nonstop</strong> (KL616/615, ~9h20m–9h55m; saves $64/pp vs. Mon/Sun).</td>
-              </tr>
-              <tr>
-                <td><strong>PDX ↔ AMS Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Mon / Sun</span></td>
-                <td>Mon Apr 19 – Mon May 3<br>Sun Apr 25 – Sun May 9</td>
-                <td class="num"><strong>$1,462</strong></td>
-                <td><strong>KLM Nonstop</strong> (no Tuesday nonstop on KL616).</td>
-              </tr>
-              <tr>
-                <td><strong>PDX ↔ AMS Budget (2-stop RT)</strong></td>
-                <td>Apr 19 – May 3</td>
-                <td class="num"><strong>$881 – $898</strong></td>
-                <td>2 stops via NYC + Oslo/Copenhagen (~18–21h). Saves ~$517/pp vs. nonstop!</td>
-              </tr>
-              <tr>
-                <td><strong>PDX → AMS One-Way (Aram)</strong></td>
-                <td>Mon Apr 19</td>
-                <td class="num"><strong>$378 – $484</strong> <span style="font-size:0.78rem; color:var(--muted);">(2-stop)</span><br><strong>$735 – $793</strong> <span style="font-size:0.78rem; color:var(--muted);">(1-stop)</span></td>
-                <td>1-stop = Alaska+KLM via NYC. <em>Nonstop KLM cash OW is ~$1,200+ — use Flying Blue miles or open-jaw RT if Aram flies home!</em></td>
-              </tr>
-              <tr>
-                <td><strong>AMS ↔ OPO Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">During Dutch Meivakantie</span></td>
-                <td>Apr 23 – May 2</td>
-                <td class="num"><strong style="color:var(--amber);">$362 RT</strong><br><span style="font-size:0.78rem; color:var(--muted);">($234 one-way)</span></td>
-                <td><strong>Transavia / KLM Direct</strong> (~2h45m). Inflated by Dutch school break (Apr 24–May 2)!</td>
-              </tr>
-              <tr>
-                <td><strong>AMS ↔ OPO Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Post-Meivakantie (May)</span></td>
-                <td>May 8 – May 18</td>
-                <td class="num"><strong style="color:var(--teal);">$246 RT</strong><br><span style="font-size:0.78rem; color:var(--muted);">(~$123/leg)</span></td>
-                <td><strong>Transavia Direct</strong> (~2h45m). Saves <strong>$116/pp</strong> (~$400+ for 4) vs. late April!</td>
-              </tr>
-              <tr>
-                <td><strong>Benchmark: PDX ↔ OPO (1-stop RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Skip AMS stopover</span></td>
-                <td>Apr 19–May 3 / May 5–19</td>
-                <td class="num"><strong>$1,309 – $1,430</strong></td>
-                <td>Alaska + TAP via BOS/NYC (~15–19h). PDX↔LIS 1-stop is similar ($1,355).</td>
-              </tr>
-              <tr>
-                <td><strong>Mitra Return: OPO ↔ PDX (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Summer in Portland (Jun–Aug)</span></td>
-                <td>Jun 22 – Aug 25</td>
-                <td class="num"><strong style="color:var(--teal);">$1,137 – $1,237</strong></td>
-                <td><strong>KLM 1-stop via AMS (14h flat!)</strong> — covers bringing Aram in Jun &amp; Mitra returning to Porto in Aug!</td>
-              </tr>
-              <tr>
-                <td><strong>Aram Flight Return: OPO → PDX (OW)</strong></td>
-                <td>Jun 13 – Jun 22</td>
-                <td class="num"><strong>$698 – $851</strong> <span style="font-size:0.78rem; color:var(--muted);">(1-stop)</span><br><strong>$446 – $616</strong> <span style="font-size:0.78rem; color:var(--muted);">(budget)</span></td>
-                <td>1-stop KLM+Alaska via NYC (~16h30m) or TAP+Alaska. <em>Or $0 extra if on an open-jaw RT from PDX!</em></td>
-              </tr>
-              <tr>
-                <td><strong>Post-QM2 Leg: JFK → PDX (OW)</strong></td>
-                <td>Tue Jun 15</td>
-                <td class="num"><strong style="color:var(--teal);">$168 – $219</strong></td>
-                <td><strong>Nonstop</strong> (~6h09m) after Queen Mary 2 arrives Brooklyn Jun 14.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout callout-info">
-          <strong>4-Person Outbound + 3-Person Return Rough Flight Total (Live Dec 2026 Fares):</strong>
-          <ul style="margin:0.35rem 0 0; padding-left:1.15rem;">
-            <li><strong>KLM Nonstop via Amsterdam (Mid-week May 5–19, post-Meivakantie):</strong> 3 × ($1,398 + $246) + Aram (~$1,398 open-jaw RT incl. June home + $123 OW) ≈ <strong>$6,450</strong> *(includes Aram's flight home!)* — or <strong>~$5,800–$6,000</strong> if Aram uses Flying Blue miles/1-stop OW.</li>
-            <li><strong>KLM Nonstop via Amsterdam (Apr 21–May 5, peak tulips + Meivakantie):</strong> adds ~$350–$450 total on the AMS↔OPO leg (~<strong>$6,800–$6,900</strong> incl. Aram's June return).</li>
-            <li><strong>2-Stop Budget Alternative (Apr 19–May 3):</strong> 3 × $881 + Aram $375 OW + Euro hops ≈ <strong>$4,000–$4,400</strong> (saves ~$2,000+ if willing to trade nonstop comfort for 2 stops!).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:1rem;">
-        <div class="card">
-          <h3>1. The KLM PDX ↔ AMS Nonstop + Euro Hop</h3>
-          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.92rem;">
-            <li><strong>Transatlantic leg:</strong> KLM Flight <strong>KL616 / KL615</strong> (Boeing 787 Dreamliner, ~9h35m nonstop!). Operates 3–4×/wk in winter and expands to <strong>5×/wk in late March (summer schedule)</strong>.</li>
-            <li><strong>Typical cash RT (3 tickets: Chris, Shomace, Taraneh):</strong> ~$950–$1,150/pp in March, ~$1,000–$1,350 in April, ~$1,100–$1,500+ in May. <em>(Winter January promos hit ~$600–$700, spring is shoulder/tulip pricing.)</em></li>
-            <li><strong>Amsterdam → Porto hop (AMS ↔ OPO, ~2h45m nonstop):</strong> <strong>Transavia</strong>, <strong>easyJet</strong>, and <strong>KLM</strong> run multiple daily nonstops. Typical fares: <strong>~$150–$260 RT</strong> (~$75–$130 one-way for Aram), plus bag fees on Transavia/easyJet.</li>
-            <li><strong>Connection safety tip:</strong> Because you actually <em>want</em> to visit Amsterdam, spend <strong>3–4 nights in Amsterdam first</strong> (recover from jet lag + Keukenhof tulips + canal boat!) before taking the separate AMS → OPO flight. On the return for Chris/Shomace/Taraneh, fly OPO → AMS the afternoon <strong>before</strong> KL615 (stay 1 night at Schiphol/Amsterdam) OR book an open-jaw single ticket (<code>PDX → AMS // OPO → PDX</code>) so your return connection is airline-protected!</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>2. Solving Aram's One-Way Ticket Trap</h3>
-          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.92rem;">
-            <li><strong>The Trap:</strong> On legacy carriers like KLM/Delta, a <strong>cash one-way</strong> PDX → AMS ticket often prices at <strong>$1,200–$2,000+</strong> — <em>more</em> than a round-trip!</li>
-            <li><strong>Hack #1 — Flying Blue Award + FREE Amsterdam Stopover:</strong> If you have transferable points (Chase, Amex, Capital One, Bilt → Air France/KLM Flying Blue), one-way economy awards PDX → AMS → OPO often start around <strong>20k–25k miles + ~$100</strong>, AND Flying Blue lets you add a <strong>free multi-day Amsterdam stopover</strong> on the same ticket by calling <code>1-800-375-8723</code>!</li>
-            <li><strong>Hack #2 — Icelandair One-Way (PDX → KEF → AMS/LIS):</strong> Unlike KLM/Delta, Icelandair prices one-ways reasonably (often ~$400–$550 one-way to AMS), though it's 1-stop in Reykjavik (and note Aram would be on a different flight than the rest of the family unless everyone flies Icelandair).</li>
-            <li><strong>Hack #3 — Cheap Round-Trip + Cancel/Credit Return (or Open Return):</strong> Sometimes buying Aram a standard KLM round-trip (e.g., $950) is hundreds cheaper than a cash one-way ($1,600+) — or booking her return leg for mid-June (OPO → PDX) if she ends up flying home with Mitra instead of cruising!</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Pre-Filled Live Search Links (Open Directly in Your Browser)</h3>
-        <p style="margin:0 0 0.7rem; font-size:0.88rem; color:var(--muted);">
-          Tip: On Google Flights, click the <strong>Departure Date</strong> box to open the full 2-month <strong>Date Grid / Price Graph</strong> and toggle <strong>Track Prices</strong> for KLM's PDX–AMS nonstop!
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Route / Purpose</th>
-                <th>Target Window</th>
-                <th>Direct Search Links</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>PDX ↔ AMS Nonstop (3 RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Chris, Shomace, Taraneh</span></td>
-                <td>Apr 19+ · Late Apr · Early May</td>
+              <tr class="highlight-row">
                 <td>
-                  <a class="btn btn-primary" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Nonstop+flights+from+PDX+to+AMS+on+2027-04-19+through+2027-05-03" target="_blank" rel="noopener">Google Flights (Apr 19–May 3) ↗</a>
-                  <a class="btn btn-primary" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Nonstop+flights+from+PDX+to+AMS+on+2027-04-25+through+2027-05-09" target="_blank" rel="noopener">Google Flights (Apr 25–May 9) ↗</a>
-                  <a class="btn btn-outline" href="https://www.klm.us/" target="_blank" rel="noopener">KLM.us ↗</a>
+                  <span class="badge badge-green">Best Overall Value</span><br>
+                  <strong>1. KLM 1-Stop to Lisbon + Train to Porto</strong><br>
+                  <span style="font-size:0.8rem; color:var(--muted);">PDX → AMS → LIS + Alfa Pendular train</span>
+                </td>
+                <td>Wed Apr 21 – Wed May 5</td>
+                <td class="num">
+                  <strong style="color:var(--teal); font-size:1.05rem;">$991 RT</strong><br>
+                  <span style="font-size:0.78rem; color:var(--muted);">+ ~$50–$70 RT train</span>
+                </td>
+                <td class="num"><strong>~$4,350 – $4,650</strong></td>
+                <td>
+                  <strong>14h flat both ways</strong>, single KLM ticket, carry-on included! Includes Lisbon + Sintra without any extra flights. <em>Watch-out:</em> the $991 return departs LIS at 05:00 AM (easy with an airport hotel night, or check KLM open-jaw returning from OPO).
                 </td>
               </tr>
               <tr>
-                <td><strong>PDX → AMS One-Way (Aram)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Compare cash OW vs. Flying Blue miles</span></td>
-                <td>Same outbound date (Apr 19+)</td>
                 <td>
-                  <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=One+way+flights+from+PDX+to+AMS+on+2027-04-19" target="_blank" rel="noopener">Google Flights OW (Apr 19) ↗</a>
-                  <a class="btn btn-outline" href="https://www.icelandair.com/" target="_blank" rel="noopener">Icelandair ↗</a>
+                  <span class="badge badge-blue">Simplest to Porto</span><br>
+                  <strong>2. 1-Stop Straight into Porto (OPO)</strong><br>
+                  <span style="font-size:0.8rem; color:var(--muted);">Alaska + TAP via JFK or BOS</span>
+                </td>
+                <td>Apr 22–May 6<br>Apr 21–May 5</td>
+                <td class="num">
+                  <strong>$1,174 – $1,265 RT</strong><br>
+                  <span style="font-size:0.78rem; color:var(--muted);">Aram Apr–Jun: $1,225–$1,368</span>
+                </td>
+                <td class="num"><strong>~$4,750 – $5,150</strong></td>
+                <td>
+                  <strong>15h20m–16h11m</strong> straight into Porto with zero train transfers — Mitra &amp; Victor pick you up at OPO. <em>Note:</em> Kiwi's cheapest pairs are self-transfers; also check <strong>KLM.us directly</strong> for single-ticket 1-stop <code>PDX → AMS → OPO</code>!
                 </td>
               </tr>
               <tr>
-                <td><strong>AMS ↔ OPO (Euro Leg)</strong><br><span style="font-size:0.8rem; color:var(--muted);">3 RT + 1 OW · Nonstop ~2h45m</span></td>
-                <td>After 3–4 nights in AMS</td>
                 <td>
-                  <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Nonstop+flights+from+AMS+to+OPO+on+2027-04-23+through+2027-05-02" target="_blank" rel="noopener">Google Flights AMS–OPO ↗</a>
-                  <a class="btn btn-outline" href="https://www.transavia.com/" target="_blank" rel="noopener">Transavia ↗</a>
-                  <a class="btn btn-outline" href="https://www.easyjet.com/" target="_blank" rel="noopener">easyJet ↗</a>
+                  <span class="badge badge-purple">Best 2nd-Country Stopover</span><br>
+                  <strong>3. London Stopover + Porto</strong><br>
+                  <span style="font-size:0.8rem; color:var(--muted);">KLM PDX↔LHR ($956) + easyJet/TAP LGW↔OPO ($168)</span>
+                </td>
+                <td>Apr 21 – May 5</td>
+                <td class="num">
+                  <strong>~$1,124 RT</strong><br>
+                  <span style="font-size:0.78rem; color:var(--muted);">($956 + $168)</span>
+                </td>
+                <td class="num"><strong>~$4,700 – $5,050</strong></td>
+                <td>
+                  If you really want a second European capital, <strong>London beats Amsterdam by ~$520–$635/pp (~$2,000+ for 4!)</strong>. 12h05m PDX→LHR (or check BA nonstop on ba.com). Kid-friendly, English-speaking, no Dutch school-break spike. <em>Requires ~£16 UK ETA.</em>
                 </td>
               </tr>
               <tr>
-                <td><strong>Benchmark: PDX ↔ OPO (1-stop)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Compare against separate AMS+OPO tickets</span></td>
-                <td>Late April (~14 days)</td>
                 <td>
-                  <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Flights+from+PDX+to+OPO+on+2027-04-19+through+2027-05-03" target="_blank" rel="noopener">Google Flights PDX–OPO ↗</a>
-                  <a class="btn btn-outline" href="https://www.flytap.com/" target="_blank" rel="noopener">TAP Air Portugal ↗</a>
+                  <span class="badge badge-amber">Lowest Cash Fare</span><br>
+                  <strong>4. Budget 2-Stop Direct to Porto (May)</strong><br>
+                  <span style="font-size:0.8rem; color:var(--muted);">American Airlines via DFW/PHL &amp; MAD</span>
+                </td>
+                <td>May 5 – May 19</td>
+                <td class="num">
+                  <strong>$898 RT</strong><br>
+                  <span style="font-size:0.78rem; color:var(--muted);">Incl. carry-on + 1 bag!</span>
+                </td>
+                <td class="num"><strong>~$3,800 – $4,100</strong></td>
+                <td>
+                  <strong>17h50m out / 21h39m back</strong>, single AA itinerary straight into OPO with checked bag included! Great budget option if you shift departure to early May and don't mind 2 stops. <em>(Air Canada 2-stop PDX↔LIS Apr 21–May 5 is also $923.)</em>
                 </td>
               </tr>
               <tr>
-                <td><strong>Mitra &amp; Aram Return (June 2027)</strong><br><span style="font-size:0.8rem; color:var(--muted);">OPO → PDX flight vs. post-QM2 JFK → PDX</span></td>
-                <td>Jun 12–25, 2027</td>
                 <td>
-                  <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=One+way+flights+from+OPO+to+PDX+on+2027-06-15" target="_blank" rel="noopener">OPO → PDX (Jun 15) ↗</a>
-                  <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Nonstop+one+way+flights+from+JFK+to+PDX+on+2027-06-15" target="_blank" rel="noopener">JFK → PDX post-QM2 (Jun 15) ↗</a>
+                  <span class="badge badge-red">Priciest in Spring</span><br>
+                  <strong>5. Original Idea: Amsterdam + Porto</strong><br>
+                  <span style="font-size:0.8rem; color:var(--muted);">KLM Nonstop PDX↔AMS ($1,398) + Transavia AMS↔OPO</span>
+                </td>
+                <td>Apr 21–May 5<br>May 5–May 19</td>
+                <td class="num">
+                  <strong>$1,644 – $1,760 RT</strong><br>
+                  <span style="font-size:0.78rem; color:var(--muted);">($1,398 + $246–$362)</span>
+                </td>
+                <td class="num"><strong>~$6,450 – $6,900</strong></td>
+                <td>
+                  <strong>~$2,000–$2,500 more</strong> than Lisbon+Porto or London+Porto! Late April hits peak tulip + Dutch <em>Meivakantie</em> school-break pricing. Only worth doing if Amsterdam is a true must-see <strong>or booked with Flying Blue miles + free stopover</strong>.
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
 
-    <!-- ARAM & MITRA RETURN: CRUISE VS FLIGHT -->
-    <section id="return">
-      <h2>Aram &amp; Mitra's Return (June 2027): Cruise Ship vs. Flight</h2>
-
-      <div class="callout callout-warn" style="margin-top:0; margin-bottom:1rem;">
-        <strong>Key Cruise Timing Note for Mitra:</strong> Super-cheap westbound "repositioning" cruises from Europe → US (often <strong>$400–$800/pp</strong> on MSC, Costa, Norwegian, or Holland America — likely what Mitra &amp; Victor have scored in the past!) run overwhelmingly in <strong>October–November</strong>. In spring, ships reposition <em>eastbound</em> (US → Europe). In <strong>June 2027</strong>, Cunard's <strong>Queen Mary 2</strong> is the main scheduled westbound crossing — still worth having Mitra check her favorite cruise brokers/alerts in case an unusual late-May/June bargain crossing pops up!
+        <div class="pill-strip">
+          <div class="mini-pill"><strong>Checked &amp; skipped — Seattle (SEA):</strong> $1,011–$1,151 RT (no cheaper than PDX's $991!)</div>
+          <div class="mini-pill"><strong>Checked &amp; skipped — SFO TAP Nonstop:</strong> $1,432 + PDX–SFO (~$1,600+ total)</div>
+          <div class="mini-pill"><strong>Checked &amp; skipped — Madrid (MAD):</strong> $1,090 RT (pricier than Lisbon &amp; 5.5h from Porto)</div>
+          <div class="mini-pill"><strong>Checked — Icelandair (PDX–KEF):</strong> Seasonal nonstop typically opens mid-May (not available late Apr)</div>
+        </div>
       </div>
 
       <div class="grid-2">
-        <div class="card" style="border-top: 4px solid var(--teal);">
-          <span class="badge badge-green">Option 1 · Epic Ocean Liner Experience</span>
-          <h3 style="margin-top:0.4rem;">Cunard Queen Mary 2 · Jun 7 – Jun 14, 2027</h3>
-          <ul style="padding-left:1.15rem; margin:0.45rem 0 0; font-size:0.91rem;">
-            <li><strong>Voyage M713B (7 nights, 0 stops):</strong> Departs <strong>Southampton, UK</strong> afternoon of <strong>Mon Jun 7</strong> → arrives <strong>New York (Brooklyn) Mon Jun 14, 2027</strong>.</li>
-            <li><strong>Why NOT the later QM2 sailing?</strong> Voyage M716 departs Jun 24 and arrives NYC <strong>July 2</strong> — misses Grandpa Steve's July 1 80th birthday!</li>
-            <li><strong>Estimated Total Cost (2 people: Mitra + Aram):</strong>
-              <ul>
-                <li>QM2 Inside Stateroom: <strong>~$1,429–$1,579/pp</strong> (~$3,000–$3,200 for 2, incl. meals &amp; kids' club!) *(Oceanview ~$3,269/pp; Balcony ~$3,489/pp)*</li>
-                <li>Porto (OPO) → London (LGW/LHR/STN) on Jun 5–6: <strong>~$50–$100/pp</strong> + 1 hotel night + London→Southampton transfer (~$150–$250)</li>
-                <li>UK ETA (required for US citizens entering UK): ~£10–£16/pp</li>
-                <li>NYC (JFK/EWR) → Portland (PDX) nonstop Jun 15: <strong>~$200–$300/pp</strong> (+ 1–2 nights in NYC if they want to sightsee!)</li>
-                <li><strong>All-in estimate (2 people): ~$3,900–$4,600</strong> — super memorable grandmother/granddaughter adventure, though not cheaper than flying in June.</li>
-              </ul>
-            </li>
+        <div class="card">
+          <h3>Quick Ticket Tip for Aram (Avoid the One-Way Trap)</h3>
+          <p style="margin:0; font-size:0.9rem;">
+            Legacy airlines often charge <em>more</em> for a one-way transatlantic flight ($1,200+) than a round-trip. Two easy ways around it:
+          </p>
+          <ul style="margin:0.45rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+            <li><strong>If Aram flies home with Mitra in June:</strong> Book Aram a standard long-stay round-trip (<code>Apr 21 → Jun 22</code>, live at <strong>$1,225–$1,368</strong> 1-stop, or check KLM.us for <code>PDX → LIS // OPO → PDX</code>!).</li>
+            <li><strong>If Mitra finds a cruise (so Aram needs a true one-way):</strong> Use <strong>Air France/KLM Flying Blue miles</strong> (transferable from Chase/Amex/CapOne/Bilt — typically 20k–25k miles + ~$100 one-way, and even allows a free Amsterdam stopover!).</li>
           </ul>
-          <div class="btn-row">
-            <a class="btn btn-teal" href="https://www.cunard.com/en-us/find-a-cruise" target="_blank" rel="noopener">Check Cunard QM2 Jun 7, 2027 ↗</a>
-          </div>
         </div>
 
-        <div class="card" style="border-top: 4px solid var(--accent);">
-          <span class="badge badge-blue">Option 2 · Simpler, Cheaper &amp; Flexible Dates</span>
-          <h3 style="margin-top:0.4rem;">Fly Direct (1-Stop) Porto → Portland</h3>
-          <ul style="padding-left:1.15rem; margin:0.45rem 0 0; font-size:0.91rem;">
-            <li><strong>Routes:</strong> OPO → AMS → PDX (KLM!), OPO → LIS/SFO → PDX (TAP + Alaska/United), or OPO → LHR → PDX (British Airways).</li>
-            <li><strong>Flexible return date:</strong> Any day from <strong>Jun 12 to Jun 25, 2027</strong> (within Aram's 90-day Schengen limit!). Returning by <strong>Jun 12–13</strong> even lets Aram say goodbye to Jiarui before June 14.</li>
-            <li><strong>Mitra's ticket structure:</strong> Since Mitra lives in Porto and is staying in Portland all summer with Babazia, she can book a standard <strong>round-trip OPO ↔ PDX</strong> (returning to Porto in late August/September!), which is usually much cheaper than a one-way.</li>
-            <li><strong>Aram's return ticket:</strong> If Aram booked a round-trip from PDX originally (e.g., PDX → AMS // OPO → PDX open-jaw with a June return), her flight home is already included — or book a Flying Blue / United / Alaska award one-way!</li>
-            <li><strong>All-in estimate (2 people): ~$1,600–$2,400</strong> (half the cost of June QM2, zero UK border/Southampton transfer logistics).</li>
-          </ul>
+        <div class="card">
+          <h3>Direct Live Search Links</h3>
+          <p style="margin:0 0 0.55rem; font-size:0.88rem; color:var(--muted);">
+            Open directly in your browser to inspect KLM multi-city, British Airways nonstop, or set Google Flights price alerts:
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-teal" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Flights+from+PDX+to+LIS+on+2027-04-21+through+2027-05-05" target="_blank" rel="noopener">PDX ↔ Lisbon (Apr 21–May 5) ↗</a>
+            <a class="btn btn-primary" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Flights+from+PDX+to+OPO+on+2027-04-21+through+2027-05-05" target="_blank" rel="noopener">PDX ↔ Porto (Apr 21–May 5) ↗</a>
+            <a class="btn btn-outline" href="https://www.klm.us/" target="_blank" rel="noopener">KLM.us (Multi-City LIS/OPO) ↗</a>
+            <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Flights+from+PDX+to+LHR+on+2027-04-21+through+2027-05-05" target="_blank" rel="noopener">PDX ↔ London (BA &amp; KLM) ↗</a>
+            <a class="btn btn-outline" href="https://www.cp.pt/passageiros/en" target="_blank" rel="noopener">CP Portugal Trains (LIS↔OPO) ↗</a>
+            <a class="btn btn-outline" href="https://www.google.com/travel/flights?hl=en&curr=USD&q=Nonstop+flights+from+PDX+to+AMS+on+2027-04-21+through+2027-05-05" target="_blank" rel="noopener">PDX ↔ AMS Nonstop ↗</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- LEGAL, SCHOOL & CHECKLIST -->
-    <section id="logistics">
-      <h2>Legal, Logistics &amp; Family Action Checklist</h2>
-
-      <div class="card" style="margin-bottom:1rem;">
-        <h3>Current Live Flight Prices (Checked Dec 19, 2026)</h3>
-        <p style="margin:0 0 0.7rem; font-size:0.88rem; color:var(--muted);">
-          Live economy fares pulled Dec 19, 2026 (USD per person, carry-on/personal item baseline unless noted). <em>Why ~$1,400 vs. ~$600 in January?</em> January is winter off-season, whereas late April–May is peak Dutch tulip season + spring Europe shoulder.
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Leg / Route</th>
-                <th>Dates Checked</th>
-                <th>Live Price / Person</th>
-                <th>Airlines &amp; Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>PDX ↔ AMS Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Mid-week (Wed)</span></td>
-                <td>Wed Apr 21 – Wed May 5<br>Wed May 5 – Wed May 19</td>
-                <td class="num"><strong>$1,398</strong></td>
-                <td><strong>KLM Nonstop</strong> (KL616/615, ~9h20m–9h55m; saves $64/pp vs. Mon/Sun).</td>
-              </tr>
-              <tr>
-                <td><strong>PDX ↔ AMS Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Mon / Sun</span></td>
-                <td>Mon Apr 19 – Mon May 3<br>Sun Apr 25 – Sun May 9</td>
-                <td class="num"><strong>$1,462</strong></td>
-                <td><strong>KLM Nonstop</strong> (no Tuesday nonstop on KL616).</td>
-              </tr>
-              <tr>
-                <td><strong>PDX ↔ AMS Budget (2-stop RT)</strong></td>
-                <td>Apr 19 – May 3</td>
-                <td class="num"><strong>$881 – $898</strong></td>
-                <td>2 stops via NYC + Oslo/Copenhagen (~18–21h). Saves ~$517/pp vs. nonstop!</td>
-              </tr>
-              <tr>
-                <td><strong>PDX → AMS One-Way (Aram)</strong></td>
-                <td>Mon Apr 19</td>
-                <td class="num"><strong>$378 – $484</strong> <span style="font-size:0.78rem; color:var(--muted);">(2-stop)</span><br><strong>$735 – $793</strong> <span style="font-size:0.78rem; color:var(--muted);">(1-stop)</span></td>
-                <td>1-stop = Alaska+KLM via NYC. <em>Nonstop KLM cash OW is ~$1,200+ — use Flying Blue miles or open-jaw RT if Aram flies home!</em></td>
-              </tr>
-              <tr>
-                <td><strong>AMS ↔ OPO Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">During Dutch Meivakantie</span></td>
-                <td>Apr 23 – May 2</td>
-                <td class="num"><strong style="color:var(--amber);">$362 RT</strong><br><span style="font-size:0.78rem; color:var(--muted);">($234 one-way)</span></td>
-                <td><strong>Transavia / KLM Direct</strong> (~2h45m). Inflated by Dutch school break (Apr 24–May 2)!</td>
-              </tr>
-              <tr>
-                <td><strong>AMS ↔ OPO Nonstop (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Post-Meivakantie (May)</span></td>
-                <td>May 8 – May 18</td>
-                <td class="num"><strong style="color:var(--teal);">$246 RT</strong><br><span style="font-size:0.78rem; color:var(--muted);">(~$123/leg)</span></td>
-                <td><strong>Transavia Direct</strong> (~2h45m). Saves <strong>$116/pp</strong> (~$400+ for 4) vs. late April!</td>
-              </tr>
-              <tr>
-                <td><strong>Benchmark: PDX ↔ OPO (1-stop RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Skip AMS stopover</span></td>
-                <td>Apr 19–May 3 / May 5–19</td>
-                <td class="num"><strong>$1,309 – $1,430</strong></td>
-                <td>Alaska + TAP via BOS/NYC (~15–19h). PDX↔LIS 1-stop is similar ($1,355).</td>
-              </tr>
-              <tr>
-                <td><strong>Mitra Return: OPO ↔ PDX (RT)</strong><br><span style="font-size:0.8rem; color:var(--muted);">Summer in Portland (Jun–Aug)</span></td>
-                <td>Jun 22 – Aug 25</td>
-                <td class="num"><strong style="color:var(--teal);">$1,137 – $1,237</strong></td>
-                <td><strong>KLM 1-stop via AMS (14h flat!)</strong> — covers bringing Aram in Jun &amp; Mitra returning to Porto in Aug!</td>
-              </tr>
-              <tr>
-                <td><strong>Aram Flight Return: OPO → PDX (OW)</strong></td>
-                <td>Jun 13 – Jun 22</td>
-                <td class="num"><strong>$698 – $851</strong> <span style="font-size:0.78rem; color:var(--muted);">(1-stop)</span><br><strong>$446 – $616</strong> <span style="font-size:0.78rem; color:var(--muted);">(budget)</span></td>
-                <td>1-stop KLM+Alaska via NYC (~16h30m) or TAP+Alaska. <em>Or $0 extra if on an open-jaw RT from PDX!</em></td>
-              </tr>
-              <tr>
-                <td><strong>Post-QM2 Leg: JFK → PDX (OW)</strong></td>
-                <td>Tue Jun 15</td>
-                <td class="num"><strong style="color:var(--teal);">$168 – $219</strong></td>
-                <td><strong>Nonstop</strong> (~6h09m) after Queen Mary 2 arrives Brooklyn Jun 14.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout callout-info">
-          <strong>4-Person Outbound + 3-Person Return Rough Flight Total (Live Dec 2026 Fares):</strong>
-          <ul style="margin:0.35rem 0 0; padding-left:1.15rem;">
-            <li><strong>KLM Nonstop via Amsterdam (Mid-week May 5–19, post-Meivakantie):</strong> 3 × ($1,398 + $246) + Aram (~$1,398 open-jaw RT incl. June home + $123 OW) ≈ <strong>$6,450</strong> *(includes Aram's flight home!)* — or <strong>~$5,800–$6,000</strong> if Aram uses Flying Blue miles/1-stop OW.</li>
-            <li><strong>KLM Nonstop via Amsterdam (Apr 21–May 5, peak tulips + Meivakantie):</strong> adds ~$350–$450 total on the AMS↔OPO leg (~<strong>$6,800–$6,900</strong> incl. Aram's June return).</li>
-            <li><strong>2-Stop Budget Alternative (Apr 19–May 3):</strong> 3 × $881 + Aram $375 OW + Euro hops ≈ <strong>$4,000–$4,400</strong> (saves ~$2,000+ if willing to trade nonstop comfort for 2 stops!).</li>
+    <!-- 3. ARAM & MITRA'S JUNE RETURN -->
+    <section id="return">
+      <h2>Aram &amp; Mitra's June Return: Flight vs. Transatlantic Cruise</h2>
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--accent);">
+          <span class="badge badge-blue">Simpler &amp; Cheapest</span>
+          <h3 style="margin-top:0.4rem;">Fly 1-Stop Porto → Portland Together</h3>
+          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.9rem;">
+            <li><strong>Mitra's Summer RT (<code>OPO ↔ PDX</code>, Jun 22 – Aug 25):</strong> Live right now at <strong>$1,137 – $1,237 RT</strong> on <strong>KLM 1-stop via AMS (14h flat!)</strong> — covers both bringing Aram in June and flying back to Porto at the end of summer!</li>
+            <li><strong>Aram's return:</strong> Included if booked as an April→June round-trip from PDX (or $698–$851 1-stop OW / award miles).</li>
+            <li><strong>Bonus flexibility:</strong> Any return day up to ~Jun 25 works — returning by <strong>Jun 12–13</strong> even lets Aram say goodbye to Jiarui before she flies home to China on Jun 14.</li>
           </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--teal);">
+          <span class="badge badge-green">Grand Adventure Option</span>
+          <h3 style="margin-top:0.4rem;">Westbound Ocean Crossing + NYC → PDX</h3>
+          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.9rem;">
+            <li><strong>Mitra's cruise brokers:</strong> Definitely worth having Mitra check her usual sources — though note that $400–$800 westbound "repositioning" bargains mostly run in <strong>Oct–Nov</strong> (spring repos sail <em>eastbound</em> US → Europe).</li>
+            <li><strong>Main June 2027 crossing:</strong> <strong>Cunard Queen Mary 2</strong> (Voyage M713B, Southampton → Brooklyn, <strong>Mon Jun 7 – Mon Jun 14</strong>) — lands just in time for summer plans! <em>(Next QM2 sailing arrives Jul 2, missing Grandpa Steve's 80th.)</em></li>
+            <li><strong>Live benchmark cost (2 ppl):</strong> QM2 Inside ~$1,429–$1,579/pp + OPO→London (~$80/pp) + UK ETA + <strong>JFK → PDX nonstop ($168–$219/pp live for Jun 15)</strong> ≈ <strong>$3,900–$4,500 total</strong>.</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="https://www.cunard.com/en-us/find-a-cruise" target="_blank" rel="noopener">Cunard QM2 Jun 7, 2027 ↗</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid-2" style="margin-bottom:1rem;">
-        <div class="card">
-          <h3>Critical Paperwork for Aram (Minor Abroad)</h3>
-          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.9rem;">
-            <li><strong>Notarized Parental Travel Consent Letter:</strong> Signed by <strong>both Chris &amp; Shomace</strong> and notarized before leaving Portland! Include Aram's passport #, Mitra &amp; Victor's names/passports, Porto address, authorized dates, and medical treatment consent. Carry a copy of Aram's <strong>birth certificate</strong> too.</li>
-            <li><strong>Passports (6-month rule):</strong> Verify Chris, Shomace, Aram, Taraneh, and Mitra all have passports valid through at least <strong>December 2027</strong>.</li>
-            <li><strong>ETIAS (Europe) &amp; UK ETA:</strong> ETIAS is expected to launch in 2027 (free for under-18, €20 for adults — check official <code>travel-europe.europa.eu/etias</code> 2 months before departure). If boarding QM2 in Southampton, apply for a <strong>UK ETA</strong> online too.</li>
-            <li><strong>Travel Medical Insurance:</strong> Buy a dedicated policy covering Aram's full 60–85 day stay in Portugal (plus cruise/UK if taking QM2) — check US health insurance foreign coverage first.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Coordinating the Other Moving Pieces</h3>
-          <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.9rem;">
-            <li><strong>Jiarui (AFS Exchange Student):</strong> Leaving for China on <strong>June 14, 2027</strong>. Once you pick your ~2-week spring window, loop in her AFS coordinator early to confirm the short-term stay with the previous host family.</li>
-            <li><strong>Aram's 5th Grade Handoff:</strong> Confirm exact last in-person day with her teacher once you choose Window A (late March) vs. Window B (mid-April) vs. Window C (early May), and sync Mitra's curriculum ideas.</li>
-            <li><strong>Babazia (90) &amp; Fariba:</strong> Fariba brings Babazia from Iran → San Diego → Portland in <strong>July</strong>. Keeping Mitra's return in mid-to-late June gives everyone a breather before the July 1 Vancouver Island 80th birthday trip and Babazia's July arrival!</li>
-          </ul>
-        </div>
-      </div>
-
+    <!-- 4. NEXT STEPS CHECKLIST -->
+    <section id="next-steps">
+      <h2>Next Decisions &amp; Action Checklist</h2>
       <div class="card">
-        <h3>Planning Checklist <span style="font-size:0.82rem; font-weight:400; color:var(--muted);">(saves locally in browser)</span></h3>
-        <ul class="checklist" id="checklist">
-          <li data-id="p27-window">
-            <input type="checkbox" />
+        <p style="margin:0 0 0.6rem; font-size:0.86rem; color:var(--muted);">Progress saves automatically in your browser.</p>
+        <ul class="checklist" id="todoList">
+          <li>
+            <input type="checkbox" id="t1" />
             <div>
-              <div class="task-title"><span class="badge badge-blue">Step 1</span> Pick target departure window (Spring Break vs. Mid-April Tulip Peak vs. Early May)</div>
-              <div class="task-meta">Align with Shomace's work, Aram's 5th-grade teacher, Mitra &amp; Victor, and Taraneh's 2nd-grade absence comfort.</div>
+              <div class="task-title"><strong>1. Pick the trip flavor: Lisbon+Porto ($991), Direct Porto ($1,174), London+Porto ($1,124), or Amsterdam ($1,644+)</strong></div>
+              <div class="task-meta">Decide whether saving ~$2,000–$2,500 by doing Lisbon+Sintra (or London) instead of Amsterdam feels like a win!</div>
             </div>
           </li>
-          <li data-id="p27-return-mode">
-            <input type="checkbox" />
+          <li>
+            <input type="checkbox" id="t2" />
             <div>
-              <div class="task-title"><span class="badge badge-blue">Step 2</span> Check with Mitra: June 7–14 Queen Mary 2 cruise vs. flying OPO → PDX</div>
-              <div class="task-meta">Determines whether Aram needs a 1-way outbound (for QM2) or can use a round-trip / open-jaw return in June!</div>
+              <div class="task-title"><strong>2. Check KLM.us Multi-City (<code>PDX → LIS // OPO → PDX</code>) &amp; credit card points</strong></div>
+              <div class="task-meta">Verify if open-jaw into Lisbon / out of Porto prices near $991, and check if Chase/Amex/CapOne → Flying Blue points can cover Aram or a free AMS stopover.</div>
             </div>
           </li>
-          <li data-id="p27-flights">
-            <input type="checkbox" />
+          <li>
+            <input type="checkbox" id="t3" />
             <div>
-              <div class="task-title"><span class="badge badge-amber">Step 3</span> Track &amp; book PDX ↔ AMS (KLM nonstop) + AMS ↔ OPO + Aram's ticket</div>
-              <div class="task-meta">Check if transferable credit card points (Flying Blue) can cover Aram's one-way + free Amsterdam stopover!</div>
+              <div class="task-title"><strong>3. Align April 21 – May 5 dates with Mitra &amp; Victor (and ask Mitra to scan June cruises)</strong></div>
+              <div class="task-meta">Confirm Mitra &amp; Victor's availability for late April through June, and see if Mitra spots any June westbound cruise deals via her sources.</div>
             </div>
           </li>
-          <li data-id="p27-jiarui">
-            <input type="checkbox" />
+          <li>
+            <input type="checkbox" id="t4" />
             <div>
-              <div class="task-title"><span class="badge badge-purple">Coordinate</span> Confirm Jiarui's ~2-week AFS host family stay during your trip</div>
-              <div class="task-meta">Loop in AFS liaison + the family she's stayed with before once dates are locked.</div>
+              <div class="task-title"><strong>4. Line up Jiarui's ~2-week AFS stay for late April / early May</strong></div>
+              <div class="task-meta">Reach out to the family Jiarui has stayed with before + AFS coordinator once departure dates are locked.</div>
             </div>
           </li>
-          <li data-id="p27-passports">
-            <input type="checkbox" />
+          <li>
+            <input type="checkbox" id="t5" />
             <div>
-              <div class="task-title"><span class="badge badge-amber">Docs</span> Verify passport expiration dates (valid past Dec 2027) &amp; monitor 2027 ETIAS launch</div>
-              <div class="task-meta">Also UK ETA if doing the Southampton Queen Mary 2 crossing.</div>
-            </div>
-          </li>
-          <li data-id="p27-consent">
-            <input type="checkbox" />
-            <div>
-              <div class="task-title"><span class="badge badge-amber">Docs</span> Draft &amp; notarize Parental Travel + Medical Consent Letter for Aram</div>
-              <div class="task-meta">Signed by both Chris &amp; Shomace + copy of birth certificate + 60–85 day travel medical insurance policy.</div>
-            </div>
-          </li>
-          <li data-id="p27-keukenhof">
-            <input type="checkbox" />
-            <div>
-              <div class="task-title"><span class="badge badge-green">Fun</span> Book Amsterdam hotel &amp; timed Keukenhof / Anne Frank House tickets</div>
-              <div class="task-meta">Anne Frank House releases tickets 6 weeks out (sells out fast!); Keukenhof peak April slots also sell out ahead.</div>
+              <div class="task-title"><strong>5. Set Google Flights price alerts &amp; confirm passports / paperwork (Spring 2027)</strong></div>
+              <div class="task-meta">See collapsible Reference section below for minor travel consent letter, ETIAS, and travel medical insurance checklist.</div>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
+    <!-- 5. COLLAPSIBLE REFERENCE: CONSTRAINTS, ANCHOR DATES & PAPERWORK -->
+    <section id="reference">
+      <details class="ref-box">
+        <summary>
+          <span>Reference: 2027 Constraints, Anchor Dates &amp; Travel Paperwork</span>
+          <span class="chev">▼ Expand</span>
+        </summary>
+        <div class="ref-content">
+          <div class="grid-2">
+            <div>
+              <h3>2027 Anchor Dates &amp; Constraints</h3>
+              <div class="mini-tl">
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">Apr 12 – Apr 16</div>
+                  <div><strong>Chris's company work trip</strong> — earliest family departure is Mon Apr 19 (2–3+ days buffer).</div>
+                </div>
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">Apr 24 – May 2</div>
+                  <div><strong>Dutch Meivakantie</strong> (nationwide school break; King's Day Apr 27; Keukenhof closes May 9) — main reason AMS↔OPO flights spike in late April.</div>
+                </div>
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">Tue, Jun 8</div>
+                  <div><strong>PPS Last Day of 5th Grade</strong> (Jun 9–11 tentative storm make-up days). Teacher/school approved Aram missing tail end of 5th grade.</div>
+                </div>
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">Mon, Jun 14</div>
+                  <div><strong>Jiarui departs Portland for China</strong> (also when QM2 arrives Brooklyn if cruising).</div>
+                </div>
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">Thu, Jul 1</div>
+                  <div><strong>Grandpa Steve's 80th Birthday</strong> (Vancouver Island / Victoria family trip) — Aram back in Portland by late June (~Jun 25–27 latest).</div>
+                </div>
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">July – August</div>
+                  <div><strong>Portland Summer Reunion</strong> — Fariba brings Babazia (90) from Iran → San Diego → Portland; Mitra &amp; Babazia stay with us for the summer.</div>
+                </div>
+                <div class="mini-tl-row">
+                  <div class="mini-tl-date">Mon, Aug 30</div>
+                  <div><strong>Aram starts 6th grade (PPS draft calendar)</strong> — zero 6th grade missed.</div>
+                </div>
+              </div>
+              <p style="margin:0.7rem 0 0; font-size:0.83rem; color:var(--muted);">
+                <em>Note: Any post-Apr 19 departure returning by late June uses ~48–67 Schengen days — comfortably under the 90-day limit.</em>
+              </p>
+            </div>
+
+            <div>
+              <h3>Minor Travel Paperwork &amp; Entry Prep</h3>
+              <ul style="padding-left:1.15rem; margin:0.35rem 0 0; font-size:0.89rem;">
+                <li><strong>Notarized Parental Travel &amp; Medical Consent Letter (Essential for Aram):</strong> Signed by <strong>both Chris &amp; Shomace</strong> authorizing Mitra (by full passport name) to care for Aram in Portugal, consent to medical care, and exit Schengen / enter the US with her. Carry alongside a <strong>copy of Aram's birth certificate</strong> and copies of both parents' passports.</li>
+                <li><strong>Passport Validity:</strong> Every passport must be valid at least <strong>3 months beyond</strong> the Schengen exit date (6 months recommended — i.e., through early 2028).</li>
+                <li><strong>Travel Medical Insurance (Aram):</strong> Cover Aram's full ~60–70 day stay with medical &amp; evacuation coverage (check if US health plan covers international or buy a standalone policy).</li>
+                <li><strong>ETIAS (Europe Travel Authorization):</strong> Not yet active as of Dec 2026; expected to launch in 2027. Check 2 months before travel (€20 for adults; <strong>free for under 18</strong>).</li>
+                <li><strong>UK ETA (only if stopping in London or boarding QM2 in Southampton):</strong> Quick online authorization (~£16/pp) required for US citizens entering the UK.</li>
+                <li><strong>School Plan:</strong> Confirm Aram's 5th-grade remote/enrichment plan with her teacher before departure (pair with Mitra's curriculum &amp; Portuguese immersion).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
     <footer>
-      Spring–Summer 2027 Portugal &amp; Amsterdam Trip Planner · Shareable link for Chris, Shomace, Mitra, Victor &amp; Fariba.
+      Portugal 2027 Family Planner · Live flight fares checked Dec 19, 2026 · Built for Chris &amp; Shomace
     </footer>
+
   </main>
 
   <script>
-    // Checklist persistence
-    const KEY = 'portugal2027_checklist_v1';
-    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    document.querySelectorAll('#checklist li').forEach(li => {
-      const id = li.dataset.id;
-      const cb = li.querySelector('input[type="checkbox"]');
-      if (saved[id]) { cb.checked = true; li.classList.add('done'); }
+    const checks = document.querySelectorAll('#todoList input[type="checkbox"]');
+    checks.forEach(cb => {
+      const saved = localStorage.getItem('pt2027_v2_' + cb.id);
+      if (saved === '1') {
+        cb.checked = true;
+        cb.closest('li').classList.add('done');
+      }
       cb.addEventListener('change', () => {
-        saved[id] = cb.checked;
-        li.classList.toggle('done', cb.checked);
-        localStorage.setItem(KEY, JSON.stringify(saved));
+        localStorage.setItem('pt2027_v2_' + cb.id, cb.checked ? '1' : '0');
+        cb.closest('li').classList.toggle('done', cb.checked);
       });
     });
 
-    // Interactive 90-Day Schengen & School Calculator
-    const PRESETS = {
-      apr19_fly: ['2027-04-19', '2027-05-03', '2027-06-22'],
-      apr19_qm2: ['2027-04-19', '2027-05-03', '2027-06-06'],
-      apr25_fly: ['2027-04-25', '2027-05-09', '2027-06-22'],
-      apr25_qm2: ['2027-04-25', '2027-05-09', '2027-06-06'],
-      may_fly:   ['2027-05-02', '2027-05-16', '2027-06-24'],
-    };
-
-    const parseUTC = s => {
-      const [y, m, d] = s.split('-').map(Number);
-      return new Date(Date.UTC(y, m - 1, d));
-    };
-    const addDays = (dt, n) => new Date(dt.getTime() + n * 86400000);
-    const fmtDate = dt => dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-
-    function countSchoolDays(startDt, endDt) {
-      // PPS 2026-27: Spring Break Mar 22-26, Memorial Day May 31, Last Day Jun 8
-      const holidays = new Set([
-        '2027-03-22','2027-03-23','2027-03-24','2027-03-25','2027-03-26',
-        '2027-05-31'
-      ]);
-      const lastDay = parseUTC('2027-06-08');
-      let count = 0;
-      let cur = new Date(startDt.getTime());
-      while (cur <= endDt && cur <= lastDay) {
-        const dow = cur.getUTCDay();
-        const iso = cur.toISOString().slice(0, 10);
-        if (dow !== 0 && dow !== 6 && !holidays.has(iso)) count++;
-        cur = addDays(cur, 1);
-      }
-      return count;
-    }
-
-    function updateCalc() {
-      const dep = parseUTC(document.getElementById('depPdx').value);
-      const retFam = parseUTC(document.getElementById('retFam').value);
-      const exitS = parseUTC(document.getElementById('exitSchengen').value);
-      if (isNaN(dep) || isNaN(retFam) || isNaN(exitS)) return;
-
-      // Arriving AMS is +1 day after leaving PDX (overnight eastbound)
-      const enterS = addDays(dep, 1);
-      const schengenDays = Math.round((exitS - enterS) / 86400000) + 1;
-      const famTripDays = Math.round((retFam - dep) / 86400000);
-      const taranehSchool = countSchoolDays(dep, retFam);
-      const aramSchool = countSchoolDays(dep, parseUTC('2027-06-08'));
-      const aramWeeks = (aramSchool / 5).toFixed(1);
-
-      const sClass = schengenDays > 90 ? 'bad' : (schengenDays >= 85 ? 'warn' : 'ok');
-      const sNote = schengenDays > 90
-        ? `OVER 90-day limit by ${schengenDays - 90}d!`
-        : `${90 - schengenDays} days of safety buffer (enters ${fmtDate(enterS)})`;
-
-      const qm2Start = parseUTC('2027-06-07');
-      const jul1 = parseUTC('2027-07-01');
-      let returnFit = 'Flights home in time for Jul 1';
-      let fitClass = 'ok';
-      if (exitS <= parseUTC('2027-06-06')) {
-        returnFit = 'Fits Jun 7–14 QM2 Cruise OR Flight!';
-      } else if (exitS > parseUTC('2027-06-27')) {
-        returnFit = 'Too close to Jul 1 Dad 80th!';
-        fitClass = 'bad';
-      } else {
-        returnFit = 'Flight return (after Jun 7 QM2)';
-        fitClass = 'warn';
-      }
-
-      const keukenhofOpen = enterS >= parseUTC('2027-03-18') && enterS <= parseUTC('2027-05-09');
-      const workConflict = dep < parseUTC('2027-04-19');
-      const famClass = workConflict ? 'bad' : '';
-      const famSub = workConflict
-        ? 'CONFLICTS w/ Apr 12–16 work trip (+2d buffer)!'
-        : `Taraneh misses ~${taranehSchool} school days`;
-
-      document.getElementById('calcOutput').innerHTML = `
-        <div class="kpi ${sClass}">
-          <div class="kpi-label">Aram Schengen Days</div>
-          <div class="kpi-val">${schengenDays} / 90 days</div>
-          <div class="kpi-sub">${sNote}</div>
-        </div>
-        <div class="kpi ${famClass}">
-          <div class="kpi-label">Family Trip Length</div>
-          <div class="kpi-val">${famTripDays} days</div>
-          <div class="kpi-sub">${famSub}</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Aram 5th Grade Missed</div>
-          <div class="kpi-val">~${aramWeeks} wks</div>
-          <div class="kpi-sub">${aramSchool} school days before Jun 8</div>
-        </div>
-        <div class="kpi ${fitClass}">
-          <div class="kpi-label">June Return &amp; Tulips</div>
-          <div class="kpi-val" style="font-size:1rem; margin-top:0.3rem;">${returnFit}</div>
-          <div class="kpi-sub">${keukenhofOpen ? 'Keukenhof Tulips OPEN!' : 'Outside Keukenhof dates'}</div>
-        </div>
-      `;
-    }
-
-    document.getElementById('presetWin').addEventListener('change', e => {
-      const p = PRESETS[e.target.value];
-      if (p) {
-        document.getElementById('depPdx').value = p[0];
-        document.getElementById('retFam').value = p[1];
-        document.getElementById('exitSchengen').value = p[2];
-        updateCalc();
-      }
+    const refBox = document.querySelector('details.ref-box');
+    const chev = refBox.querySelector('.chev');
+    refBox.addEventListener('toggle', () => {
+      chev.textContent = refBox.open ? '▲ Collapse' : '▼ Expand';
     });
-    ['depPdx', 'retFam', 'exitSchengen'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => {
-        document.getElementById('presetWin').value = 'custom';
-        updateCalc();
-      });
-    });
-    updateCalc();
   </script>
 </body>
 </html>
