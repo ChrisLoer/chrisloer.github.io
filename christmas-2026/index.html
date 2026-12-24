@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christmas 2026 Road Trip · Portland → Truckee → Berkeley</title>
+  <title>Christmas 2026 Road Trip · Portland → Reno → Truckee → Berkeley</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -44,7 +44,7 @@
       padding: 2.2rem 1.25rem 2.6rem;
     }
     .hero-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
     }
     .eyebrow {
@@ -60,7 +60,7 @@
     }
     .hero h1 {
       margin: 0 0 0.4rem;
-      font-size: clamp(1.65rem, 3.6vw, 2.4rem);
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
@@ -95,7 +95,7 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       gap: 0.25rem;
@@ -114,7 +114,7 @@
 
     /* Main layout */
     main {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 4rem;
     }
@@ -129,11 +129,11 @@
     }
     h3 { font-size: 1.05rem; margin: 0 0 0.45rem; }
 
-    /* Urgent alert */
-    .urgent-banner {
-      background: var(--red-soft);
-      border: 1px solid #fca5a5;
-      border-left: 5px solid var(--red);
+    /* Status banner */
+    .status-banner {
+      background: var(--pine-soft);
+      border: 1px solid #86efac;
+      border-left: 5px solid var(--pine);
       border-radius: var(--radius);
       padding: 1rem 1.15rem;
       margin-bottom: 1.6rem;
@@ -143,8 +143,8 @@
       justify-content: space-between;
       gap: 0.85rem;
     }
-    .urgent-banner strong { color: #7f1d1d; }
-    .urgent-banner p { margin: 0.2rem 0 0; font-size: 0.92rem; color: #7f1d1d; }
+    .status-banner strong { color: #14532d; }
+    .status-banner p { margin: 0.2rem 0 0; font-size: 0.92rem; color: #14532d; }
 
     /* Buttons */
     .btn {
@@ -157,11 +157,10 @@
       font-size: 0.86rem;
       border: 1px solid transparent;
       cursor: pointer;
-      text-decoration: none !important;
+      text-decoration: none;
       white-space: nowrap;
     }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-red:hover { background: #991b1b; }
+    .btn:hover { text-decoration: none; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #164675; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
@@ -233,6 +232,9 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
+    .day-card.highlight { border-left: 4px solid var(--accent); }
+    .day-card.storm { border-left: 4px solid var(--amber); }
+    .day-card.ski { border-left: 4px solid var(--pine); }
     .day-header {
       display: flex;
       flex-wrap: wrap;
@@ -269,9 +271,10 @@
       padding: 0.6rem 0.7rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
     th {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -280,7 +283,7 @@
     td.num, th.num { text-align: right; white-space: nowrap; }
     tr.total-row td {
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       background: var(--accent-soft);
       border-top: 2px solid var(--accent);
       border-bottom: none;
@@ -288,28 +291,6 @@
     tr.subtotal-row td {
       font-weight: 700;
       background: #f8fafc;
-    }
-
-    /* Interactive controls */
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-      padding: 0.85rem 1rem;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .control-group { display: flex; flex-direction: column; gap: 0.25rem; min-width: 200px; flex: 1; }
-    .control-group label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .control-group select {
-      padding: 0.45rem 0.6rem;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.9rem;
-      color: var(--text);
     }
 
     .callout {
@@ -321,14 +302,13 @@
     .callout-info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
     .callout-warn { background: var(--amber-soft); border-left: 4px solid var(--amber); }
     .callout-green { background: var(--pine-soft); border-left: 4px solid var(--pine); }
+    .callout-red { background: var(--red-soft); border-left: 4px solid var(--red); }
 
-    .route-card { border-top: 4px solid var(--accent); }
-    .route-card.scenic { border-top-color: var(--pine); }
     .stat-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 0.6rem 0 0.8rem;
+      gap: 0.55rem;
+      margin: 0.5rem 0 0.85rem;
     }
     .stat-chip {
       background: var(--surface-alt);
@@ -353,83 +333,202 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">Holiday 2026 Live Trip Tracker · Updated Dec 18, 2026</div>
-      <h1>Portland → Truckee → Berkeley</h1>
-      <p class="hero-sub">Dec 26, 2026 – Jan 2, 2027 · Tesla Model Y · Tahoe Donner Skiing · Bay Area New Year's</p>
+      <div class="eyebrow">Holiday 2026 Trip Plan · Updated Dec 24, 2026</div>
+      <h1>Portland → Sparks → Truckee → Berkeley</h1>
+      <p class="hero-sub">Dec 25, 2026 – Jan 2, 2027 · Tesla Model Y · Storm-Adjusted Schedule · Tahoe Donner Skiing (Sun–Mon) · Bay Area New Year's</p>
       <div class="crew-strip">
         <span class="crew-pill">Chris <span>(Driver · Skis)</span></span>
-        <span class="crew-pill">Jiarui <span>(17 · First-time skier)</span></span>
+        <span class="crew-pill">Jiarui <span>(17 · Sun 10:15 AM lesson)</span></span>
         <span class="crew-pill">Aram <span>(11 · Skis)</span></span>
-        <span class="crew-pill">Taraneh <span>(7 · Youth lesson)</span></span>
-        <span class="crew-pill">Kaarina <span>(12 · Truckee+Bay · Strong skier)</span></span>
+        <span class="crew-pill">Taraneh <span>(7 · Sun 10:00 AM full-day lesson)</span></span>
+        <span class="crew-pill">Kaarina <span>(12 · Truckee + Bay · Skis)</span></span>
         <span class="crew-pill">Mom <span>(Truckee cabin)</span></span>
-        <span class="crew-pill">Peter &amp; Petra <span>(Berkeley hosts)</span></span>
-        <span class="crew-pill">Carson <span>(14 · Joins NYE!)</span></span>
+        <span class="crew-pill">Peter &amp; Petra <span>(Truckee overlap + Berkeley hosts)</span></span>
+        <span class="crew-pill">Carson <span>(14 · Bay Area NYE)</span></span>
       </div>
     </div>
   </header>
 
   <nav class="sticky-nav">
     <div class="nav-inner">
-      <a href="#action-items">Action Items</a>
+      <a href="#friday-drive">Fri Dec 25 Drive</a>
+      <a href="#action-items">Checklist</a>
       <a href="#itinerary">Day-by-Day</a>
-      <a href="#drive">Model Y Drive</a>
-      <a href="#ski">Tahoe Donner &amp; Budget</a>
+      <a href="#weather">Storm Window</a>
+      <a href="#bookings">Bookings &amp; Budget</a>
       <a href="#nye">NYE &amp; Jan 1</a>
-      <a href="#links">Booking Links</a>
+      <a href="#links">Links</a>
     </div>
   </nav>
 
   <main>
 
     <!-- STATUS BANNER -->
-    <div class="urgent-banner" style="background:var(--pine-soft); border-color:#86efac; border-left-color:var(--pine);">
+    <div class="status-banner">
       <div>
-        <strong style="color:#14532d;">Tahoe Donner Lift Tickets &amp; Lessons Confirmed ($888)!</strong>
-        <p style="color:#14532d;">All 4 skiers locked in for Mon–Tue Dec 28–29 (Taraneh Full-Day 10:00 AM + Jiarui Morning 10:15 AM on Mon; all-family ski day Tue). <strong>Next up:</strong> reserve skis/helmets at Tahoe Dave's Truckee West.</p>
+        <strong>Core Bookings Complete (Shifted 1 Day Earlier for the Tue–Thu Sierra Storm)</strong>
+        <p>Residence Inn Reno Sparks (Fri Dec 25, 2-Bdrm Suite), Tahoe Donner lessons &amp; tickets (Sun–Mon Dec 27–28), and Tahoe Dave's Truckee West rentals (Sun–Mon Dec 27–28) are all confirmed. Departing Portland Fri Dec 25 at 7:30–8:00 AM and leaving Truckee for Berkeley early Tue Dec 29 ahead of ~4 ft of snow on Donner Summit.</p>
       </div>
-      <a class="btn btn-primary" href="https://tahoedaves.com/reservation/" target="_blank" rel="noopener">Reserve Tahoe Dave's ↗</a>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck ↗</a>
+        <a class="btn btn-outline" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap ↗</a>
+      </div>
     </div>
+
+    <!-- DETAILED FRIDAY DEC 25 DRIVING PLAN -->
+    <section id="friday-drive">
+      <h2>Tomorrow's Drive Plan: Fri, Dec 25 (Portland → Sparks, NV)</h2>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="stat-row">
+          <span class="stat-chip">Target Departure: 7:30–8:00 AM PST</span>
+          <span class="stat-chip">Route: I-5 → OR-58 → US-97 → CA-139 → US-395</span>
+          <span class="stat-chip">Distance: ~520 miles</span>
+          <span class="stat-chip">Total Time: ~10.5–11.5 hrs w/ charging</span>
+          <span class="stat-chip">Sunset: ~4:40 PM PST</span>
+        </div>
+
+        <p style="margin:0.2rem 0 0.85rem; font-size:0.93rem;">
+          <strong>Why 7:30–8:00 AM is the target departure window:</strong> Overnight snow on Willamette Pass (OR-58) and around Susanville is forecast to taper off by 9:00–10:00 AM, opening a dry afternoon lull between storms. Leaving Portland around 7:30–8:00 AM puts you on low-elevation I-5 during the early morning, gets you over Willamette Pass around 11:00 AM in daylight after plows clear the morning snow, and lets you cross the remote 150-mile CA-139 stretch from Klamath Falls to Susanville in afternoon daylight before dusk (~4:40 PM). Leaving much earlier hits Willamette Pass in the dark before snow ends; leaving after 9:00 AM pushes CA-139 into full darkness with potential black ice.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time (Est.)</th>
+                <th>Leg / Stop</th>
+                <th>Miles / Drive</th>
+                <th>Charging &amp; Logistics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>7:30–8:00 AM</strong></td>
+                <td><strong>Depart Portland</strong><br><span style="font-size:0.82rem; color:var(--muted);">I-5 South (flat, valley)</span></td>
+                <td>Start</td>
+                <td>Leave at <strong>95–100% battery</strong>, preconditioned while plugged in. Keep snow socks, scraper, gloves, and warm layers accessible (not under suitcases). Pack cooler lunch and snacks since most restaurants are closed on Dec 25.</td>
+              </tr>
+              <tr>
+                <td><strong>9:15–9:45 AM</strong></td>
+                <td><strong>Stop 1: Eugene Supercharger</strong><br><span style="font-size:0.82rem; color:var(--muted);">2815 Chad Dr or 2270 Oakway Center (12 stalls, 325 kW)</span></td>
+                <td>~107 mi<br>(~1h 45m)</td>
+                <td><strong>Charge 15–20 min to 80–85%.</strong> Restroom/coffee break. <strong>Route check here:</strong> check TripCheck for OR-58 Willamette Pass and QuickMap for CA-139 before turning east onto OR-58.</td>
+              </tr>
+              <tr>
+                <td><strong>10:00 AM – 1:15 PM</strong></td>
+                <td><strong>Eugene → OR-58 Willamette Pass (5,128 ft) → US-97 S → Klamath Falls</strong></td>
+                <td>~172 mi<br>(~3h 15m)</td>
+                <td>Cross Willamette Pass ~10:45–11:30 AM (after 9 AM snow cutoff). <strong>Optional safety top-up at Chemult</strong> (mile 105 from Eugene, Diamond Lake Jct Cafe, 8 stalls, 325 kW) for 10–15 min if slush or cold drops your arrival estimate into Klamath Falls below 15–20%.</td>
+              </tr>
+              <tr>
+                <td><strong>1:15–2:00 PM</strong></td>
+                <td><strong>Stop 2: Klamath Falls Supercharger (Critical Stop)</strong><br><span style="font-size:0.82rem; color:var(--muted);">4315 S 6th St (Grocery Outlet, 8 stalls, 250 kW) or N Eldorado Ave (12 stalls, 325 kW)</span></td>
+                <td>—</td>
+                <td><strong>Charge 35–45 min to 90–95%.</strong> This is mandatory before the 150-mile zero-Supercharger gap on CA-139. Eat packed lunch (backup: Denny's or Holiday Market open 9 AM–3 PM; call ahead on Christmas Day).</td>
+              </tr>
+              <tr>
+                <td><strong>2:00–4:55 PM</strong></td>
+                <td><strong>Klamath Falls → OR-39 / CA-139 → Adin Pass (5,173 ft) → Susanville</strong></td>
+                <td>~150 mi<br>(~2h 45m–3h)</td>
+                <td>Longest remote stretch (2-lane rural, 4,100–5,200 ft, spotty cell service, deer/cattle). Forecast is dry and 38–43°F in the afternoon. Sunset ~4:40 PM puts you into Susanville right around dusk.</td>
+              </tr>
+              <tr>
+                <td><strong>4:55–5:25 PM</strong></td>
+                <td><strong>Stop 3: Susanville Supercharger</strong><br><span style="font-size:0.82rem; color:var(--muted);">Diamond Mountain Casino, 900 Skyline Rd (8 stalls, 250 kW)</span></td>
+                <td>—</td>
+                <td><strong>Charge 20–25 min to 75–80%.</strong> Casino floor is open 24/7 for warm restrooms (check on-site grill holiday hours). Arriving in Sparks with ~40–45% buffer protects you in case hotel chargers are full.</td>
+              </tr>
+              <tr>
+                <td><strong>5:25–7:00 PM</strong></td>
+                <td><strong>Susanville → US-395 S → I-80 E → Sparks, NV</strong></td>
+                <td>~86 mi<br>(~1h 30m)</td>
+                <td>High-desert highway into Reno/Sparks valley. Arrive <strong>Residence Inn Reno Sparks</strong> (300 Legends Bay Dr) around <strong>6:45–7:30 PM</strong>. Plug into the hotel's complimentary EV charger overnight (backup Supercharger: 700 N McCarran Blvd, 8 stalls, 325 kW, ~10 min away).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Backup Route Decision at Eugene (9:30 AM):</strong> If OR-58 Willamette Pass has heavy chain-control delays or a closure while I-5 Siskiyou Summit is clear, stay on <strong>I-5 S → Weed → CA-89/CA-44 → Susanville → US-395</strong> (or <strong>I-5 S → Redding → CA-44 → Susanville</strong>, ~575 mi, adds ~45–60 min; note CA-44 near Lassen climbs to ~5,700 ft so check Caltrans QuickMap for both CA-139 and CA-44). Avoid detouring all the way to Sacramento and over Donner Summit (7,227 ft) in the dark on Friday unless all northern passes are closed.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Fri Dec 25 Weather Along the Route (NWS Forecast)</h3>
+          <ul style="padding-left:1.15rem; margin:0.35rem 0 0; font-size:0.9rem;">
+            <li><strong>Willamette Pass (OR-58, 5,128 ft):</strong> Overnight snow tapering off before 9:00 AM; afternoon turns partly cloudy/dry. Expect plowed winter road surfaces early.</li>
+            <li><strong>Siskiyou Summit (I-5, 4,310 ft):</strong> Mostly cloudy, ~20% chance of light morning flurries, lighter winds (5–10 mph), drying out midday.</li>
+            <li><strong>Klamath Falls:</strong> Morning flurries ending before 8:00 AM, dry afternoon, high 38–40°F, light winds.</li>
+            <li><strong>Susanville &amp; CA-139:</strong> Morning snow ending before 10:00 AM, dry and mostly cloudy afternoon, high 42–43°F, light winds.</li>
+            <li><strong>Reno / Sparks:</strong> Dry afternoon/evening lull before the Saturday storm starts around 4:00 AM.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Christmas Morning Car &amp; Packing Check</h3>
+          <ul style="padding-left:1.15rem; margin:0.35rem 0 0; font-size:0.9rem;">
+            <li><strong>Battery &amp; Nav:</strong> Set departure preconditioning for 7:30 AM. Always enter the next Supercharger in Tesla Nav so the battery preheats before arrival.</li>
+            <li><strong>Traction &amp; Winter Gear:</strong> Snow socks accessible in sub-trunk/frunk, windshield washer fluid topped up (winter-rated), ice scraper, flashlight, and winter gloves/jackets in cabin.</li>
+            <li><strong>Ski Gear to Pack:</strong> Chris's ski boots (check soles/plastic before packing), both helmets (Chris's + spare for Jiarui), goggles, waterproof gloves, snow pants, warm ski socks for all four.</li>
+            <li><strong>Food for Dec 25:</strong> Pack sandwiches/snacks, water, and a thermos for lunch in Klamath Falls; the Residence Inn Sparks suite has a full kitchen (fridge, stovetop, microwave, dishes) for Christmas night dinner if restaurants are limited.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <!-- ACTION ITEMS -->
     <section id="action-items">
-      <h2>Booking &amp; Decision Checklist</h2>
+      <h2>Booking &amp; Pre-Trip Checklist</h2>
       <div class="card">
-        <p style="margin:0 0 0.6rem; font-size:0.86rem; color:var(--muted);">Checkboxes save locally in your browser so you can track progress.</p>
+        <p style="margin:0 0 0.6rem; font-size:0.86rem; color:var(--muted);">Checkboxes save locally in your browser.</p>
         <ul class="checklist" id="checklist">
-          <li data-id="td-member-check" class="done">
+          <li data-id="td-rebook" class="done">
             <input type="checkbox" checked />
             <div>
-              <div class="task-title"><span class="badge badge-green">Booked</span> Tahoe Donner lessons &amp; lift tickets confirmed ($888)</div>
-              <div class="task-meta">Chris Member 2-Day ($108), Aram 2-Day ($118), Taraneh Mon Full-Day ($334) + Tue Jr ($62), Jiarui Mon Morning ($204) + Tue Jr ($62). Redeem passes at Express Pickup Box kiosks using QR code from email.</div>
+              <div class="task-title"><span class="badge badge-green">Booked</span> Tahoe Donner lessons &amp; lift tickets shifted to Sun–Mon Dec 27–28</div>
+              <div class="task-meta">All 4 skiers confirmed ($888 using $838 voucher + $50). Waivers signed; redeem passes at Express Pickup Box kiosks via email QR code.</div>
             </div>
           </li>
-          <li data-id="daves-rentals">
+          <li data-id="reno-hotel" class="done">
+            <input type="checkbox" checked />
+            <div>
+              <div class="task-title"><span class="badge badge-green">Booked</span> Residence Inn by Marriott Reno Sparks — Fri Dec 25 (2-Bedroom Suite)</div>
+              <div class="task-meta">$184.22 total (1 Queen bedroom + 1 King bedroom + sofa bed, full kitchen, free hot breakfast, free parking, complimentary EV charging). Check-in 3 PM / check-out 12 PM.</div>
+            </div>
+          </li>
+          <li data-id="daves-rentals" class="done">
+            <input type="checkbox" checked />
+            <div>
+              <div class="task-title"><span class="badge badge-green">Booked</span> Tahoe Dave's Truckee West rentals — Sun–Mon Dec 27–28 (Early Pickup Sat)</div>
+              <div class="task-meta">All 4 skiers reserved (5% deposit paid online; remaining balance due in shop before 20% in-store kids' helmet discounts). Bring physical credit card, ID, all 4 skiers, Chris's ski boots, and spare helmet for Jiarui.</div>
+            </div>
+          </li>
+          <li data-id="call-daves">
             <input type="checkbox" />
             <div>
-              <div class="task-title"><span class="badge badge-blue">Next Up</span> Reserve Tahoe Dave's Truckee West rentals (Dec 28–29)</div>
-              <div class="task-meta">Free early pickup Sun Dec 27 after 3 PM (closes 6 PM Sun). 5% deposit online. Remember to pack Chris's ski boots &amp; helmet!</div>
+              <div class="task-title"><span class="badge badge-blue">Call Shop</span> Call Tahoe Dave's Truckee West about Saturday pre-3:00 PM pickup &amp; poles</div>
+              <div class="task-meta">Truckee West: (530) 536-3407 (central line: 530-583-6415). Ask about picking up midday Saturday on the way up from Reno to avoid a second trip down Northwoods, confirm Saturday hours, and ask about poles for Chris's ski-only rental.</div>
+            </div>
+          </li>
+          <li data-id="check-boots">
+            <input type="checkbox" />
+            <div>
+              <div class="task-title"><span class="badge badge-amber">Before Packing</span> Inspect Chris's ski boots (soles/plastic) &amp; pack spare helmet</div>
+              <div class="task-meta">Flex cuffs and check toe/heel lugs for wear or brittleness. If in doubt, Tahoe Dave's can add boots + poles at pickup for $20 total (same price as poles alone).</div>
             </div>
           </li>
           <li data-id="kaarina-confirm">
             <input type="checkbox" />
             <div>
-              <div class="task-title"><span class="badge badge-amber">Coordinate</span> Kaarina's (12) lift ticket &amp; gear (handled by her parents)</div>
-              <div class="task-meta">Kaarina's parents will buy her lift ticket separately if she skis; plenty of inventory on Dec 28–29.</div>
-            </div>
-          </li>
-          <li data-id="route-weather">
-            <input type="checkbox" />
-            <div>
-              <div class="task-title"><span class="badge badge-purple">Dec 25 Eve</span> Check TripCheck + Caltrans QuickMap &amp; pick Model Y route</div>
-              <div class="task-meta">Forecast shows post-Christmas winter weather around Dec 26 (highs ~36–39°F, lows ~23°F, snow possible on Donner &amp; Siskiyou). Pack snow socks in frunk/sub-trunk!</div>
+              <div class="task-title"><span class="badge badge-amber">Coordinate</span> Kaarina's (12) lift ticket &amp; Saturday cabin timing with Peter &amp; Petra</div>
+              <div class="task-meta">Confirm whether Peter &amp; Petra stay Saturday night in Truckee due to the snow, and verify Kaarina's Sun–Mon lift ticket.</div>
             </div>
           </li>
           <li data-id="nye-jan1">
             <input type="checkbox" />
             <div>
-              <div class="task-title"><span class="badge badge-amber">Decide</span> Pick NYE (Dec 31) &amp; Jan 1 Bay Area plan + book any timed tickets</div>
-              <div class="task-meta">If doing Muir Woods on Jan 1, parking passes at GoMuirWoods.com must be booked ahead. Lawrence Hall of Science NYE Confetti Launch also fills up.</div>
+              <div class="task-title"><span class="badge badge-purple">Bay Area</span> Pick NYE (Dec 31) &amp; Jan 1 plan + book any timed tickets</div>
+              <div class="task-meta">If visiting Muir Woods on Jan 1, book parking passes in advance at GoMuirWoods.com.</div>
             </div>
           </li>
         </ul>
@@ -438,88 +537,103 @@
 
     <!-- DAY BY DAY ITINERARY -->
     <section id="itinerary">
-      <h2>Day-by-Day Itinerary (Dec 26 – Jan 2)</h2>
+      <h2>Day-by-Day Itinerary (Dec 25 – Jan 2)</h2>
 
-      <div class="day-card">
+      <div class="day-card highlight">
         <div class="day-header">
-          <div><span class="day-date">Sat, Dec 26</span><span class="day-title">Drive: Portland → Truckee (Tesla Model Y)</span></div>
+          <div><span class="day-date">Fri, Dec 25</span><span class="day-title">Drive: Portland → Sparks, NV (Tesla Model Y)</span></div>
           <span class="day-crew">Chris, Jiarui, Aram, Taraneh</span>
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>Leave early (7:00–7:30 AM)</strong> at 95–100% battery so you cross the high passes in daylight and arrive before dark.</li>
-            <li><strong>Route call on Dec 25 night:</strong> Default to <strong>I-5 → Sacramento → I-80</strong> (~625 mi) if weather is snowy/cold; only take <strong>US-97 → Weed/Klamath Falls → Susanville → Reno</strong> (~590 mi) if eastern OR/CA roads are clear &amp; dry. (Full comparison below.)</li>
-            <li>Arrive at brother's cabin in Tahoe Donner, settle in with Mom &amp; Kaarina.</li>
+            <li><strong>7:30–8:00 AM:</strong> Depart Portland at 95–100% charge via I-5 → Eugene → OR-58 (Willamette Pass) → US-97 → Klamath Falls → CA-139 → Susanville → US-395.</li>
+            <li><strong>6:45–7:30 PM:</strong> Arrive <strong>Residence Inn Reno Sparks</strong> (2-Bedroom Suite: Jiarui gets her own closed bedroom; Chris, Aram, and Taraneh take the other bedroom/living room). Plug in on-site EV charger overnight.</li>
           </ul>
         </div>
       </div>
 
-      <div class="day-card">
+      <div class="day-card storm">
         <div class="day-header">
-          <div><span class="day-date">Sun, Dec 27</span><span class="day-title">Truckee Cabin Decompression + Gear Pickup</span></div>
-          <span class="day-crew">Chris, Jiarui, Aram, Taraneh, Kaarina, Mom</span>
+          <div><span class="day-date">Sat, Dec 26</span><span class="day-title">Sparks → Truckee Cabin + Tahoe Dave's Pickup (Storm Day)</span></div>
+          <span class="day-crew">Chris, Jiarui, Aram, Taraneh → Mom, Kaarina (+ Peter &amp; Petra overlap)</span>
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>Morning/Early Afternoon:</strong> Relax at the cabin, sledding/snowplay nearby, recover from the 10+ hour drive.</li>
-            <li><strong>3:00–6:00 PM:</strong> Free early rental pickup at <strong>Tahoe Dave's Truckee West</strong> (12047 Donner Pass Rd — closes at <strong>6:00 PM</strong> on Sundays!). Bring Chris's ski boots so techs adjust the bindings, and confirm the 20% in-store helmet discount for kids 12 &amp; under.</li>
-            <li><em>Tip:</em> Double-check everyone has goggles, waterproof gloves, warm socks, and snow pants ready for Monday morning.</li>
+            <li><strong>Weather:</strong> Winter Storm Warning 4:00 AM – 4:00 PM (~13" at Tahoe Donner, ~18" Donner Summit), tapering sharply after 4:00 PM (~1.6" 4–10 PM). Coming from Sparks on I-80 W avoids crossing Donner Summit, though Truckee River Canyon and Northwoods Blvd will be snowy.</li>
+            <li><strong>Morning:</strong> Free hot breakfast at Residence Inn Sparks (check-out 12:00 PM). Check Caltrans QuickMap before heading up I-80 W (~38 miles, ~45–55 min dry / ~1–1.5 hrs in snow). Keep snow socks accessible.</li>
+            <li><strong>Tahoe Dave's Truckee West (12047 Donner Pass Rd):</strong> Stop on the way up if they OK pre-3:00 PM pickup, or pick up after 3:00 PM (free early pickup; open until 7:00 PM). Have bootfitter measure Aram's foot rather than using her loose Women's 8 street shoe.</li>
+            <li><strong>Afternoon/Evening:</strong> Settle into cabin in Tahoe Donner, decompress, and overlap with Peter, Petra, Mom, and Kaarina.</li>
           </ul>
         </div>
       </div>
 
-      <div class="day-card">
+      <div class="day-card ski">
         <div class="day-header">
-          <div><span class="day-date">Mon, Dec 28</span><span class="day-title">Ski Day 1 · Tahoe Donner (Morning Overlapping Lessons)</span></div>
+          <div><span class="day-date">Sun, Dec 27</span><span class="day-title">Ski Day 1 · Tahoe Donner (Best Weather Day · Lessons)</span></div>
           <span class="day-crew">Chris, Aram (11), Kaarina (12), Taraneh (7), Jiarui (17)</span>
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>9:15–9:30 AM:</strong> Arrive at Tahoe Donner (already geared up with Tahoe Dave's rentals!) and grab RFID lift tickets at the Express Pickup Box kiosks.</li>
-            <li><strong>9:45 AM:</strong> Check in Taraneh on-snow for <strong>Full-Day Youth Ski Lesson (10:00 AM–3:30 PM, includes supervised lunch)</strong>.</li>
-            <li><strong>10:00 AM:</strong> Check in Jiarui on-snow for <strong>Morning Adult Ski Lesson (10:15 AM–12:15 PM)</strong>.</li>
-            <li><strong>10:15 AM–12:15 PM (Overlapping Window):</strong> Chris + Aram + Kaarina ski fresh morning snow freely!</li>
-            <li><strong>12:15–3:30 PM:</strong> Meet Jiarui for lunch &amp; easy afternoon runs (while Taraneh continues ski school until 3:30 PM pickup!).</li>
+            <li><strong>Weather:</strong> Mostly sunny, high ~38°F, light winds (0–5 mph), fresh snow from Saturday.</li>
+            <li><strong>9:15–9:30 AM:</strong> Arrive at Tahoe Donner already geared up and print RFID passes at the Express Pickup Box kiosks.</li>
+            <li><strong>9:45 AM:</strong> Check in Taraneh on-snow for <strong>Full-Day Youth Ski Lesson (10:00 AM – 3:30 PM, includes lunch)</strong>.</li>
+            <li><strong>10:00 AM:</strong> Check in Jiarui on-snow for <strong>Morning Adult Ski Lesson (10:15 AM – 12:15 PM)</strong>.</li>
+            <li><strong>10:15 AM – 12:15 PM:</strong> Chris, Aram, and Kaarina ski freely during the overlapping lesson window.</li>
+            <li><strong>12:15 – 3:30 PM:</strong> Lunch and beginner laps with Jiarui while Taraneh finishes afternoon ski school (3:30 PM pickup).</li>
           </ul>
         </div>
       </div>
 
-      <div class="day-card">
+      <div class="day-card ski">
         <div class="day-header">
-          <div><span class="day-date">Tue, Dec 29</span><span class="day-title">Ski Day 2 · Tahoe Donner (All-Family Ski Day)</span></div>
+          <div><span class="day-date">Mon, Dec 28</span><span class="day-title">Ski Day 2 · Tahoe Donner (All-Family Ski Day)</span></div>
           <span class="day-crew">Chris, Aram, Kaarina, Taraneh, Jiarui</span>
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>All-Family Ski Day (no lessons):</strong> Taraneh and Jiarui put their Day 1 skills to work on the Snowbird / Eagle Rock beginner slopes with the family!</li>
-            <li>Chris can also split off with Aram &amp; Kaarina for faster laps whenever Taraneh or Jiarui want a lodge cocoa break.</li>
+            <li><strong>Weather:</strong> Partly sunny, high ~36°F, light snow showers (~1.2" during ski hours).</li>
+            <li><strong>All-Family Ski Day (no lessons):</strong> Taraneh and Jiarui practice on Snowbird / Eagle Rock with the group; Chris can take laps with Aram and Kaarina during lodge cocoa breaks.</li>
+            <li><strong>Late Afternoon (Optional):</strong> Return rental gear to Tahoe Dave's Truckee West after skiing (open until 7:00 PM) so Tuesday morning departure is faster.</li>
           </ul>
         </div>
       </div>
 
-      <div class="day-card">
+      <div class="day-card storm">
         <div class="day-header">
-          <div><span class="day-date">Wed, Dec 30</span><span class="day-title">Return Gear &amp; Drive: Truckee → North Berkeley</span></div>
+          <div><span class="day-date">Tue, Dec 29</span><span class="day-title">Early Exit Ahead of Major Storm: Truckee → North Berkeley</span></div>
           <span class="day-crew">Chris, Jiarui, Aram, Taraneh (+ Kaarina?) → Peter &amp; Petra</span>
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>By 10:00 AM:</strong> Free rental drop-off at Tahoe Dave's Truckee West (opens 8:00 AM).</li>
-            <li><strong>Drive down I-80 (~175 miles, ~3–3.5 hrs):</strong> Easy single-charge cruise downhill from 6,500 ft to sea level (regenerative braking saves huge battery!).</li>
-            <li><strong>Afternoon/Evening:</strong> Arrive at Peter &amp; Petra's in North Berkeley Hills; relaxed family dinner &amp; catch-up.</li>
+            <li><strong>Leave early (7:30–9:00 AM):</strong> Donner Summit has only ~0.4" forecast from 4:00–10:00 AM before the major storm dumps ~44 inches from Tue 4:00 PM through Thu 4:00 AM.</li>
+            <li>If gear was not dropped off Monday evening, drop it at Tahoe Dave's Truckee West right at 7:45–8:00 AM opening, then head west over Donner Summit on I-80.</li>
+            <li><strong>Drive (~175 miles, ~3–3.5 hrs):</strong> Downhill from 6,500 ft to sea level in North Berkeley (easy single-charge run with regenerative braking).</li>
           </ul>
         </div>
       </div>
 
       <div class="day-card">
         <div class="day-header">
-          <div><span class="day-date">Thu, Dec 31</span><span class="day-title">New Year's Eve · SF + Kids' Celebration (5 Kids, Ages 7–17!)</span></div>
-          <span class="day-crew">Chris + Jiarui (17), Carson (14), Kaarina (12), Aram (11), Taraneh (7) · Peter &amp; Petra out at NYE event</span>
+          <div><span class="day-date">Wed, Dec 30</span><span class="day-title">North Berkeley Buffer &amp; Hangout Day</span></div>
+          <span class="day-crew">Chris, Jiarui, Aram, Taraneh, Peter, Petra, Carson, Kaarina</span>
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>Recommended Game Plan:</strong> BART from North Berkeley into SF late morning → Ferry Building lunch → Exploratorium OR Cable Car + Chinatown + Musée Mécanique/Pier 39 → early dinner → BART back to Berkeley before the midnight chaos → <strong>watch SF's midnight fireworks from the North Berkeley Hills</strong> (Grizzly Peak / Lawrence Hall of Science plaza / Indian Rock) with hot chocolate!</li>
-            <li>See the <a href="#nye">NYE &amp; Jan 1 section below</a> for 3 concrete options tailored to ages 7–17.</li>
+            <li>Relaxed day in the Bay Area while the heavy Sierra storm hits Truckee and I-80.</li>
+            <li>Good day for local East Bay walks (Tilden Park, Solano Ave, Shattuck / Gourmet Ghetto) or an unhurried SF trip.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div><span class="day-date">Thu, Dec 31</span><span class="day-title">New Year's Eve · SF + Kids' Celebration (5 Kids, Ages 7–17)</span></div>
+          <span class="day-crew">Chris + Jiarui (17), Carson (14), Kaarina (12), Aram (11), Taraneh (7) · Peter &amp; Petra out</span>
+        </div>
+        <div class="day-body">
+          <ul>
+            <li><strong>Recommended Plan:</strong> BART from North Berkeley into SF late morning → Ferry Building lunch → Exploratorium or Cable Car + Chinatown + Musée Mécanique/Pier 39 → early dinner → BART back to Berkeley → watch SF's midnight fireworks from the North Berkeley Hills (Grizzly Peak / Lawrence Hall of Science plaza / Indian Rock) with hot chocolate.</li>
+            <li>See the <a href="#nye">NYE &amp; Jan 1 section below</a> for all three options.</li>
           </ul>
         </div>
       </div>
@@ -531,8 +645,8 @@
         </div>
         <div class="day-body">
           <ul>
-            <li>All three big hitters are <strong>confirmed OPEN on Jan 1, 2027</strong>: <strong>California Academy of Sciences</strong> (Golden Gate Park, 9:30–5), <strong>The Exploratorium</strong> (Pier 15, 10–5), and <strong>Muir Woods</strong> (8–5, advance parking reservation required).</li>
-            <li>Great low-key backup right in the neighborhood: Tilden Park Steam Train &amp; Merry-Go-Round + stroll down Solano Ave / Shattuck.</li>
+            <li>Confirmed open on Jan 1, 2027: <strong>California Academy of Sciences</strong> (9:30 AM–5:00 PM), <strong>The Exploratorium</strong> (10:00 AM–5:00 PM), and <strong>Muir Woods</strong> (8:00 AM–5:00 PM, advance parking reservation required).</li>
+            <li>Low-key local backup: Tilden Park Steam Train &amp; Merry-Go-Round + Solano Ave.</li>
           </ul>
         </div>
       </div>
@@ -544,190 +658,157 @@
         </div>
         <div class="day-body">
           <ul>
-            <li><strong>~630 miles straight up I-5 (~10.5–11.5 hrs including 3–4 Supercharger stops):</strong> Williams/Corning → Redding → Weed/Mt. Shasta → Grants Pass → Eugene/Woodburn → Home.</li>
-            <li><strong>Leave by 7:30–8:00 AM</strong> so you hit Siskiyou Summit (~4,310 ft) in early afternoon daylight.</li>
+            <li><strong>~630 miles up I-5 (~10.5–11.5 hrs including 3–4 Supercharger stops):</strong> Williams/Corning → Redding → Weed/Mt. Shasta → Grants Pass → Eugene/Woodburn → Home.</li>
+            <li>Leave by 7:30–8:00 AM to cross Siskiyou Summit (4,310 ft) in early afternoon daylight.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- TESLA MODEL Y ROUTE COMPARISON -->
-    <section id="drive">
-      <h2>Dec 26 Drive: Tesla Model Y Route Comparison</h2>
-      <div class="grid-2">
-        <div class="card route-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <h3>Route A: I-5 → Sacramento → I-80</h3>
-            <span class="badge badge-blue">Winter Default</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-chip">~625 miles</span>
-            <span class="stat-chip">~10.5–11.5 hrs w/ charging</span>
-            <span class="stat-chip">Highways: 4-lane Interstates</span>
-          </div>
-          <ul style="padding-left:1.15rem; margin:0; font-size:0.92rem;">
-            <li><strong>Superchargers (Unmatched redundancy):</strong> Eugene, Roseburg, Grants Pass, Yreka/Weed, Redding (44 stalls, 250kW), Corning/Williams, Sacramento/Roseville, Auburn, Truckee (4 locations, 40+ stalls).</li>
-            <li><strong>Mountain Passes:</strong> Siskiyou Summit (4,310 ft) &amp; Donner Summit (7,227 ft). Both get top-priority plowing &amp; sanding.</li>
-            <li><strong>Why pick this:</strong> Cold temps cut Model Y winter range by 25–35%. Massive V3/V4 Supercharger density + warmer Sacramento Valley miles mean zero range anxiety with 3 kids in the car.</li>
-            <li><strong>Watch out for:</strong> I-80 Donner Pass chain controls (R-2 requires AWD + snow tires OR traction devices/snow socks; Caltrans accepts snow socks as traction devices, carry them in reach!).</li>
-          </ul>
-        </div>
-
-        <div class="card route-card scenic">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <h3>Route B: US-97 → Klamath/Weed → Susanville → Reno</h3>
-            <span class="badge badge-green">Clear-Weather Scenic</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-chip">~590 miles</span>
-            <span class="stat-chip">~10.5–11.5 hrs w/ charging</span>
-            <span class="stat-chip">Mostly 2-lane Rural</span>
-          </div>
-          <ul style="padding-left:1.15rem; margin:0; font-size:0.92rem;">
-            <li><strong>Superchargers (Thinner):</strong> Sisters/Bend, Klamath Falls (8 stalls, 150kW), Weed (16 stalls, 325kW), Susanville (Diamond Mtn Casino, 8 stalls, 250kW), Reno, Truckee.</li>
-            <li><strong>Mountain Passes:</strong> Cascade crossing (Santiam 4,817 ft or Willamette 5,128 ft) + sustained 4,000–5,500 ft high desert plateau (Chemult/Klamath/Modoc) + Fredonyer/Beckwourth or I-80 west from Reno.</li>
-            <li><strong>Why pick this:</strong> 35 miles shorter, gorgeous scenery, avoids Sacramento traffic AND avoids climbing the steep west side of Donner Pass (you come into Truckee from Reno/east side, which is lower grade).</li>
-            <li><strong>Watch out for:</strong> Sustained sub-freezing temps hammer EV range; long rural gaps with spotty cell service and slower snowplow priority.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="callout callout-warn">
-        <strong>Dec 25 Evening Decision Rule (Early Forecast: Post-Christmas Snow Possible):</strong>
-        Extended forecasts for Dec 26 show cold temps (highs 36–39°F, lows ~23°F) and possible snow/mix on both Siskiyou and Donner Pass.
-        <strong>Take Route A (I-5/I-80)</strong> if there is any active winter storm or freezing fog east of the Cascades — UNLESS Donner Summit (I-80 west of Truckee) is closed/gridlocked while US-97/Susanville/Reno is clear. Always plug the next Supercharger directly into Tesla Nav so the battery preconditions before charging!
-        <div style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <a class="btn btn-outline" href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck ↗</a>
-          <a class="btn btn-outline" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap ↗</a>
-          <a class="btn btn-outline" href="https://abetterrouteplanner.com/" target="_blank" rel="noopener">ABRP Model Y Planner ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAHOE DONNER AVAILABILITY + INTERACTIVE BUDGET -->
-    <section id="ski">
-      <h2>Tahoe Donner Live Availability &amp; Budget Calculator</h2>
-
-      <div class="card" style="margin-bottom:1rem;">
-        <h3>Live Lesson &amp; Ticket Snapshot (Checked Dec 18, 2026)</h3>
+    <!-- STORM TIMING OVERVIEW -->
+    <section id="weather">
+      <h2>Sierra Storm Window Summary (NWS Forecast as of Dec 24)</h2>
+      <div class="card">
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Item</th>
-                <th>Sun Dec 27</th>
-                <th>Mon Dec 28 <span class="badge badge-blue">Target</span></th>
-                <th>Tue Dec 29 <span class="badge badge-blue">Ski Day 2</span></th>
-                <th>Wed Dec 30</th>
-                <th class="num">Member Rate</th>
-                <th class="num">Public Online</th>
+                <th>Window</th>
+                <th>Sierra / Donner Summit</th>
+                <th>OR/CA Passes (OR-58 / CA-139)</th>
+                <th>Plan Impact</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Taraneh (7)</strong> · Youth Ski Afternoon (1:00–3:30 PM, no rental, incl. lift)</td>
-                <td>7 left</td>
-                <td><strong style="color:var(--red);">6 left!</strong></td>
-                <td><strong style="color:var(--red);">2 left!</strong></td>
-                <td><span class="badge badge-red">Sold Out</span></td>
-                <td class="num">$154</td>
-                <td class="num">$224</td>
+                <td><strong>Fri Dec 25 (10 AM–10 PM)</strong></td>
+                <td>Dry lull (~0.0–0.1")</td>
+                <td>Morning snow ends by 9–10 AM; dry afternoon (38–43°F)</td>
+                <td><span class="badge badge-green">Good Travel</span> Drive Portland → Sparks</td>
               </tr>
               <tr>
-                <td><strong>Taraneh (7)</strong> · Youth Ski Full-Day Backup (10:00–3:30 w/ lunch)</td>
-                <td>16 left</td>
-                <td>20 left</td>
-                <td>21 left</td>
-                <td>31 left</td>
-                <td class="num">$224</td>
-                <td class="num">$334</td>
+                <td><strong>Sat Dec 26 (4 AM–4 PM)</strong></td>
+                <td>Winter Storm Warning (~13" TD / ~18" Donner Summit); tapers sharply after 4 PM</td>
+                <td>~4" Susanville / Adin Pass</td>
+                <td><span class="badge badge-amber">Snow Drive</span> Short 38-mi east approach Sparks → Truckee (avoids Donner Summit)</td>
               </tr>
               <tr>
-                <td><strong>Jiarui (17)</strong> · Adult (13+) Ski Afternoon (1:15–3:15 PM, no rental, incl. lift)</td>
-                <td>27 left</td>
-                <td><strong>27 left</strong></td>
-                <td>18 left</td>
-                <td>20 left</td>
-                <td class="num">$164</td>
-                <td class="num">$204</td>
+                <td><strong>Sun Dec 27</strong></td>
+                <td>Mostly sunny, 38°F, 0–5 mph winds</td>
+                <td>Dry</td>
+                <td><span class="badge badge-green">Best Ski Day</span> Lessons &amp; Day 1 skiing</td>
               </tr>
               <tr>
-                <td><strong>Jiarui (17)</strong> · Adult (13+) Ski Morning (10:15–12:15 PM, no rental, incl. lift)</td>
-                <td>26 left</td>
-                <td>24 left</td>
-                <td>17 left</td>
-                <td>21 left</td>
-                <td class="num">$164</td>
-                <td class="num">$204</td>
+                <td><strong>Mon Dec 28</strong></td>
+                <td>Partly sunny, 36°F, light snow (~1.2")</td>
+                <td>Light snow</td>
+                <td><span class="badge badge-green">Good Ski Day</span> All-family Day 2 skiing</td>
               </tr>
               <tr>
-                <td><strong>Lift Tickets</strong> · Adult (18–59) / Junior (7–17)</td>
-                <td>Plenty</td>
-                <td>Plenty</td>
-                <td>Plenty</td>
-                <td>Plenty</td>
-                <td class="num">$57 / $38</td>
-                <td class="num">$99 / $62<br><span style="font-size:0.78rem; color:var(--muted);">(2-Day: $188 / $118)</span></td>
+                <td><strong>Tue Dec 29 (4–10 AM)</strong></td>
+                <td>Light snow (~0.4" on Donner Summit)</td>
+                <td>—</td>
+                <td><span class="badge badge-blue">Exit Window</span> Drive Truckee → Berkeley early morning</td>
+              </tr>
+              <tr>
+                <td><strong>Tue 4 PM – Thu 4 AM</strong></td>
+                <td>Major storm (~44" on Donner Summit)</td>
+                <td>Heavy mountain snow</td>
+                <td><span class="badge badge-red">Avoid I-80</span> Already down in North Berkeley</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKED COSTS & LOGISTICS -->
+    <section id="bookings">
+      <h2>Confirmed Bookings &amp; Cost Summary</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Details</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Residence Inn Reno Sparks</strong></td>
+                <td>Fri Dec 25 (1 night) · 2-Bedroom Suite (1 Queen + 1 King + sofa bed, full kitchen, free breakfast, free parking, complimentary EV charging) · Tax &amp; fees included</td>
+                <td class="num">$184.22</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Donner · Chris</strong></td>
+                <td>Sun–Mon Dec 27–28 · Member 2-Day Adult Lift Ticket</td>
+                <td class="num">$108.00</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Donner · Aram (11)</strong></td>
+                <td>Sun–Mon Dec 27–28 · Public 2-Day Junior Lift Ticket</td>
+                <td class="num">$118.00</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Donner · Taraneh (7)</strong></td>
+                <td>Sun Dec 27 Full-Day Youth Ski Lesson 10:00–3:30 w/ lunch ($334, incl. lift) + Mon Dec 28 Public Jr Ticket ($62)</td>
+                <td class="num">$396.00</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Donner · Jiarui (17)</strong></td>
+                <td>Sun Dec 27 Morning Adult Ski Lesson 10:15–12:15 ($204, incl. lift) + Mon Dec 28 Public Jr Ticket ($62)</td>
+                <td class="num">$266.00</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Donner · Change Fee</strong></td>
+                <td>Lesson reschedule fee from shifting Mon–Tue to Sun–Mon ($888 cancelled → $838 voucher + $50 balance paid)</td>
+                <td class="num">$50.00</td>
+              </tr>
+              <tr class="subtotal-row">
+                <td colspan="2">Lodging + Tahoe Donner Subtotal (Paid)</td>
+                <td class="num">$1,122.22</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Dave's · Chris</strong></td>
+                <td>Sun–Mon Dec 27–28 · 2-Day Intermediate / Performance Skis only (boots &amp; poles can be added in-store for $20 if needed)</td>
+                <td class="num">$105.00</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Dave's · Aram (11)</strong></td>
+                <td>Sun–Mon Dec 27–28 · 2-Day Jr Basic Skis + Boots + Helmet (20% off helmet applied in-store)</td>
+                <td class="num">$106.40</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Dave's · Taraneh (7)</strong></td>
+                <td>Sun–Mon Dec 27–28 · 2-Day Jr Basic Skis + Boots + Helmet (20% off helmet applied in-store)</td>
+                <td class="num">$96.10</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Dave's · Jiarui (17)</strong></td>
+                <td>Sun–Mon Dec 27–28 · 2-Day Beginner/Basic Skis + Boots (using family spare helmet, saves $26.16 w/ tax)</td>
+                <td class="num">$92.70</td>
+              </tr>
+              <tr>
+                <td><strong>Tahoe Dave's · Tax &amp; Waiver</strong></td>
+                <td>9% CA rental tax ($36.02); Damage Waiver skipped ($0). $21.81 deposit paid online; $414.41 due in shop before ~$9.60 kids' helmet discount.</td>
+                <td class="num">$36.02</td>
+              </tr>
+              <tr class="subtotal-row">
+                <td colspan="2">Tahoe Dave's Truckee West Subtotal (incl. tax, pre-in-store helmet discount)</td>
+                <td class="num">$436.22</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2">Total Booked (Hotel + Tahoe Donner + Tahoe Dave's)</td>
+                <td class="num">$1,558.44</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="callout callout-info">
-          <strong>Tahoe Donner Member vs. Guest Rule:</strong> Member pricing ($57 Adult / $38 Jr / $154 Youth Lesson / $164 Adult Lesson) applies to anyone with an active <strong>Member profile / Member Photo ID</strong> on Petra's property account. Tahoe Donner no longer sells advance online Guest tickets (guest discounts are day-of window only, and online Public advance rates usually beat day-of window rates).
+          <strong>Tahoe Dave's Pickup Reminders (Truckee West, 12047 Donner Pass Rd):</strong> Every renter must be present for fitting. Bring a physical credit card (digital wallets cannot be used for the rental hold), a valid driver's license, both of Chris's ski boots, and the spare helmet for Jiarui. Have the bootfitter measure Aram's foot directly rather than going by her street shoe size.
         </div>
-      </div>
-
-      <!-- INTERACTIVE BUDGET CALCULATOR -->
-      <div class="card">
-        <h3>Interactive 2-Day Ski &amp; Rental Estimator (Dec 28–29)</h3>
-        <div class="controls-row">
-          <div class="control-group">
-            <label for="tdTier">Tahoe Donner Pricing Tier</label>
-            <select id="tdTier">
-              <option value="hybrid" selected>Confirmed: Chris Member ($108 2d) + Kids Public</option>
-              <option value="public">All Public Online Advance (2-Day Passes)</option>
-              <option value="member">All Member Rates (Reference)</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label for="tarOpt">Taraneh (7) Dec 28 Lesson</label>
-            <select id="tarOpt">
-              <option value="fullday" selected>Full-Day 10:00–3:30 w/ lunch ($334)</option>
-              <option value="afternoon">Afternoon Half-Day 1:00–3:30 ($224)</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label for="kaarinaOpt">Kaarina (12) (Tickets Separate)</label>
-            <select id="kaarinaOpt">
-              <option value="none" selected>Handled separately by parents ($0)</option>
-              <option value="tickets_only">Include 2-Day Jr Ticket (+$118)</option>
-              <option value="tickets_rental">Include Ticket + Tahoe Dave's Rental</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label for="adultSkiTier">Chris Skis (Tahoe Dave's)</label>
-            <select id="adultSkiTier">
-              <option value="perf" selected>Performance Skis + Poles ($125 / 2d)</option>
-              <option value="basic">Basic Skis + Poles ($103 / 2d)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table id="budgetTable">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Details</th>
-                <th class="num">Cost</th>
-              </tr>
-            </thead>
-            <tbody id="budgetBody"></tbody>
-          </table>
-        </div>
-        <p style="margin:0.65rem 0 0; font-size:0.82rem; color:var(--muted);">
-          *Tahoe Dave's totals include the <strong>20% in-store helmet discount</strong> for kids 12 &amp; under ($19.20 vs $24.00 for 2 days; online checkout displays $24 and adjusts at pickup). Excludes CA sales tax on rentals and optional $5/day damage waiver.
-        </p>
       </div>
     </section>
 
@@ -735,7 +816,7 @@
     <section id="nye">
       <h2>Bay Area Plans: NYE (Dec 31) &amp; New Year's Day (Jan 1)</h2>
       <p style="margin:0 0 0.9rem; color:var(--muted); font-size:0.94rem;">
-        Crew on Dec 31: <strong>Chris + 5 kids spanning ages 7 to 17</strong> — Jiarui (17), Carson (14), Kaarina (12), Aram (11), Taraneh (7) — while Peter &amp; Petra are out at their own NYE event.
+        Crew on Dec 31: <strong>Chris + 5 kids spanning ages 7 to 17</strong> — Jiarui (17), Carson (14), Kaarina (12), Aram (11), Taraneh (7) — while Peter and Petra are at their own NYE event.
       </p>
 
       <div class="grid-3" style="margin-bottom:1rem;">
@@ -743,10 +824,10 @@
           <span class="badge badge-green">Recommended NYE</span>
           <h3 style="margin-top:0.4rem;">Option 1: SF Day + Berkeley Hills Fireworks</h3>
           <ul style="padding-left:1.1rem; margin:0.4rem 0 0; font-size:0.9rem;">
-            <li><strong>10:30 AM:</strong> Ride BART from North Berkeley → Embarcadero (fun for Jiarui &amp; kids, zero SF parking stress).</li>
-            <li><strong>Daytime SF:</strong> Ferry Building snacks → <strong>Exploratorium</strong> (Pier 15, awesome for 7–17!) OR Cable Car + Chinatown + Musée Mécanique &amp; Pier 39 sea lions.</li>
+            <li><strong>10:30 AM:</strong> Ride BART from North Berkeley → Embarcadero (no SF parking hassle).</li>
+            <li><strong>Daytime SF:</strong> Ferry Building lunch → <strong>Exploratorium</strong> (Pier 15, works well for ages 7–17) or Cable Car + Chinatown + Musée Mécanique and Pier 39 sea lions.</li>
             <li><strong>Evening:</strong> Early dinner in Chinatown/North Beach → BART back to Berkeley by ~8:30 PM.</li>
-            <li><strong>Midnight:</strong> Drive 5 min up the hill from Peter &amp; Petra's to <strong>Grizzly Peak / Lawrence Hall of Science plaza / Indian Rock</strong> with thermoses of hot cocoa to watch SF's 11:59 PM fireworks across the Bay! (Taraneh can even crash early if tired.)</li>
+            <li><strong>Midnight:</strong> Drive 5 min up to <strong>Grizzly Peak / Lawrence Hall of Science plaza / Indian Rock</strong> with hot cocoa to watch SF's 11:59 PM fireworks across the Bay (Taraneh can sleep early if tired).</li>
           </ul>
         </div>
 
@@ -755,9 +836,9 @@
           <h3 style="margin-top:0.4rem;">Option 2: Embarcadero Midnight Fireworks Live</h3>
           <ul style="padding-left:1.1rem; margin:0.4rem 0 0; font-size:0.9rem;">
             <li>Same SF afternoon + dinner, plus the <strong>SkyStar Observation Wheel</strong> at Pier 43 or Union Square ice skating.</li>
-            <li><strong>11:00 PM:</strong> Stake out a spot <strong>south of the Ferry Building (Mission–Folsom St / Rincon Park)</strong> — never directly in front of the Ferry Building.</li>
-            <li><strong>11:59 PM:</strong> 15-minute fireworks right over the water (200k crowd), then late-night BART back to North Berkeley.</li>
-            <li><strong>Caveat:</strong> Incredible memory for Jiarui (17) &amp; Carson (14), but freezing cold &amp; very late for Taraneh (7) — bring ski jackets, hats, gloves, and earplugs.</li>
+            <li><strong>11:00 PM:</strong> Pick a spot <strong>south of the Ferry Building (Mission–Folsom St / Rincon Park)</strong> rather than directly in front of the Ferry Building.</li>
+            <li><strong>11:59 PM:</strong> 15-minute fireworks over the water, then late-night BART back to North Berkeley.</li>
+            <li><strong>Tradeoff:</strong> Memorable for Jiarui (17) and Carson (14), but cold and late for Taraneh (7) — bring ski jackets, hats, gloves, and earplugs.</li>
           </ul>
         </div>
 
@@ -765,8 +846,8 @@
           <span class="badge badge-purple">Low-Stress Local NYE</span>
           <h3 style="margin-top:0.4rem;">Option 3: LHS Confetti Launch + House Party</h3>
           <ul style="padding-left:1.1rem; margin:0.4rem 0 0; font-size:0.9rem;">
-            <li><strong>Daytime:</strong> <strong>Lawrence Hall of Science NYE Grand Finale</strong> (right up the hill in Berkeley!) — giant confetti cannons every 45 min from 10:45 AM–4:00 PM + Tilden Steam Train.</li>
-            <li><strong>Night:</strong> Order Zach's / Zachary's Chicago Pizza or Cheese Board, board games / Mario Kart tournament with all 5 kids, sparkling cider toast at <strong>9:00 PM (NYC midnight)</strong>, and optional midnight walk to a Berkeley viewpoint for the older kids!</li>
+            <li><strong>Daytime:</strong> <strong>Lawrence Hall of Science NYE Grand Finale</strong> (confetti launches every 45 min from 10:45 AM–4:00 PM) + Tilden Steam Train.</li>
+            <li><strong>Night:</strong> Zachary's Chicago Pizza or Cheese Board, board games / Mario Kart with all 5 kids, sparkling cider toast at <strong>9:00 PM (NYC midnight)</strong>, and an optional midnight walk to a Berkeley viewpoint for the older kids.</li>
           </ul>
         </div>
       </div>
@@ -776,35 +857,36 @@
         <div class="grid-3" style="margin-top:0.65rem;">
           <div>
             <strong>1. Golden Gate Park + Cal Academy</strong>
-            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 9:30 AM–5:00 PM.</strong> Indoor rainforest, aquarium, planetarium — unbeatable rain-or-shine hit for ages 7–17. Pair with Presidio Tunnel Tops &amp; Golden Gate Bridge photo stop for Jiarui!</p>
+            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 9:30 AM–5:00 PM.</strong> Indoor rainforest, aquarium, planetarium — reliable rain-or-shine option for ages 7–17. Easy to pair with Presidio Tunnel Tops and a Golden Gate Bridge photo stop for Jiarui.</p>
           </div>
           <div>
             <strong>2. Muir Woods + Marin Headlands</strong>
-            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 8:00 AM–5:00 PM.</strong> Iconic redwoods + Sausalito lunch (~45 min from Berkeley). <em>Requires advance parking pass at GoMuirWoods.com (no cell service at entrance).</em></p>
+            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 8:00 AM–5:00 PM.</strong> Redwoods + Sausalito lunch (~45 min from Berkeley). <em>Requires advance parking pass at GoMuirWoods.com (no cell service at entrance).</em></p>
           </div>
           <div>
             <strong>3. The Exploratorium / SF Waterfront</strong>
-            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 10:00 AM–5:00 PM.</strong> Great if you stayed local on NYE! Pair with Ferry Building or riding a Cable Car up California St.</p>
+            <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Open 10:00 AM–5:00 PM.</strong> Good choice if you stay local in Berkeley on NYE. Pair with the Ferry Building or a Cable Car ride up California St.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DIRECT BOOKING LINKS -->
+    <!-- DIRECT LINKS -->
     <section id="links">
-      <h2>Direct Booking &amp; Planning Links</h2>
+      <h2>Road Conditions &amp; Planning Links</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Tahoe Donner &amp; Tahoe Dave's</h3>
+          <h3>Roads, Weather &amp; Charging</h3>
           <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.92rem;">
-            <li><a href="https://shop.tahoedonner.com/s/downhill-ski/private-group-lessons/p/downhill-ski-and-snowboard-group-lesson-packages-member" target="_blank" rel="noopener"><strong>ShopTD: Group Ski Lessons (7yo &amp; 17yo) ↗</strong></a></li>
-            <li><a href="https://shop.tahoedonner.com/s/downhill-ski/gear-rental/c/lift-ticket" target="_blank" rel="noopener">ShopTD: Single-Day Lift Tickets ↗</a></li>
-            <li><a href="https://shop.tahoedonner.com/s/downhill-ski/gear-rental/p/downhill-multiday-lift-tickets" target="_blank" rel="noopener">ShopTD: 2-Day Multi-Day Lift Tickets ↗</a></li>
-            <li><a href="https://tahoedaves.com/reservation/" target="_blank" rel="noopener"><strong>Tahoe Dave's Online Reservations (Truckee West) ↗</strong></a></li>
+            <li><a href="https://tripcheck.com/" target="_blank" rel="noopener"><strong>ODOT TripCheck (OR-58 Willamette Pass &amp; I-5 Siskiyou) ↗</strong></a></li>
+            <li><a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener"><strong>Caltrans QuickMap (CA-139, US-395 &amp; I-80 Donner Pass) ↗</strong></a></li>
+            <li><a href="https://abetterrouteplanner.com/" target="_blank" rel="noopener">ABRP Tesla Model Y Route Planner ↗</a></li>
+            <li><a href="https://www.tahoedonner.com/webcams/" target="_blank" rel="noopener">Tahoe Donner Live Webcams ↗</a></li>
+            <li><a href="https://tahoedaves.com/locations/" target="_blank" rel="noopener">Tahoe Dave's Locations &amp; Hours (Truckee West: 530-536-3407) ↗</a></li>
           </ul>
         </div>
         <div class="card">
-          <h3>Bay Area &amp; Road Conditions</h3>
+          <h3>Bay Area Tickets</h3>
           <ul style="padding-left:1.15rem; margin:0.4rem 0 0; font-size:0.92rem;">
             <li><a href="https://lawrencehallofscience.org/" target="_blank" rel="noopener">Lawrence Hall of Science (NYE Confetti Launch) ↗</a></li>
             <li><a href="https://www.exploratorium.edu/visit/tickets" target="_blank" rel="noopener">The Exploratorium Tickets (Pier 15) ↗</a></li>
@@ -816,20 +898,19 @@
     </section>
 
     <footer>
-      Christmas 2026 Family Trip Dashboard · Exact street addresses intentionally omitted from this public page.
+      Christmas 2026 Family Trip Plan · Confirmation numbers, birthdates, and personal street addresses intentionally omitted from this public page.
     </footer>
   </main>
 
   <script>
-    // Persist checklist in localStorage
-    const STORE_KEY = 'xmas2026_checklist_v1';
+    const STORE_KEY = 'xmas2026_checklist_v2';
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     document.querySelectorAll('#checklist li').forEach(li => {
       const id = li.dataset.id;
       const cb = li.querySelector('input[type="checkbox"]');
-      if (saved[id]) {
-        cb.checked = true;
-        li.classList.add('done');
+      if (id in saved) {
+        cb.checked = saved[id];
+        li.classList.toggle('done', saved[id]);
       }
       cb.addEventListener('change', () => {
         saved[id] = cb.checked;
@@ -837,90 +918,6 @@
         localStorage.setItem(STORE_KEY, JSON.stringify(saved));
       });
     });
-
-    // Interactive Budget Calculator
-    const fmt = n => '$' + n.toFixed(2).replace(/\.00$/, '');
-
-    function renderBudget() {
-      const tier = document.getElementById('tdTier').value;
-      const tarOpt = document.getElementById('tarOpt').value;
-      const kaarina = document.getElementById('kaarinaOpt').value;
-      const adultSkiTier = document.getElementById('adultSkiTier').value;
-
-      const isAllMember = tier === 'member';
-      const isChrisMember = tier === 'member' || tier === 'hybrid';
-
-      const rows = [];
-
-      // 1. Tahoe Donner Resort
-      const chrisTickets = isChrisMember ? 108 : 188;
-      const chrisLabel = isChrisMember ? 'Member 2-Day Multi-Day Pass ($108)' : 'Public 2-Day Multi-Day Pass';
-      rows.push(['Tahoe Donner · Chris (Adult)', `Dec 28–29 Lift Tickets (${chrisLabel})`, chrisTickets]);
-
-      const aramTickets = isAllMember ? 72 : 118;
-      const aramLabel = isAllMember ? 'Member 2-Day Multi-Day Pass' : 'Public 2-Day Multi-Day Pass';
-      rows.push(['Tahoe Donner · Aram (11)', `Dec 28–29 Lift Tickets (${aramLabel})`, aramTickets]);
-
-      if (kaarina !== 'none') {
-        const kTickets = isAllMember ? 72 : 118;
-        rows.push(['Tahoe Donner · Kaarina (12)', `Dec 28–29 Lift Tickets (${aramLabel})`, kTickets]);
-      }
-
-      const tarLesson = tarOpt === 'fullday'
-        ? (isAllMember ? 224 : 334)
-        : (isAllMember ? 154 : 224);
-      const tarLessonLbl = tarOpt === 'fullday' ? 'Full-Day 10:00–3:30 w/ lunch' : 'Afternoon 1:00–3:30';
-      const tarDay2 = isAllMember ? 38 : 62;
-      rows.push([
-        'Tahoe Donner · Taraneh (7)',
-        `Dec 28 Youth Ski Lesson — ${tarLessonLbl} ($${tarLesson}, incl. lift) + Dec 29 Jr Ticket ($${tarDay2})`,
-        tarLesson + tarDay2
-      ]);
-
-      const jiaLesson1 = isAllMember ? 164 : 204;
-      const jiaDay2 = isAllMember ? 38 : 62;
-      rows.push([
-        'Tahoe Donner · Jiarui (17)',
-        `Dec 28 Morning Adult Ski Lesson 10:15–12:15 ($${jiaLesson1}, incl. lift) + Dec 29 Jr Ticket ($${jiaDay2})`,
-        jiaLesson1 + jiaDay2
-      ]);
-
-      const tdSubtotal = rows.reduce((s, r) => s + r[2], 0);
-
-      // 2. Tahoe Dave's 2-Day Rentals (Dec 28-29, pickup Dec 27)
-      const rentalRows = [];
-      const chrisRent = adultSkiTier === 'perf' ? 125.00 : 103.00;
-      const chrisRentDesc = adultSkiTier === 'perf'
-        ? '2-Day Performance Skis Only ($105) + Poles ($20)'
-        : '2-Day Basic Skis Only ($83) + Poles ($20)';
-      rentalRows.push(["Tahoe Dave's · Chris (Adult)", chrisRentDesc, chrisRent]);
-      rentalRows.push(["Tahoe Dave's · Aram (11)", '2-Day Jr Beginner Pkg ($82.40) + Helmet ($19.20 w/ 20% in-store disc.)', 101.60]);
-      rentalRows.push(["Tahoe Dave's · Taraneh (7)", '2-Day Jr Beginner Pkg ($72.10) + Helmet ($19.20 w/ 20% in-store disc.)', 91.30]);
-      rentalRows.push(["Tahoe Dave's · Jiarui (17)", '2-Day Teen Beginner Pkg ($92.70) + Helmet ($24.00)', 116.70]);
-      if (kaarina === 'tickets_rental') {
-        rentalRows.push(["Tahoe Dave's · Kaarina (12)", '2-Day Jr Performance Pkg ($100.00) + Helmet ($19.20 w/ 20% in-store disc.)', 119.20]);
-      }
-      const davesSubtotal = rentalRows.reduce((s, r) => s + r[2], 0);
-
-      const tbody = document.getElementById('budgetBody');
-      tbody.innerHTML = '';
-
-      for (const [item, desc, cost] of rows) {
-        tbody.innerHTML += `<tr><td><strong>${item}</strong></td><td>${desc}</td><td class="num">${fmt(cost)}</td></tr>`;
-      }
-      tbody.innerHTML += `<tr class="subtotal-row"><td colspan="2">Tahoe Donner Resort Subtotal</td><td class="num">${fmt(tdSubtotal)}</td></tr>`;
-
-      for (const [item, desc, cost] of rentalRows) {
-        tbody.innerHTML += `<tr><td><strong>${item}</strong></td><td>${desc}</td><td class="num">${fmt(cost)}</td></tr>`;
-      }
-      tbody.innerHTML += `<tr class="subtotal-row"><td colspan="2">Tahoe Dave's 2-Day Rental Subtotal (pre-tax)</td><td class="num">${fmt(davesSubtotal)}</td></tr>`;
-      tbody.innerHTML += `<tr class="total-row"><td colspan="2">2-Day Truckee Ski Total (Tahoe Donner + Tahoe Dave's)</td><td class="num">${fmt(tdSubtotal + davesSubtotal)}</td></tr>`;
-    }
-
-    ['tdTier', 'tarOpt', 'kaarinaOpt', 'adultSkiTier'].forEach(id => {
-      document.getElementById(id).addEventListener('change', renderBudget);
-    });
-    renderBudget();
   </script>
 </body>
 </html>
